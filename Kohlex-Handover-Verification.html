@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kohlex.com — Handover Verification &amp; Outstanding Questions</title>
+<style>
+  :root{
+    --ink:#15181d; --muted:#5b6472; --rule:#e3e7ec; --paper:#ffffff;
+    --why-bg:#f2f7ff; --why-ink:#1b4d8f; --why-edge:#2f6fd0;
+    --accent:#0f4c81; --warn-bg:#fff7ed; --warn-edge:#c2681a;
+    --found-bg:#f0faf3; --found-ink:#14532d; --found-edge:#2f9e5e;
+    --ask-edge:#8b5cf6; --ask-bg:#f7f4ff;
+    --red-bg:#fef2f2; --red-edge:#b91c1c; --red-ink:#7f1d1d;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:#eef1f5; color:var(--ink);
+    font:16px/1.6 "Segoe UI",-apple-system,Helvetica,Arial,sans-serif;
+  }
+  .page{max-width:900px;margin:0 auto;background:var(--paper);padding:56px 60px 72px;}
+  h1{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.4px}
+  .sub{color:var(--muted);font-size:15px;margin:0 0 28px}
+  h2{font-size:20px;margin:44px 0 4px;padding-top:18px;border-top:2px solid var(--accent);color:var(--accent)}
+  h3{font-size:17px;margin:30px 0 6px;color:var(--ink)}
+  .band{margin:52px 0 0;padding:14px 20px;background:var(--accent);color:#fff;border-radius:7px}
+  .band h2{border:0;margin:0;padding:0;color:#fff;font-size:21px}
+  .band p{margin:4px 0 0;font-size:14.5px;color:#cfe0f0}
+  .intro{background:#f7f9fb;border:1px solid var(--rule);border-radius:8px;padding:18px 22px;margin:0 0 8px}
+  .intro p{margin:8px 0}
+  .q{margin:20px 0 0}
+  .q .num{font-weight:700;color:var(--accent);margin-right:6px}
+  .why{
+    background:var(--why-bg); border-left:4px solid var(--why-edge);
+    color:var(--why-ink); font-size:14.5px; line-height:1.55;
+    padding:9px 14px; margin:8px 0 0; border-radius:0 5px 5px 0;
+  }
+  .why b{font-weight:700}
+  .found{
+    background:var(--found-bg); border-left:4px solid var(--found-edge);
+    padding:12px 16px; margin:22px 0 0; border-radius:0 5px 5px 0;
+  }
+  .found .lab{display:inline-block;font-size:11px;letter-spacing:.09em;font-weight:700;
+    text-transform:uppercase;color:var(--found-ink);background:#d6f0e0;
+    padding:2px 8px;border-radius:3px;margin-right:8px;vertical-align:2px}
+  .found .stmt{font-weight:600;color:var(--found-ink)}
+  .src{font-size:13.5px;color:var(--muted);margin:6px 0 0;font-style:italic}
+  .tick{margin:9px 0 0;font-size:14px;color:var(--muted);border-top:1px dashed #c8e2d2;padding-top:8px}
+  .tick b{color:var(--ink)}
+  .newq{background:var(--ask-bg);border-left:4px solid var(--ask-edge);padding:12px 16px;
+        margin:22px 0 0;border-radius:0 5px 5px 0}
+  .newq .num{font-weight:700;color:#6d28d9;margin-right:6px}
+  .alert{background:var(--red-bg);border-left:4px solid var(--red-edge);color:var(--red-ink);
+         padding:14px 18px;border-radius:0 5px 5px 0;margin:22px 0}
+  .alert b{font-weight:700}
+  .fixnote{background:var(--warn-bg);border-left:4px solid var(--warn-edge);padding:14px 18px;border-radius:0 5px 5px 0;margin:16px 0 28px}
+  table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14.5px}
+  th,td{border:1px solid var(--rule);padding:8px 11px;text-align:left;vertical-align:top}
+  th{background:#f4f7fa;color:var(--accent);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+  code{background:#f2f4f7;padding:1px 5px;border-radius:3px;font-size:13.5px;
+       font-family:"Cascadia Mono",Consolas,monospace;word-break:break-all}
+  ul.check{list-style:none;padding:0;margin:14px 0}
+  ul.check li{padding:7px 0 7px 30px;border-bottom:1px solid var(--rule);position:relative}
+  ul.check li:before{content:"\2610";position:absolute;left:4px;color:var(--accent);font-size:18px}
+  ul.done{list-style:none;padding:0;margin:14px 0}
+  ul.done li{padding:7px 0 7px 30px;border-bottom:1px solid var(--rule);position:relative;color:var(--found-ink)}
+  ul.done li:before{content:"\2713";position:absolute;left:5px;color:var(--found-edge);font-weight:700}
+  .foot{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);color:var(--muted);font-size:14px}
+  @media print{
+    body{background:#fff}
+    .page{max-width:none;padding:0;}
+    h2,.band{page-break-after:avoid} .q,.why,.found,.newq,.alert{page-break-inside:avoid}
+    .why,.found,.newq,.alert,.fixnote,.band,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    @page{margin:18mm}
+  }
+  @media (max-width:640px){ .page{padding:28px 20px} h1{font-size:24px} table{font-size:13px} }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>kohlex.com — Handover Verification &amp; Outstanding Questions</h1>
+<p class="sub">Prepared by Kohlex &middot; 14 August 2026 &middot; Companion to <i>Kohlex&#8209;Handover&#8209;Essentials</i>, which is unchanged.</p>
+
+<div class="intro">
+  <p><b>What this is.</b> Before coming back to you, we did our own investigation of kohlex.com using publicly available information only &mdash; public WHOIS records, public DNS records, the public technology profile of the site, and the site&rsquo;s own public TLS certificate. We did not attempt to access, log into, or test anything private.</p>
+  <p>That investigation answered a meaningful number of the questions we had originally sent you. So rather than ask you the same things again, this document does two things:</p>
+  <p><b>Section A &mdash; what we already believe we know.</b> Each item states what we found, where we found it, and when. All we need is a <b>tick to confirm</b>, or a correction if we have it wrong. These should take minutes, not hours.</p>
+  <p><b>Section B &mdash; what we still genuinely cannot see from outside.</b> Credentials, ownership, billing, history and intent are invisible from public records. These are asked in full, each with the reason we need it.</p>
+  <p><b>Section C</b> lists the new questions our research raised &mdash; things we did not know to ask before. <b>Section D</b> flags two dates that need an answer this week regardless of anything else.</p>
+  <p>Nothing here is a criticism. Public records only ever tell half the story, and several of our findings may have a perfectly ordinary explanation you can give us in one line. <b>Where we are wrong, please just say so</b> &mdash; a correction is as useful to us as a confirmation.</p>
+</div>
+
+<h3>How to reply</h3>
+<table>
+  <tr><th style="width:70px">Mark</th><th>Meaning</th></tr>
+  <tr><td><b>&#9989;</b></td><td>Correct as stated &mdash; nothing further needed</td></tr>
+  <tr><td><b>&#9999;</b></td><td>Not correct &mdash; your correction written alongside</td></tr>
+  <tr><td><b>&#128206;</b></td><td>Correct, and the credential / document is attached or sent separately</td></tr>
+  <tr><td><b>&#10060;</b></td><td>Does not exist / never existed</td></tr>
+</table>
+<p class="src">&ldquo;There is none&rdquo; and &ldquo;I don&rsquo;t know&rdquo; are both perfectly good answers, and far more useful to us than silence. A blank line is the only answer we cannot work with.</p>
+
+<!-- ===================== SECTION A ===================== -->
+<div class="band">
+  <h2>Section A — Findings for you to confirm</h2>
+  <p>We believe each of the following is true. Please tick, or correct.</p>
+</div>
+
+<h2>A1. The domain name</h2>
+
+<div class="found">
+  <p style="margin:0"><span class="lab">A1.1 &middot; Found</span><span class="stmt">The registrar is GoDaddy.com, LLC.</span></p>
+  <p class="src">Public WHOIS record for kohlex.com, retrieved 14 August 2026. IANA registrar ID 146; registry domain ID <code>1619383493_DOMAIN_COM-VRSN</code>; abuse contact <code>abuse@godaddy.com</code>, +1&#8209;480&#8209;624&#8209;2505.</p>
+  <p class="tick"><b>Your confirmation:</b> &#9744; correct &nbsp; &#9744; correction: __________________________</p>
+</div>
+<p class="why"><b>Answers Essentials 1.1</b> (the &ldquo;which registrar&rdquo; half). We still need the account access itself &mdash; see B1.1.</p>
+
+<div class="found">
+  <p style="margin:0"><span class="lab">A1.2 &middot; Found</span><span class="stmt">The domain was first registered on 7 October 2010 and expires on 7 October 2026.</span></p>
+  <p class="src">Public WHOIS, 14 August 2026. Record last updated 8 October 2025.</p>
+  <p class="tick"><b>Your confirmation:</b> &#9744; correct &nbsp; &#9744; correction: __________________________</p>
+</div>
+<p class="why"><b>Answers the &ldquo;when does it expire&rdquo; half of Essentials 1.2.</b> This is <b>54 days from today</b> &mdash; see Section D.</p>
+
+<div class="found">
+  <p style="margin:0"><span class="lab">A1.3 &middot; Found</span><span class="stmt">DNS is hosted at GoDaddy, on nameservers <code>ns09.domaincontrol.com</code> and <code>ns10.domaincontrol.com</code>.</span></p>
+  <p class="src">Public WHOIS and live DNS lookup, both 14 August 2026. It is <i>not</i> on Cloudflare or a third-party DNS provider.</p>
+  <p class="tick"><b>Your confirmation:</b> &#9744; correct &nbsp; &#9744; correction: __________________________</p>
+</div>
+<p class="why"><b>Answers Essentials 1.3</b> (the &ldquo;where&rdquo; half). We still need panel access and a full zone export &mdash; see B1.3.</p>
+
+<div class="found">
+  <p style="margin:0"><span class="lab">A1.4 &middot; Found</span><span class="stmt">The domain is registered behind the &ldquo;Domains By Proxy, LLC&rdquo; privacy service, so the true registrant is not publicly visible.</span></p>
+  <p class="src">Public WHOIS, 14 August 2026 &mdash; registrant, admin and technical contacts all show &ldquo;Registration Private&rdquo;, Domains By Proxy, 100 S. Mill Ave, Tempe, Arizona.</p>
+  <p class="tick"><b>Your confirmation:</b> &#9744; correct &nbsp; &#9744; correction: __________________________</p>
+</div>
+<p class="why">This is a normal, sensible privacy setting and not a problem in itself. But it means we <b>cannot verify from public record that Kohlex Ltd is the underlying registrant.</b> That confirmation now has to come from you in writing &mdash; see B7.1.</p>
+
+<div class="found">
+  <p style="margin:0"><span class="lab">A1.5 &middot; Found</span><span class="stmt">The domain carries a full registrar lock &mdash; <code>clientTransferProhibited</code>, <code>clientUpdateProhibited</code>, <code>clientDeleteProhibited</code>, <code>clientRenewProhibited</code>. DNSSEC is not enabled (&ldquo;unsigned&rdquo;).</span></p>
+  <p class="src">Public WHOIS, 14 August 2026.</p>
+  <p class="tick"><b>Your confirmation:</b> &#9744; correct &nbsp; &#9744; correction: __________________________</p>
+</div>
+<p class="why">The locks are good practice and we are not asking for them to be removed casually. But they mean a transfer to a Kohlex-controlled account cannot happen without the registrar login <i>and</i> an EPP/auth code &mdash; see B1.1 and C2.</p>
+
+<div class="found">
+  <p style="margin:0"><span class="lab">A1.6 &middot; Found</span><span class="stmt">Apart from <code>www</code>, no common subdomain of kohlex.com currently resolves.</span></p>
+  <p class="src">Live DNS sweep, 14 August 2026, covering <code>www</code>, <code>blog</code>, <code>staging</code>, <code>dev</code>, <code>test</code>, <code>old</code>, <code>mail</code>, <code>webmail</code>, <code>ftp</code>, <code>cpanel</code>, <code>portal</code>, <code>intranet</code>, <code>shop</code>, <code>api</code>, <code>vpn</code>, <code>remote</code>, <code>autodiscover</code>, <code>direct</code>, <code>origin</code>. Only <code>www.kohlex.com</code> answered, pointing at the same address as the main site.</p>
+  <p class="tick"><b>Your confirmation:</b> &#9744; correct &nbsp; &#9744; correction: __________________________</p>
+</div>
+<p class="why"><b>Partly answers Essentials 1.5.</b> It is good news &mdash; it suggests no forgotten staging site is sitting exposed. But a sweep only finds names we can guess. See B1.5 and C9.</p>
+
+<h2>A2. Hosting and what sits in front of the site</h2>
+
+<div class="found">
+  <p style="margin:0"><span class="lab">A2.1 &middot; Found</span><span class="stmt">kohlex.com is served from IP address 192.124.249.159, which belongs to Sucuri (AS30148), registered in Menifee, California. Sucuri is a website firewall and reverse-proxy service.</span></p>
+  <p class="src">Live DNS lookup and public hosting lookup, both 14 August 2026.</p>
+  <p class="tick"><b>Your confirmation:</b> &#9744; correct &nbsp; &#9744; correction: __________________________</p>
+</div>
+<p class="why">This substantially <b>answers Essentials 2.7</b> &mdash; yes, there is something sitting in front of the site. It also means the address the world sees is the firewall, not the actual server, so the real hosting provider is deliberately hidden from public view. We therefore still have to ask who the actual host is (B2.1) and who owns the Sucuri account (C6).</p>
+
+<div class="found">
+  <p style="margin:0"><span class="lab">A2.2 &middot; Found</span><span class="stmt">That firewall is actively filtering traffic. Requests to https://kohlex.com/ from a non-browser client are refused with HTTP 403 Forbidden.</span></p>
+  <p class="src">Live HTTP request, 14 August 2026. The site loads normally in an ordinary browser.</p>
+  <p class="tick"><b>Your confirmation:</b> &#9744; correct &nbsp; &#9744; correction: __________________________</p>
+</div>
+<p class="why">We are not flagging this as a fault &mdash; blocking automated traffic is exactly what the service is for. We raise it because the same rule can also block Google&rsquo;s crawler, uptime monitors and link-checking tools, which is directly relevant to the broken-link work. See C11.</p>
+
+<div class="found">
+  <p style="margin:0"><span class="lab">A2.3 &middot; Found</span><span class="stmt">The site is built on WordPress, and has been since at least November 2013.</span></p>
+  <p class="src">Public technology profile of kohlex.com, data current to July 2026.</p>
+  <p class="tick"><b>Your confirmation:</b> &#9744; correct &nbsp; &#9744; correction: __________________________</p>
+</div>
+<p class="why">Confirms the platform assumption behind the whole Essentials document. We are <b>not</b> proposing to change it. The PHP, MySQL and WordPress version numbers are not publicly visible &mdash; see B2.4.</p>
+
+<div class="found">
+  <p style="margin:0"><span class="lab">A2.4 &middot; Found</span><span class="stmt">The hosting signature changed around September 2023, and the previous arrangement (recorded as dedicated / shared / VPS hosting) ended around February 2021.</span></p>
+  <p class="src">Public technology profile history, data current to July 2026.</p>
+  <p class="tick"><b>Your confirmation:</b> &#9744; correct &nbsp; &#9744; correction: __________________________</p>
+</div>
+<p class="why">We read this as the site having moved host at least once. We would like to know what moved, when, and whether anything was left behind at the old provider &mdash; see C7.</p>
+
+<div class="found">
+  <p style="margin:0"><span class="lab">A2.5 &middot; Found</span><span class="stmt">The SSL certificate is a purchased GoDaddy certificate, issued 20 September 2025 and expiring 20 October 2026, covering kohlex.com and www.kohlex.com.</span></p>
+  <p class="src">Live TLS certificate inspection, 14 August 2026. Issuer: &ldquo;Go Daddy Secure Certificate Authority &mdash; G2&rdquo;.</p>
+  <p class="tick"><b>Your confirmation:</b> &#9744; correct &nbsp; &#9744; correction: __________________________</p>
+</div>
+<p class="why"><b>Answers most of Essentials 2.6.</b> Two things follow: it is <b>paid, not free auto-renewing Let&rsquo;s Encrypt</b>, so somebody is buying it and needs to keep buying it; and it expires 20 October 2026 &mdash; thirteen days after the domain. See Section D.</p>
+
+<h2>A3. Email and the contact form — the most important section</h2>
+
+<div class="found">
+  <p style="margin:0"><span class="lab">A3.1 &middot; Found</span><span class="stmt">Kohlex email runs on Google Workspace.</span></p>
+  <p class="src">Live DNS MX lookup, 14 August 2026: <code>aspmx.l.google.com</code> and the four <code>alt*.aspmx.l.google.com</code> servers, which are Google Workspace&rsquo;s mail servers.</p>
+  <p class="tick"><b>Your confirmation:</b> &#9744; correct &nbsp; &#9744; correction: __________________________</p>
+</div>
+<p class="why"><b>Answers Essentials 4.1</b> (the &ldquo;which platform&rdquo; half). We still need admin access &mdash; see B4.1.</p>
+
+<div class="found">
+  <p style="margin:0"><span class="lab">A3.2 &middot; Found</span><span class="stmt">SPF, DKIM and DMARC are all published for kohlex.com. The current values are:</span></p>
+  <table style="margin:12px 0 0">
+    <tr><th style="width:110px">Record</th><th>Value found, 14 August 2026</th></tr>
+    <tr><td><b>SPF</b></td><td><code>v=spf1 include:_spf.google.com ~all</code></td></tr>
+    <tr><td><b>DKIM</b></td><td>Selector <code>google._domainkey</code> &mdash; valid 2048-bit RSA key published</td></tr>
+    <tr><td><b>DMARC</b></td><td><code>v=DMARC1; p=reject; sp=reject; pct=100; rua=mailto:dmarc@kohlex.com; ruf=mailto:report@kohlex.com</code></td></tr>
+  </table>
+  <p class="tick"><b>Your confirmation:</b> &#9744; correct &nbsp; &#9744; correction: __________________________</p>
+</div>
+<p class="why">This <b>fully answers Essentials 4.4</b>, and we no longer need to ask it. Somebody set this up competently &mdash; DMARC at <code>p=reject</code> with <code>pct=100</code> is a strict, well-configured policy.</p>
+
+<div class="alert">
+  <p style="margin:0 0 8px"><b>A3.3 &mdash; Our reading of those three records, which we would genuinely like you to check.</b></p>
+  <p style="margin:0 0 8px">Taken together, they mean that any email the website sends <i>directly from the web server</i> is <b>rejected outright by Gmail and Outlook &mdash; not sent to junk, rejected.</b></p>
+  <ul style="margin:0 0 8px;padding-left:20px">
+    <li>The SPF record authorises <b>Google&rsquo;s mail servers only</b>. It contains no <code>include:</code> for SendGrid, Amazon SES, Mailgun, Postmark or any other relay, and no <code>ip4:</code> entry for a web server.</li>
+    <li>The DMARC policy is <code>p=reject</code> at <code>pct=100</code> &mdash; if a message fails both SPF and DKIM alignment, the receiving mail system is instructed to <b>reject 100% of it</b>, not quarantine it.</li>
+    <li>WordPress&rsquo;s built-in mail function sends directly from the web server, which is not in that SPF record and cannot DKIM-sign as kohlex.com.</li>
+    <li>Therefore, unless a relay is configured inside WordPress that we cannot see from outside, contact form mail addressed <i>from</i> kohlex.com would fail authentication and be rejected at the recipient&rsquo;s end &mdash; silently, as far as the website is concerned.</li>
+  </ul>
+  <p style="margin:0"><b>If this is right, it is a complete and sufficient explanation for enquiries never arriving, and it also tells us the fix. If it is wrong &mdash; because a relay is configured inside WordPress, or the form sends from a different domain &mdash; then telling us so is the single most valuable answer in this entire document.</b> See B4.2.</p>
+  <p class="tick" style="border-top-color:#f0c4c4"><b>Your confirmation:</b> &#9744; our reading is correct &nbsp; &#9744; not correct, because: __________________________</p>
+</div>
+
+<div class="found">
+  <p style="margin:0"><span class="lab">A3.4 &middot; Found</span><span class="stmt">There is no SMTP relay authorised at DNS level for this domain.</span></p>
+  <p class="src">Derived from the SPF record above, 14 August 2026.</p>
+  <p class="tick"><b>Your confirmation:</b> &#9744; correct &nbsp; &#9744; correction: __________________________</p>
+</div>
+<p class="why">Effectively <b>answers Essentials 4.2</b>, but only at the DNS layer. A relay could still be configured inside WordPress and simply be failing SPF &mdash; which would produce exactly the symptoms we see. We need you to confirm which of the two situations is true. See B4.2.</p>
+
+<div class="found">
+  <p style="margin:0"><span class="lab">A3.5 &middot; Found</span><span class="stmt">Two mailboxes are already receiving DMARC failure reports: <code>dmarc@kohlex.com</code> and <code>report@kohlex.com</code>.</span></p>
+  <p class="src">Taken from the <code>rua=</code> and <code>ruf=</code> fields of the live DMARC record, 14 August 2026.</p>
+  <p class="tick"><b>Your confirmation:</b> &#9744; correct &nbsp; &#9744; correction: __________________________</p>
+</div>
+<p class="why">These mailboxes have been collecting a daily record of every message that failed authentication while claiming to be from kohlex.com &mdash; which, if A3.3 is right, includes every lost contact form enquiry. <b>This is potentially the evidence trail for the entire problem.</b> See C10.</p>
+
+<h2>A4. What is installed on the site</h2>
+
+<div class="found">
+  <p style="margin:0"><span class="lab">A4.1 &middot; Found</span><span class="stmt">The contact form is Contact Form 7, present continuously since January 2014 and still there as of July 2026.</span></p>
+  <p class="src">Public technology profile, data current to July 2026.</p>
+  <p class="tick"><b>Your confirmation:</b> &#9744; correct &nbsp; &#9744; correction: __________________________</p>
+</div>
+<p class="why">Answers part of Essentials 3.3 and tells us exactly which form plugin to test against.</p>
+
+<div class="found">
+  <p style="margin:0"><span class="lab">A4.2 &middot; Found</span><span class="stmt">No CAPTCHA or spam-protection service has been detected on the site since December 2020.</span></p>
+  <p class="src">Public technology profile: a CAPTCHA/bot-detection service ran November 2013 &ndash; December 2020, a second August &ndash; December 2020, and an earlier CAPTCHA plugin February &ndash; December 2014. Nothing detected since.</p>
+  <p class="tick"><b>Your confirmation:</b> &#9744; correct &nbsp; &#9744; correction: __________________________</p>
+</div>
+<p class="why">This substantially <b>answers Essentials 5.2</b> &mdash; we now expect the answer to be &ldquo;there is no reCAPTCHA account any more&rdquo;. Please confirm, because a Contact Form 7 installation whose CAPTCHA keys were removed or left half-configured is one of the classic causes of a form that silently refuses every submission.</p>
+
+<div class="found">
+  <p style="margin:0"><span class="lab">A4.3 &middot; Found</span><span class="stmt">The following are currently detected on the site (last seen July 2026):</span></p>
+  <table style="margin:12px 0 0">
+    <tr><th>What</th><th>Category</th><th style="width:110px">First detected</th></tr>
+    <tr><td>WordPress</td><td>Content management system</td><td>Nov 2013</td></tr>
+    <tr><td>Contact Form 7</td><td>Contact form</td><td>Jan 2014</td></tr>
+    <tr><td>Yoast SEO</td><td>SEO</td><td>Oct 2022</td></tr>
+    <tr><td>Google Tag Manager</td><td>Tag management</td><td>Dec 2015</td></tr>
+    <tr><td>A Google Analytics tag</td><td>Analytics</td><td>Nov 2013</td></tr>
+    <tr><td>HubSpot</td><td>CRM / marketing automation &mdash; <b>paid</b></td><td>Jan 2017</td></tr>
+    <tr><td>Apollo.io</td><td>B2B sales data &mdash; <b>paid</b></td><td>Jun 2024</td></tr>
+    <tr><td>Zoom (live chat / video)</td><td>Chat &amp; conferencing &mdash; <b>paid</b></td><td>Jun 2020</td></tr>
+    <tr><td>A page-builder addon stack</td><td>Page builder (consistent with Avada / Fusion)</td><td>Oct 2022</td></tr>
+    <tr><td>A caching / performance plugin</td><td>Performance</td><td>Dec 2022</td></tr>
+    <tr><td>A privacy / cookie-consent tool</td><td>Privacy compliance</td><td>Jun 2024</td></tr>
+    <tr><td>A team messaging platform</td><td>Internal communications &mdash; <b>paid</b></td><td>Jan 2023</td></tr>
+    <tr><td>A website security / bot-detection service</td><td>Security &mdash; <b>paid</b></td><td>Dec 2025</td></tr>
+    <tr><td>WP PageNavi, WordPress Carousel, Font Awesome, Google Fonts, Sitelinks Search Box</td><td>Widgets &amp; assets</td><td>2013&ndash;2022</td></tr>
+  </table>
+  <p class="tick"><b>Your confirmation:</b> &#9744; correct &nbsp; &#9744; corrections / additions: __________________________</p>
+</div>
+<p class="why">This gets us a long way into <b>Essentials 3.3 and 5.3</b>. Please treat it as our first draft of the inventory and correct it &mdash; public detection tools see only what loads in the browser, so they miss anything server-side and occasionally report something removed but left a trace. What we cannot see at all is <b>which of these are paid, whose account they sit in, and who renews them.</b> See B3.3 and B5.4.</p>
+
+<div class="found">
+  <p style="margin:0"><span class="lab">A4.4 &middot; Found</span><span class="stmt">The homepage chat widget appears to be Zoom, present since June 2020. An earlier, different live-chat platform ran January 2014 &ndash; April 2019 and is gone.</span></p>
+  <p class="src">Public technology profile, data current to July 2026.</p>
+  <p class="tick"><b>Your confirmation:</b> &#9744; correct &nbsp; &#9744; correction: __________________________</p>
+</div>
+<p class="why">Partly <b>answers Essentials 5.1</b>. We still need to know whose Zoom account it is and whether there is a contract behind it before we touch it. See B5.1.</p>
+
+<div class="found">
+  <p style="margin:0"><span class="lab">A4.5 &middot; Found</span><span class="stmt">The estimated cost of the paid technology detected on the site is in the order of $3,800+ per month.</span></p>
+  <p class="src">Public technology profile estimate, July 2026. This is a modelled figure, not a bill.</p>
+  <p class="tick"><b>Your confirmation:</b> &#9744; roughly right &nbsp; &#9744; actual figure: __________________________</p>
+</div>
+<p class="why">We quote it only to explain why <b>Essentials 5.4</b> matters so much. We are not treating it as accurate &mdash; please replace it with the real list. See B5.4.</p>
+
+<div class="found">
+  <p style="margin:0"><span class="lab">A4.6 &middot; Found</span><span class="stmt">Several tracking tools were installed in the past and have since been removed.</span></p>
+  <p class="src">Public technology profile: CrazyEgg (ended July 2020), Lead Forensics (ended October 2015), Leadin (ended May 2017), Whois Visiting (ended November 2017), Google Conversion Tracking (ended October 2015), and an older live-chat platform (ended April 2019).</p>
+  <p class="tick"><b>Your confirmation:</b> &#9744; correct &nbsp; &#9744; correction: __________________________</p>
+</div>
+<p class="why">We list these so nobody is surprised by leftover code or a dormant billing relationship. If any of these accounts still exist and are still being charged, we would like to know. See B5.4.</p>
+
+<h2>A5. Analytics and search</h2>
+
+<div class="found">
+  <p style="margin:0"><span class="lab">A5.1 &middot; Found</span><span class="stmt">A Google site-verification record is published on the domain: <code>google-site-verification=qDyMyhhKFoT35ItzcbaqfecOM9IDMvPQeVC9Kg4O08Y</code>.</span></p>
+  <p class="src">Live DNS TXT lookup, 14 August 2026.</p>
+  <p class="tick"><b>Your confirmation:</b> &#9744; correct &nbsp; &#9744; correction: __________________________</p>
+</div>
+<p class="why">This tells us that <b>some</b> Google property &mdash; most likely Google Search Console, possibly Google Workspace &mdash; has been verified against kohlex.com by someone. That partly <b>answers Essentials 6.2</b>: the property probably exists. What we cannot see is <b>whose Google account holds it</b>, and that is the part we need. See B6.2.</p>
+
+<div class="found">
+  <p style="margin:0"><span class="lab">A5.2 &middot; Found</span><span class="stmt">A Google Analytics tag has been present since 2013, but the specific Universal Analytics signatures were last detected in September 2015. Google Tag Manager has been present since December 2015.</span></p>
+  <p class="src">Public technology profile, data current to July 2026.</p>
+  <p class="tick"><b>Your confirmation:</b> &#9744; correct &nbsp; &#9744; correction: __________________________</p>
+</div>
+<p class="why">This narrows <b>Essentials 6.1</b> but does not close it. We still cannot tell from outside whether a <b>GA4</b> property exists and is collecting, or whether the tag on the page is firing into a property that no longer receives data. Since Universal Analytics stopped collecting in July 2023, this determines whether there is any traffic data at all for the last three years. See B6.1.</p>
+
+<!-- ===================== SECTION B ===================== -->
+<div class="band">
+  <h2>Section B — Questions we still need answered</h2>
+  <p>None of the following can be discovered from outside. Each one blocks a specific piece of work.</p>
+</div>
+
+<h2>B1. Domain and DNS</h2>
+
+<p class="q"><span class="num">B1.1</span> We know the registrar is GoDaddy (A1.1) and that the domain is transfer-locked (A1.5). Please provide the GoDaddy account login, or transfer the domain into an account we control &mdash; which will require you to unlock it and supply the EPP/auth code.</p>
+<p class="why"><b>Why:</b> knowing who the registrar is does not let us do anything. Without the account we cannot renew the domain, change DNS, reissue the certificate, or stop it lapsing.</p>
+
+<p class="q"><span class="num">B1.2</span> Is auto-renew switched on for the domain, and whose payment card is it billed to? Is that card still valid?</p>
+<p class="why"><b>Why:</b> A1.2 tells us the expiry date but not whether anyone is paying it. An expired card on a domain that renews in eight weeks takes the website and all company email down on the same day. See Section D.</p>
+
+<p class="q"><span class="num">B1.3</span> Please provide access to the GoDaddy DNS panel and a full export of the current zone.</p>
+<p class="why"><b>Why:</b> we have reconstructed the public records ourselves (A1.3, A3.2, A5.1), but a zone file contains internal and non-public records we cannot see &mdash; verification records, service endpoints, old entries. We need the complete picture before we change anything.</p>
+
+<p class="q"><span class="num">B1.4</span> For <b>every</b> account you hand over (registrar, DNS, hosting, Sucuri, WordPress, Google Workspace, HubSpot, and any other): is two-factor authentication switched on, whose phone or authenticator app receives the codes, and what email address and phone number are set as the account&rsquo;s recovery contacts? Where 2FA sits on a personal device, please move it to a Kohlex-controlled address or app before handover, and send us any backup/recovery codes.</p>
+<p class="why"><b>Why: this is the single most common way a handover fails</b>, and nothing in our research can touch it. A password on its own is not access &mdash; if the login asks for a code that goes to a phone we do not have, or the &ldquo;forgot password&rdquo; link mails someone who has left, we are locked out even though we hold the password. Please check this one item for every account before sending anything.</p>
+
+<p class="q"><span class="num">B1.5</span> Our sweep found no staging, blog or admin subdomain (A1.6) &mdash; but it could only test names we guessed. Are there any others, including names that would not be obvious? And is there anything running on the domain that is not a website at all: an FTP area, a mail-only host, a service endpoint?</p>
+<p class="why"><b>Why:</b> forgotten sub-sites are the most common source of security breaches and of Google showing old, wrong pages. We need the full list so nothing is left unattended.</p>
+
+<h2>B2. Hosting</h2>
+
+<p class="q"><span class="num">B2.1</span> Sucuri sits in front of the site and hides the real server (A2.1). <b>Who is the actual hosting provider behind it?</b> Please give the plan, the region, the control-panel address and the login.</p>
+<p class="why"><b>Why: this is the single biggest gap left in our research.</b> It is where the website&rsquo;s files and database actually sit, and no repair of any kind is possible without it.</p>
+
+<p class="q"><span class="num">B2.2</span> Is hosting paid by Kohlex directly, or bought through you and resold? If resold, can it be moved into a Kohlex account, and what notice is needed?</p>
+<p class="why"><b>Why:</b> if the account is in your name we can be locked out at any time. It needs to be in Kohlex&rsquo;s own name so the site is genuinely ours to maintain.</p>
+
+<p class="q"><span class="num">B2.3</span> Please provide SFTP or SSH access, and the database details (host, database name, username, password).</p>
+<p class="why"><b>Why:</b> some fixes &mdash; broken theme code, a stuck plugin, a corrupted page &mdash; can only be done at file and database level, not from inside WordPress. It is also the only way to see the mail configuration that would settle A3.3 one way or the other.</p>
+
+<p class="q"><span class="num">B2.4</span> We know it is WordPress (A2.3) but not the versions. What PHP, MySQL and WordPress versions are currently running?</p>
+<p class="why"><b>Why:</b> old versions are the number-one cause of both hacks and &ldquo;the site broke when we updated something&rdquo;. We need to know what we are starting from before we touch anything.</p>
+
+<p class="q"><span class="num">B2.5</span> Are backups being taken? How often, kept how long, stored where &mdash; and has a restore ever actually been tested?</p>
+<p class="why"><b>Why:</b> before changing anything on a live site we must be able to put it back. An untested backup is not a backup, and none of this is visible from outside.</p>
+
+<p class="q"><span class="num">B2.6</span> Who buys and renews the GoDaddy SSL certificate identified in A2.5, and is that renewal automatic?</p>
+<p class="why"><b>Why:</b> it is a <b>paid</b> certificate expiring 20 October 2026. Unlike a free auto-renewing certificate, it will not renew itself if nobody pays. When it lapses, every visitor sees a red &ldquo;not secure&rdquo; warning and most simply leave.</p>
+
+<h2>B3. Inside WordPress</h2>
+
+<p class="q"><span class="num">B3.1</span> Please create an <b>Administrator</b> account for us, and send the full list of existing admin users.</p>
+<p class="why"><b>Why:</b> this is how we edit pages, fix links and update content. The existing list matters because accounts belonging to people who have left are a live security risk we will want to close &mdash; and no external research can ever reveal who holds a WordPress login.</p>
+
+<p class="q"><span class="num">B3.2</span> The page-builder signature we detected (A4.3) is consistent with Avada/Fusion Builder. Please confirm the theme, and tell us whether the licence is registered to Kohlex, whether it is still valid, and which Envato/ThemeForest account holds it.</p>
+<p class="why"><b>Why:</b> without a valid licence we cannot download theme updates or get support &mdash; so we cannot fix theme-level bugs or keep the design working on new browsers. Licence status is never publicly visible.</p>
+
+<p class="q"><span class="num">B3.3</span> Please correct and complete the plugin inventory in A4.3, marking which are paid, whether the licence is active, who renews it, and the annual cost.</p>
+<p class="why"><b>Why:</b> our list is what a browser can see. It misses everything server-side and cannot see a single licence key. Paid plugins stop updating when a licence lapses, and broken plugins are a very common cause of broken pages and dead forms.</p>
+
+<p class="q"><span class="num">B3.4</span> Has any custom code been written for this site &mdash; a child theme, custom plugin, or snippets pasted into theme files? Where is it, and does Kohlex own it?</p>
+<p class="why"><b>Why:</b> custom code is completely invisible from outside and stays invisible until it breaks. If we do not know it exists, a routine update can take a page down and we will not know why. We also need written confirmation Kohlex owns it, so we are allowed to change it.</p>
+
+<p class="q"><span class="num">B3.5</span> Is the site&rsquo;s code kept in version control (GitHub, Bitbucket, GitLab)? If so, please give access.</p>
+<p class="why"><b>Why:</b> it gives us the history of what changed and when, so we can undo a bad change safely instead of guessing.</p>
+
+<p class="q"><span class="num">B3.6</span> Has the site ever been hacked, defaced, or cleaned of malware? <i>(See also C8 &mdash; a security service appears to have been added in December 2025, and we would like to know what prompted it.)</i></p>
+<p class="why"><b>Why:</b> sites compromised once usually still have a back door left behind. If it has happened, we check for leftovers before doing anything else.</p>
+
+<p class="q"><span class="num">B3.7</span> Are there any passwords or API keys written directly into <code>wp-config.php</code> or theme files?</p>
+<p class="why"><b>Why:</b> these need to be changed at handover. Anything hard-coded stays valid for whoever has seen the files, even after every account password is changed.</p>
+
+<h2>B4. Email and the contact form</h2>
+
+<p class="q"><span class="num">B4.1</span> We know mail runs on Google Workspace (A3.1). Who holds Google Workspace <b>super-admin</b> access, and can it be transferred to Kohlex?</p>
+<p class="why"><b>Why:</b> the website sends mail through this, and the DMARC evidence in A3.5 lives inside it. Without admin we cannot prove whether a contact form is or is not delivering.</p>
+
+<div class="alert">
+  <p style="margin:0 0 8px"><b>B4.2 &mdash; This is the most important question in the document.</b></p>
+  <p style="margin:0 0 8px">Is there an SMTP relay configured <i>inside WordPress</i> &mdash; a plugin such as WP Mail SMTP, Post SMTP or similar &mdash; pointing at SendGrid, Amazon SES, Postmark, Google Workspace SMTP or anything else? If yes, please provide the account and tell us which sending domain it uses. <b>If none has ever existed, please say so explicitly.</b></p>
+  <p style="margin:0"><b>Why:</b> DNS says no relay is authorised (A3.4). If that means none exists, then WordPress has been sending mail directly and DMARC has been rejecting it &mdash; which explains everything. If instead a relay does exist inside WordPress but is not in the SPF record, the same rejection happens for a different reason and the fix is different. <b>We cannot tell which from outside, and the two need opposite repairs.</b> A one-line answer here saves us days.</p>
+</div>
+
+<p class="q"><span class="num">B4.3</span> Which mailbox was the website&rsquo;s contact form supposed to deliver to, and has anybody been checking it?</p>
+<p class="why"><b>Why:</b> we need one confirmed destination address to test against. Until we have it, we cannot tell a fixed form from a broken one &mdash; and no public record anywhere contains this.</p>
+
+<p class="q"><span class="num">B4.4</span> Roughly how many enquiries has the website produced in the last 24 months?</p>
+<p class="why"><b>Why:</b> it tells us whether the form has been broken all along, and gives us a baseline to prove the fix worked. If the answer is &ldquo;none that we know of&rdquo;, that is itself an important answer and consistent with what we found in A3.3.</p>
+
+<p class="q"><span class="num">B4.5</span> Is there any CRM or inbox where historical website leads were logged? HubSpot has been on the site since January 2017 (A4.3) &mdash; were enquiries ever flowing into it?</p>
+<p class="why"><b>Why:</b> if HubSpot captured leads the form did not deliver by email, there may be years of enquiries sitting in a system nobody is reading. That is worth checking before we conclude they were lost.</p>
+
+<h2>B5. Bolted-on services</h2>
+
+<p class="q"><span class="num">B5.1</span> The chat widget appears to be Zoom (A4.4). Who installed it, whose account is it on, is there a contract behind it, and can it be removed without breaking anything?</p>
+<p class="why"><b>Why:</b> it currently appears to be a leftover. We want to either make it work properly or take it off &mdash; but not delete something that is under a paid contract, and account ownership is not publicly visible.</p>
+
+<p class="q"><span class="num">B5.2</span> Please confirm A4.2 &mdash; that there is no longer any reCAPTCHA or spam-protection account registered for kohlex.com. If keys do still exist somewhere, please provide the Google account.</p>
+<p class="why"><b>Why:</b> if spam-protection keys are present but wrong or expired, the contact form silently refuses every submission. This is a common invisible cause of &ldquo;nobody ever contacts us&rdquo;, and it interacts directly with B4.2.</p>
+
+<p class="q"><span class="num">B5.3</span> For each third-party service in A4.3 &mdash; HubSpot, Apollo.io, Zoom, the consent tool, the messaging platform, the security service &mdash; please tell us which account it sits in and who administers it.</p>
+<p class="why"><b>Why:</b> we can see that they are installed. We cannot see whose they are. Each of these can break a page or slow it down, and each needs an owner. We cannot maintain what we cannot log into.</p>
+
+<p class="q"><span class="num">B5.4</span> Please list every subscription attached to the website that we would be taking on, with renewal dates and amounts &mdash; including any of the removed tools in A4.6 that may still be billing.</p>
+<p class="why"><b>Why:</b> so nothing lapses unnoticed and takes a working feature down with it, and so nothing keeps charging for a tool removed years ago. Our $3,800/month estimate in A4.5 is a guess and we would rather have your figures.</p>
+
+<h2>B6. Analytics and search visibility</h2>
+
+<p class="q"><span class="num">B6.1</span> Does a <b>GA4</b> property exist for kohlex.com, and is it collecting? Please give access to the Google Analytics account, and to the Google Tag Manager container detected in A4.3.</p>
+<p class="why"><b>Why:</b> A5.2 tells us a tag is on the page but not whether anything is receiving the data. Universal Analytics stopped collecting in July 2023 &mdash; if nothing replaced it, the site has recorded nothing for three years and we cannot measure whether our fixes help.</p>
+
+<p class="q"><span class="num">B6.2</span> Who owns the Google account behind the verification record in A5.1, and is there a Google Search Console property for kohlex.com?</p>
+<p class="why"><b>Why:</b> Search Console is where Google reports broken pages, indexing problems and search errors. It is our fastest route to every broken link on the site instead of hunting manually &mdash; and it is also where we would see whether the firewall in A2.2 is blocking Google&rsquo;s crawler.</p>
+
+<p class="q"><span class="num">B6.3</span> Do you hold any exported historical traffic data from before July 2023?</p>
+<p class="why"><b>Why:</b> it is the only &ldquo;before&rdquo; picture we will ever get. Once the old account closes, it is gone permanently and no research can recover it.</p>
+
+<p class="q"><span class="num">B6.4</span> Is there a Google Business Profile, Google Ads account, or Bing Webmaster account tied to the site?</p>
+<p class="why"><b>Why:</b> these show wrong addresses and dead links publicly, and they are fixed in different places from the website itself.</p>
+
+<h2>B7. Ownership — are we allowed to change it?</h2>
+
+<p class="q"><span class="num">B7.1</span> Because the registration is behind a privacy proxy (A1.4), we cannot verify the registrant from public record. Please confirm <b>in writing</b> that the underlying registrant of kohlex.com is Kohlex the legal entity, and not an individual or your own company.</p>
+<p class="why"><b>Why:</b> this is now a documented gap rather than an assumption. If the domain is registered to an individual or to a vendor, Kohlex does not actually control its own address, and every other item in this document rests on sand.</p>
+
+<p class="q"><span class="num">B7.2</span> Is there a written contract or agreement covering the work done on kohlex.com? Please share it.</p>
+<p class="why"><b>Why:</b> it tells us what was agreed, what is still owed, and &mdash; most importantly &mdash; who owns the result.</p>
+
+<p class="q"><span class="num">B7.3</span> Does that agreement assign intellectual property in the website&rsquo;s code, design and content to Kohlex? If not, who owns it today?</p>
+<p class="why"><b>Why: this is the critical one.</b> If the site&rsquo;s design or custom code is not Kohlex&rsquo;s property, we are not legally free to modify it, and we would need written permission before touching it.</p>
+
+<p class="q"><span class="num">B7.4</span> Can you confirm in writing that all theme, plugin and stock-image licences on the site are transferable to Kohlex?</p>
+<p class="why"><b>Why:</b> some licences are tied to the buyer&rsquo;s account and do not move. If one does not transfer, we have to buy it again or replace that component &mdash; better to find out now than after it stops working.</p>
+
+<p class="q"><span class="num">B7.5</span> Was any content, photography, or design on the site created or licensed by you rather than Kohlex, which would therefore <i>not</i> transfer?</p>
+<p class="why"><b>Why:</b> we need to know which items must be replaced rather than edited, so we do not leave Kohlex using something it has no right to.</p>
+
+<p class="q"><span class="num">B7.6</span> What notice period applies to ending the current arrangement, and are there any exit fees?</p>
+<p class="why"><b>Why:</b> so the handover is planned and clean, with no gap where nobody is looking after the site.</p>
+
+<p class="q"><span class="num">B7.7</span> Would you be willing to stay reachable for questions for 30 days after handover?</p>
+<p class="why"><b>Why:</b> there are always a handful of &ldquo;why was it done this way&rdquo; questions. Half an hour of your time saves us days of guesswork and protects the site from us breaking something we did not understand.</p>
+
+<h2>B8. People</h2>
+
+<p class="q"><span class="num">B8.1</span> For each supplier account &mdash; hosting, registrar, Sucuri, Google Workspace, HubSpot, and any paid plugin or service: who is the account holder on record, and is there a named account manager, support contact or customer reference number we can quote?</p>
+<p class="why"><b>Why:</b> when a server goes down or a licence is disputed, support will only talk to the account holder. Without that name we cannot open a ticket at the moment we most need one.</p>
+
+<p class="q"><span class="num">B8.2</span> Who at your end is our technical contact during handover, and what is the best way and time to reach them?</p>
+<p class="why"><b>Why:</b> so questions during the transition go to a person rather than a shared inbox.</p>
+
+<p class="q"><span class="num">B8.3</span> Is there anyone who has been maintaining this site informally &mdash; a freelancer, a past employee, an agency used for one job &mdash; who still holds access or knowledge?</p>
+<p class="why"><b>Why:</b> these people almost always still have logins nobody has revoked, and they are usually the only ones who know why something was built the way it was.</p>
+
+<p class="q"><span class="num">B8.4</span> Who at Kohlex has been your day-to-day contact, and who has signed off on your invoices?</p>
+<p class="why"><b>Why:</b> so we can pick up the thread internally rather than starting the relationship history from zero.</p>
+
+<!-- ===================== SECTION C ===================== -->
+<div class="band">
+  <h2>Section C — New questions our research raised</h2>
+  <p>These were not in our original document. We only knew to ask them because of what we found.</p>
+</div>
+
+<div class="newq"><p style="margin:0"><span class="num">C1</span> <b>The domain expires on 7 October 2026, 54 days from today. Has it been renewed, or is a renewal scheduled? Please confirm with a screenshot or receipt.</b></p></div>
+<p class="why"><b>Why:</b> this is the highest-consequence item in the entire document, and it has a deadline. If it lapses, kohlex.com and every kohlex.com email address stop working the same day, and recovery gets progressively more expensive and less certain from that point.</p>
+
+<div class="newq"><p style="margin:0"><span class="num">C2</span> The domain carries <code>clientTransferProhibited</code>. Who can unlock it and issue the EPP/auth code?</p></div>
+<p class="why"><b>Why:</b> a transfer to Kohlex control is impossible without both. If the person who can do this is not reachable, we need to know now rather than at the point of transfer.</p>
+
+<div class="newq"><p style="margin:0"><span class="num">C3</span> DNSSEC is not enabled. Was that a deliberate choice?</p></div>
+<p class="why"><b>Why:</b> not a fault, and we are not asking you to change it. We ask because enabling it later without knowing the current setup can break DNS resolution entirely, so we want it on record.</p>
+
+<div class="newq"><p style="margin:0"><span class="num">C4</span> There is a TXT record on the domain reading <code>ek525sk60m6k0rssm42jd4dami</code>. What service does it verify?</p></div>
+<p class="why"><b>Why:</b> it is a verification token for some third-party service we have not identified. Unidentified verification records mean some external service still has a claim on the domain &mdash; we need to know which, so it can be transferred or removed.</p>
+
+<div class="newq"><p style="margin:0"><span class="num">C5</span> Are there any DNS records not visible in a public lookup that we should know about?</p></div>
+<p class="why"><b>Why:</b> we reconstructed A, MX, TXT, SPF, DKIM and DMARC ourselves, but a zone can contain records we would never guess the name of. This is the gap B1.3 fills.</p>
+
+<div class="newq"><p style="margin:0"><span class="num">C6</span> <b>Who owns and pays for the Sucuri firewall account, and what is the real origin server address behind it?</b></p></div>
+<p class="why"><b>Why:</b> whoever controls Sucuri controls whether the site is reachable at all &mdash; it can be switched off from a dashboard we do not have. We also cannot work on a server whose address we do not know.</p>
+
+<div class="newq"><p style="margin:0"><span class="num">C7</span> What changed around September 2023? The hosting signature of the site shifted at that point.</p></div>
+<p class="why"><b>Why:</b> a host migration is the moment things get left behind &mdash; old files at the previous provider, DNS entries pointing at a server that no longer exists, a backup regime that quietly stopped. If a move happened, we want to know what came with it and what did not.</p>
+
+<div class="newq"><p style="margin:0"><span class="num">C8</span> What happened around December 2025? A website security / bot-detection service appears on the site from that date.</p></div>
+<p class="why"><b>Why:</b> security tooling is usually added for a reason. If it was in response to an incident, that changes our first job entirely &mdash; we would check for leftover back doors before touching anything else. If it was routine housekeeping, that is a fine answer too. This directly informs B3.6.</p>
+
+<div class="newq"><p style="margin:0"><span class="num">C9</span> <code>blog.kohlex.com</code> is recorded in the site&rsquo;s public technology history, but does not resolve today. What happened to it &mdash; is the content archived, and were redirects put in place?</p></div>
+<p class="why"><b>Why:</b> a blog that disappeared without redirects is a common cause of broken inbound links and of Google still serving pages that no longer exist. If there is archived content, it may also be worth restoring rather than rewriting.</p>
+
+<div class="newq"><p style="margin:0"><span class="num">C10</span> <b>Who receives <code>dmarc@kohlex.com</code> and <code>report@kohlex.com</code>? Please send us the last 30 days of DMARC aggregate reports from those mailboxes.</b></p></div>
+<p class="why"><b>Why: this may be the single most valuable thing anyone can send us.</b> Those reports are an automatic daily log, generated by Google and Microsoft, of every message that failed authentication while claiming to come from kohlex.com. If contact form mail has been rejected, it is recorded there, with the sending server&rsquo;s address. It would confirm or demolish our theory in A3.3 in about ten minutes.</p>
+
+<div class="newq"><p style="margin:0"><span class="num">C11</span> Is the 403 response to non-browser traffic (A2.2) a deliberate firewall policy, and can it be adjusted?</p></div>
+<p class="why"><b>Why:</b> the same rule that blocks bad bots can block Google&rsquo;s crawler, uptime monitoring and link-checking tools. Since finding and fixing broken links is our first job, we need to know whether we can whitelist our tooling &mdash; and whether Google has been able to crawl the site at all.</p>
+
+<div class="newq"><p style="margin:0"><span class="num">C12</span> Have you ever received a report that website enquiries were not arriving, and was anything done about it?</p></div>
+<p class="why"><b>Why:</b> asked plainly and without blame. If this has been raised before and investigated, whatever was found saves us repeating the work. If it has never been raised, that is equally useful to know.</p>
+
+<!-- ===================== SECTION D ===================== -->
+<div class="band">
+  <h2>Section D — Two dates that need an answer this week</h2>
+  <p>Everything else in this document can move at your pace. These two cannot.</p>
+</div>
+
+<table>
+  <tr><th style="width:150px">Date</th><th>What happens</th><th>What we need</th></tr>
+  <tr>
+    <td><b>7 October 2026</b></td>
+    <td><b>The kohlex.com domain registration expires.</b> If it is not renewed, the website and every kohlex.com email address stop working that day.</td>
+    <td>Written confirmation that it is renewed or auto-renewing, on a valid card, with a receipt or screenshot. <i>(C1, B1.2)</i></td>
+  </tr>
+  <tr>
+    <td><b>20 October 2026</b></td>
+    <td><b>The GoDaddy SSL certificate expires.</b> It is a purchased certificate, not a free auto-renewing one, so it will not renew itself if nobody pays. Every visitor would then see a red &ldquo;not secure&rdquo; warning.</td>
+    <td>Confirmation of who buys it and whether renewal is automatic. <i>(B2.6, A2.5)</i></td>
+  </tr>
+</table>
+
+<p class="src">Both dates were taken from public records on 14 August 2026 and can be verified independently by anyone in about two minutes. We would rather raise them early and be told they are already handled.</p>
+
+<!-- ===================== SHORT VERSION ===================== -->
+<h2>The short version — what unblocks us</h2>
+
+<p>If nothing else comes back, these are the items that stop us working entirely. Six of the original twelve have now been answered by our own research and no longer need to be asked.</p>
+
+<h3>Still needed from you</h3>
+<ul class="check">
+  <li><b>B1.1</b> &mdash; GoDaddy registrar account access (or transfer + EPP code)</li>
+  <li><b>B1.2 / C1</b> &mdash; Confirmation the domain renewal on 7 October 2026 is covered</li>
+  <li><b>B2.1</b> &mdash; The real hosting provider behind Sucuri, with control panel login</li>
+  <li><b>C6</b> &mdash; Sucuri account access and the origin server address</li>
+  <li><b>B2.3</b> &mdash; SFTP/SSH access and database credentials</li>
+  <li><b>B3.1</b> &mdash; A WordPress administrator account for us, plus the list of existing admins</li>
+  <li><b>B4.2</b> &mdash; Whether an SMTP relay exists inside WordPress <i>(the highest-value single answer)</i></li>
+  <li><b>B4.3</b> &mdash; Where the contact form was meant to deliver</li>
+  <li><b>C10</b> &mdash; The last 30 days of DMARC reports from <code>dmarc@kohlex.com</code></li>
+  <li><b>B2.5</b> &mdash; Confirmation of a working, restorable backup</li>
+  <li><b>B7.1 / B7.3</b> &mdash; Written confirmation that Kohlex is the registrant and owns the code, design and content</li>
+  <li><b>B1.4</b> &mdash; 2FA and recovery details sorted on every account before handover</li>
+</ul>
+
+<h3>Already answered by our research — confirmation only</h3>
+<ul class="done">
+  <li>Registrar identified &mdash; GoDaddy <i>(A1.1)</i></li>
+  <li>Domain expiry date &mdash; 7 October 2026 <i>(A1.2)</i></li>
+  <li>DNS location &mdash; GoDaddy nameservers <i>(A1.3)</i></li>
+  <li>Email platform &mdash; Google Workspace <i>(A3.1)</i></li>
+  <li>SPF, DKIM and DMARC values &mdash; all three published and captured in full <i>(A3.2)</i></li>
+  <li>SSL certificate issuer and expiry &mdash; GoDaddy, 20 October 2026 <i>(A2.5)</i></li>
+  <li>A security service sits in front of the site &mdash; Sucuri <i>(A2.1)</i></li>
+  <li>Platform confirmed as WordPress, contact form is Contact Form 7 <i>(A2.3, A4.1)</i></li>
+</ul>
+
+<!-- ===================== APPENDIX ===================== -->
+<h2>Appendix — how we established all of this</h2>
+
+<p>Every finding in Section A came from one of the following. All are public, all were read-only, and all can be reproduced independently by anyone.</p>
+
+<table>
+  <tr><th style="width:34px">#</th><th>Source</th><th style="width:120px">Date</th><th>What it gave us</th></tr>
+  <tr><td>1</td><td>Public WHOIS record for kohlex.com, via GoDaddy&rsquo;s public WHOIS service</td><td>14 Aug 2026</td><td>Registrar, registration and expiry dates, registrar lock status, nameservers, privacy-proxy registrant, DNSSEC status</td></tr>
+  <tr><td>2</td><td>Public hosting lookup (WhoIsHostingThis)</td><td>14 Aug 2026</td><td>Serving IP address 192.124.249.159, autonomous system AS30148 (Sucuri), server location</td></tr>
+  <tr><td>3</td><td>Public technology profile of kohlex.com (BuiltWith detailed report)</td><td>data current to Jul 2026</td><td>Platform, plugins, tracking tools, chat widget, historical install and removal dates, hosting-signature changes, estimated technology spend</td></tr>
+  <tr><td>4</td><td>Live public DNS lookups &mdash; A, NS, MX, TXT, DKIM, DMARC, plus a 19-name subdomain sweep</td><td>14 Aug 2026</td><td>Serving address, nameservers, Google Workspace mail, exact SPF/DKIM/DMARC values, Google verification token, unidentified TXT record, absence of common subdomains</td></tr>
+  <tr><td>5</td><td>Live TLS certificate inspection of https://kohlex.com</td><td>14 Aug 2026</td><td>Certificate subject, issuer, validity window, covered hostnames</td></tr>
+  <tr><td>6</td><td>Live HTTP request to https://kohlex.com</td><td>14 Aug 2026</td><td>The 403 response to non-browser traffic, indicating an active filtering layer</td></tr>
+</table>
+
+<div class="fixnote">
+  <p style="margin:0 0 8px"><b>What we did not do.</b> We did not attempt to log into anything, did not probe for vulnerabilities, did not scan ports, did not attempt to bypass the firewall, and did not submit anything to the contact form. Every item above is information the site publishes to the world.</p>
+  <p style="margin:0"><b>What public research cannot tell anyone.</b> Credentials. Billing. Licence validity. Account ownership. Server-side configuration, including the mail settings that would settle A3.3. Custom code. Backups. Contracts and intellectual property. History and intent. That is precisely the boundary between Section A and Section B &mdash; and it is why we still need your help.</p>
+</div>
+
+<p class="foot">
+  <i>Note: kohlex.ai is a separate property and is not covered by this document. It will be picked up as a separate conversation once kohlex.com is stable.</i><br><br>
+  This document does not replace <i>Kohlex&#8209;Handover&#8209;Essentials</i>, which remains on file unchanged as the original statement of what we need.
+</p>
+
+</div>
+</body>
+</html>

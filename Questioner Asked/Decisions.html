@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decision Log — Kohlex Website</title>
+<style>
+  :root{
+    --bg:#0e1b23; --card:#132530; --line:#22404f; --fg:#e6f1f6; --muted:#9fb8c4;
+    --accent:#4fd1c5; --warn:#f0b429;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:2.5rem 1.25rem;background:var(--bg);color:var(--fg);
+       font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+  .wrap{max-width:920px;margin:0 auto}
+  h1{font-size:1.8rem;margin:0 0 .25rem}
+  .sub{color:var(--muted);margin:0 0 .5rem}
+  .howto{background:rgba(79,209,197,.07);border:1px solid var(--line);border-left:3px solid var(--accent);
+         border-radius:6px;padding:.9rem 1.1rem;margin:1.5rem 0 2.5rem;color:var(--muted);font-size:.92rem}
+  .session{margin-bottom:3rem}
+  .session > h2{font-size:1.05rem;margin:0 0 1rem;padding-bottom:.5rem;border-bottom:1px solid var(--line);
+                color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+  .session > h2 span{float:right;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;
+        padding:1.15rem 1.4rem;margin-bottom:1rem}
+  .q{font-weight:600;margin:0 0 .9rem}
+  ul.opts{list-style:none;margin:0;padding:0}
+  ul.opts li{padding:.5rem 0 .5rem 1.8rem;position:relative;color:var(--muted);
+             border-top:1px solid var(--line);font-size:.93rem}
+  ul.opts li:first-child{border-top:0}
+  ul.opts li::before{content:"\25CB";position:absolute;left:.2rem;color:var(--line)}
+  li.chosen{color:var(--fg)}
+  li.chosen::before{content:"\25CF";color:var(--accent)}
+  li b{color:inherit}
+  .note{font-size:.88rem;color:var(--muted);margin-top:.85rem;padding-top:.6rem;border-top:1px dashed var(--line)}
+  footer{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);
+         padding-top:1rem;margin-top:2rem}
+  @media (max-width:600px){ .session > h2 span{float:none;display:block;margin-top:.3rem} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Decision Log</h1>
+<p class="sub">Kohlex Website project — every question put to the client, and the answer given.</p>
+
+<div class="howto">
+  <strong>How this document works.</strong> This is a living record. Every time a question is
+  asked in any session, a new entry is added at the top with the date, the full wording of the
+  question, all options offered, and the option chosen (marked&nbsp;<span style="color:var(--accent)">&#9679;</span>).
+  Nothing is ever removed — if a decision is later reversed, the reversal is added as a new entry
+  and the original stays in place, so the reasoning trail remains readable end to end.
+  Newest entries appear first.
+</div>
+
+<!-- ============ NEWEST FIRST ============ -->
+
+<section class="session">
+  <h2>R&amp;D verification document scoping <span>14 August 2026</span></h2>
+
+  <div class="card">
+    <p class="q">My research found that kohlex.ai resolves to 52.203.207.103 &mdash; the exact Elastic IP of the &ldquo;KLX- Webapp-active&rdquo; EC2 instance in your screenshot. So kohlex.ai IS confirmed on your AWS, while kohlex.com is not. Should the new vendor document cover kohlex.ai as well?</p>
+    <ul class="opts">
+      <li class="chosen"><b>kohlex.com only (Recommended)</b> &mdash; Keep the new document aligned with Kohlex-Handover-Essentials.md &mdash; kohlex.com only. The kohlex.ai/AWS finding is noted as an appendix observation but not made part of the vendor&rsquo;s answer sheet. Cleanest ask, least likely to confuse the designer.</li>
+      <li>Both kohlex.com and kohlex.ai &mdash; One combined document covering the whole web estate, mirroring the wider Kohlex-Takeover-Questionnaire.md. Bigger ask, but the AWS finding gives us real leverage on kohlex.ai too.</li>
+      <li>kohlex.com, with a short kohlex.ai section &mdash; Primarily kohlex.com, plus a small clearly-separated section asking only who controls the AWS account and the kohlex.ai deployment. Middle ground.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="q">How openly should the document show our sources (public WHOIS, BuiltWith technology profile, live DNS/SPF/DMARC lookups, HTTP headers)?</p>
+    <ul class="opts">
+      <li class="chosen"><b>Name sources and dates (Recommended)</b> &mdash; Each pre-filled answer cites how we know it (e.g. &ldquo;live DNS lookup, 14 August 2026&rdquo; / &ldquo;public WHOIS&rdquo;). Maximum credibility &mdash; proves we did the homework and makes it hard for the vendor to wave a finding away.</li>
+      <li>State findings, no tooling named &mdash; Present the findings as established facts without naming BuiltWith/WHOIS/DNS tooling. Reads more assertive and less &lsquo;we googled you&rsquo;, but the vendor can more easily dispute a claim.</li>
+      <li>Cite sources in an appendix only &mdash; Findings read cleanly in the body; a single methodology appendix at the end lists every source and date. Tidiest to read, evidence still fully available.</li>
+    </ul>
+  </div>
+
+  <p class="note">
+    Context: user supplied four open-source PDFs in <code>R&amp;D/</code> (GoDaddy WHOIS &times;2, WhoIsHostingThis,
+    BuiltWith detailed profile) plus an AWS EC2 console screenshot, and asked which Handover-Essentials
+    questions the research already answers. Outcome: new files
+    <code>Kohlex-Handover-Verification.md</code> and <code>.html</code> created;
+    <code>Kohlex-Handover-Essentials.md</code>/<code>.html</code> left untouched, as the user explicitly
+    re-confirmed mid-turn. Note on the AWS question the user also asked: <b>kohlex.com could not be
+    confirmed as AWS-hosted</b> &mdash; it resolves to 192.124.249.159 (AS30148, Sucuri WAF), which masks
+    the origin; the EC2 instance named &ldquo;kohlex-website&rdquo; is stopped with no IP. <b>kohlex.ai
+    was confirmed</b> on the account&rsquo;s KLX-Webapp-active instance via exact Elastic IP match.
+  </p>
+</section>
+
+<section class="session">
+  <h2>Takeover document scoping <span>13 August 2026</span></h2>
+
+  <div class="card">
+    <p class="q">Who is the &ldquo;previous owner&rdquo; this goes to &mdash; and how much do we ask for beyond pure technical access?</p>
+    <ul class="opts">
+      <li>Technical handover only &mdash; domain, DNS, hosting, WordPress, email/SMTP, licences, backups. No contract/IP/commercial or business-strategy questions. Shortest, least confrontational document.</li>
+      <li class="chosen"><b>Technical + IP/licence ownership</b> &mdash; all the technical access, plus the questions that decide whether we are legally allowed to modify the site (who owns the code/theme/custom work, are licences transferable). We cannot safely edit what we do not own.</li>
+      <li>Technical + IP + content/asset sources &mdash; the above, plus source files for logo, images, gallery renders, and who owns rights to images already on the site.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="q">Scope of the document &mdash; kohlex.com only, or does it include kohlex.ai?</p>
+    <ul class="opts">
+      <li>kohlex.com only &mdash; strictly the existing WordPress site. kohlex.ai stays out entirely (already covered in the original 79-question doc).</li>
+      <li class="chosen"><b>kohlex.com + one-line note on kohlex.ai</b> &mdash; focus on kohlex.com, with a short closing note that kohlex.ai is a separate later conversation.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="q">Format of the deliverable?</p>
+    <ul class="opts">
+      <li>Markdown file (like the original) &mdash; new .md alongside Kohlex-Takeover-Questionnaire.md. Easy to edit, easy to convert to PDF later.</li>
+      <li>Markdown + PDF &mdash; a polished PDF that can be emailed straight to the previous owner without further formatting.</li>
+      <li class="chosen"><b>Markdown + printable HTML</b> &mdash; Markdown source plus a colour-coded HTML page, with the &ldquo;why we need this&rdquo; notes shown in a distinct colour.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="q">The &ldquo;how we will fix it&rdquo; section at the end &mdash; how detailed?</p>
+    <ul class="opts">
+      <li class="chosen"><b>Plain-language, section by section</b> &mdash; walk through each part of the site (homepage, menu, service pages, gallery, contact form, links) and say in simple words what is broken and what we will do. No timelines, no jargon. Chosen to satisfy the &ldquo;so even a layman can understand&rdquo; requirement.</li>
+      <li>Plain-language + rough phases/timeline &mdash; the same walkthrough, plus a simple Phase 1 / 2 / 3 grouping so the owner sees the sequence.</li>
+      <li>Plain-language + phases + effort/cost hints &mdash; the above, plus rough effort indicators per item (quick fix / half-day / needs discussion). More useful internally, but reveals more to the outgoing vendor.</li>
+    </ul>
+  </div>
+
+  <p class="note">
+    Recovered from session transcript <code>96a024a6</code>, 13 Aug 2026 05:40 UTC. All four answers
+    were submitted; the screenshots captured earlier in the session showed two of the screens before
+    submission, which is why they initially appeared unanswered.
+  </p>
+</section>
+
+<section class="session">
+  <h2>Site audit &amp; executive deck <span>7 August 2026</span></h2>
+
+  <div class="card">
+    <p class="q">To capture accurate evidence I need to drive a real browser against the live site. Two of the findings can only be reproduced by acting on production. How far should I go?</p>
+    <ul class="opts">
+      <li>Read-only capture &mdash; load pages, inspect DOM/console/network, screenshot. The contact form would not be submitted again; K-01 would rely on the existing capture plus DevTools evidence. Nothing written to your systems.</li>
+      <li class="chosen"><b>Read-only + one test submission</b> &mdash; same, but submit ONE clearly-labelled test enquiry to /contact/ to capture the live 31-second hang and failure banner directly. Noted risk: if the mail transport were fixed mid-capture, a test enquiry could actually reach the inbox.</li>
+      <li>Use only images already supplied &mdash; no live browsing, re-crop and annotate the four existing screenshots. Fastest, but 13 of 17 findings would have no matching evidence image.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="q">How much of the audit should the executive deck carry?</p>
+    <ul class="opts">
+      <li class="chosen"><b>Everything &mdash; all 17 findings + plan</b> &mdash; K-01 to K-17 as evidence slides, plus strategic gap, recommendation, and the Phase 0&ndash;4 roadmap. Roughly 26&ndash;28 slides. The complete picture, including how we fix it.</li>
+      <li>Blockers + plan &mdash; K-01 to K-07 in full detail, K-08 to K-17 compressed onto two summary slides, then strategy and roadmap. ~16 slides, tighter for a 20-minute slot.</li>
+      <li>All 17, findings only &mdash; every finding gets a slide, but no strategy or roadmap section. Diagnosis without prescription.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="q">The audit recommends finishing kohlex.ai and retiring kohlex.com. That is a significant strategic position to put in front of the exec team. How should the deck handle it?</p>
+    <ul class="opts">
+      <li class="chosen"><b>Present it as the recommendation</b> &mdash; state it plainly with the reasoning: WordPress/Avada content debt, kohlex.ai already carries the right 2026 positioning, 8-week path. This is what the audit concluded.</li>
+      <li>Present both options neutrally &mdash; lay out rebuild-.com versus finish-.ai side by side with cost and time for each, and let the exec team decide in the room.</li>
+      <li>Leave it out of this deck &mdash; findings and Phase 0 fixes only, keeping domain strategy for a separate conversation.</li>
+    </ul>
+  </div>
+
+  <p class="note">Recovered from session transcript <code>0e5e874b</code>, 7 Aug 2026 07:20 UTC.</p>
+</section>
+
+<footer>
+  Backfilled on 13 August 2026 by reading all five stored session transcripts for this project.
+  Two formal question exchanges were found, covering seven decisions in total; both are recorded above.
+  Decisions made in ordinary conversation, outside the formal question interface, are not included
+  in this backfill.
+</footer>
+
+</div>
+</body>
+</html>

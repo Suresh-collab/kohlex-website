@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kohlex.com — Handover Essentials</title>
+<style>
+  :root{
+    --ink:#15181d; --muted:#5b6472; --rule:#e3e7ec; --paper:#ffffff;
+    --why-bg:#f2f7ff; --why-ink:#1b4d8f; --why-edge:#2f6fd0;
+    --accent:#0f4c81; --warn-bg:#fff7ed; --warn-edge:#c2681a;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:#eef1f5; color:var(--ink);
+    font:16px/1.6 "Segoe UI",-apple-system,Helvetica,Arial,sans-serif;
+  }
+  .page{max-width:900px;margin:0 auto;background:var(--paper);padding:56px 60px 72px;}
+  h1{font-size:30px;line-height:1.2;margin:0 0 6px;letter-spacing:-.4px}
+  .sub{color:var(--muted);font-size:15px;margin:0 0 28px}
+  h2{font-size:20px;margin:44px 0 4px;padding-top:18px;border-top:2px solid var(--accent);color:var(--accent)}
+  h3{font-size:19px;margin:30px 0 6px}
+  .intro{background:#f7f9fb;border:1px solid var(--rule);border-radius:8px;padding:18px 22px;margin:0 0 8px}
+  .intro p{margin:8px 0}
+  .q{margin:20px 0 0}
+  .q .num{font-weight:700;color:var(--accent);margin-right:6px}
+  .why{
+    background:var(--why-bg); border-left:4px solid var(--why-edge);
+    color:var(--why-ink); font-size:14.5px; line-height:1.55;
+    padding:9px 14px; margin:8px 0 0; border-radius:0 5px 5px 0;
+  }
+  .why b{font-weight:700}
+  ul.check{list-style:none;padding:0;margin:14px 0}
+  ul.check li{padding:7px 0 7px 30px;border-bottom:1px solid var(--rule);position:relative}
+  ul.check li:before{content:"☐";position:absolute;left:4px;color:var(--accent);font-size:18px}
+  .fixnote{background:var(--warn-bg);border-left:4px solid var(--warn-edge);padding:14px 18px;border-radius:0 5px 5px 0;margin:16px 0 28px}
+  .foot{margin-top:44px;padding-top:16px;border-top:1px solid var(--rule);color:var(--muted);font-size:14px}
+  @media print{
+    body{background:#fff}
+    .page{max-width:none;padding:0;}
+    h2{page-break-after:avoid} .q,.why,.q+.why{page-break-inside:avoid}
+    .why{background:#f4f7fc !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .fixnote{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    @page{margin:18mm}
+  }
+  @media (max-width:640px){ .page{padding:28px 20px} h1{font-size:24px} }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>kohlex.com — Handover Essentials</h1>
+<p class="sub">What we need from you so we can take over maintenance of the existing website.</p>
+
+<div class="intro">
+  <p><b>What this is:</b> the short list of things we need in order to take over day-to-day maintenance of kohlex.com and start fixing it.</p>
+  <p><b>What we are <i>not</i> doing:</b> we are not rebuilding the site, not changing the technology, and not redesigning it. The site stays exactly as it is built today (WordPress). We simply need to get inside it so we can repair the broken links, refresh out-of-date content, and keep it running.</p>
+  <p><b>Why we are asking:</b> every item below is something we physically cannot do the work without. Under each question is a <span style="color:var(--why-ink)"><b>blue note explaining why it is needed</b></span>. Nothing here is "nice to have" — if an answer is missing, a specific repair job is blocked.</p>
+  <p><b>How to reply:</b> answer inline, or send credentials separately through a password manager and mark the item "sent". Please tell us if something does not exist — <i>"there is none"</i> is a perfectly good answer, and far more useful to us than silence.</p>
+</div>
+
+<h2>1. The domain name — kohlex.com</h2>
+
+<p class="q"><span class="num">1.1</span> Which company holds the domain registration for kohlex.com (GoDaddy, Namecheap, Network Solutions, other)? Please give us the login, or transfer the domain into an account we control.</p>
+<p class="why"><b>Why:</b> this is the master key to the address "kohlex.com" itself. Without it we cannot point the website anywhere, fix the security certificate, or stop the domain lapsing.</p>
+
+<p class="q"><span class="num">1.2</span> When does the domain expire, is auto-renew switched on, and whose card is it billed to?</p>
+<p class="why"><b>Why:</b> if a domain quietly expires, the whole website and all company email go dark the same day.</p>
+
+<p class="q"><span class="num">1.3</span> Where are the DNS records managed — at the registrar, or somewhere else such as Cloudflare? Please provide access, plus an export of the current records.</p>
+<p class="why"><b>Why:</b> DNS is the address book connecting kohlex.com to the server and to email. Almost every "the site is down" or "email isn't arriving" problem is fixed here.</p>
+
+<p class="q"><span class="num">1.4</span> For <b>every</b> account you hand over (registrar, DNS, hosting, WordPress, email, Google): is two-factor authentication switched on, whose phone or authenticator app receives the codes, and what email address and phone number are set as the account's recovery contacts? Where 2FA sits on a personal device, please move it to a Kohlex-controlled address or app before handover, and send us any backup/recovery codes.</p>
+<p class="why"><b>Why: this is the single most common way a handover fails.</b> A password on its own is not access — if the login asks for a code that goes to a phone we do not have, or the "forgot password" link mails someone who has left, we are locked out even though we hold the password. Please check this one item for every account before sending anything.</p>
+
+<p class="q"><span class="num">1.5</span> Are there any other addresses under this domain — staging.kohlex.com, old.kohlex.com, an intranet, an FTP area?</p>
+<p class="why"><b>Why:</b> forgotten sub-sites are the most common source of security breaches and of Google showing old, wrong pages. We need the full list so nothing is left unattended.</p>
+
+<h2>2. Where the website lives — hosting</h2>
+
+<p class="q"><span class="num">2.1</span> Who is the hosting provider, what plan is it on, and what is the control panel address? Please give us the login (cPanel / Plesk / provider dashboard).</p>
+<p class="why"><b>Why:</b> this is where the website's files and database actually sit. No hosting access means no repairs of any kind.</p>
+
+<p class="q"><span class="num">2.2</span> Is hosting paid by Kohlex directly, or bought through you and resold? If resold, can it be moved into a Kohlex account, and what notice is needed?</p>
+<p class="why"><b>Why:</b> if the account is in your name we can be locked out at any time. It needs to be in Kohlex's own name so the site is genuinely ours to maintain.</p>
+
+<p class="q"><span class="num">2.3</span> Please provide SFTP or SSH access, and the database details (host, database name, username, password).</p>
+<p class="why"><b>Why:</b> some fixes — broken theme code, a stuck plugin, a corrupted page — can only be done at file and database level, not from inside WordPress.</p>
+
+<p class="q"><span class="num">2.4</span> What versions are running: PHP, MySQL, and WordPress?</p>
+<p class="why"><b>Why:</b> old versions are the number-one cause of both hacks and "the site broke when we updated something". We need to know what we are starting from before we touch anything.</p>
+
+<p class="q"><span class="num">2.5</span> Are backups being taken? How often, kept how long, stored where — and has a restore ever actually been tested?</p>
+<p class="why"><b>Why:</b> before changing anything on a live site we must be able to put it back. An untested backup is not a backup.</p>
+
+<p class="q"><span class="num">2.6</span> Who manages the SSL certificate (the padlock)? Is it free/auto-renewing or purchased, and when does it expire?</p>
+<p class="why"><b>Why:</b> when this lapses, every visitor sees a red "not secure" warning and most simply leave.</p>
+
+<p class="q"><span class="num">2.7</span> Is there anything sitting in front of the site — Cloudflare, a firewall, a security service? Please provide access.</p>
+<p class="why"><b>Why:</b> these can silently block our changes or serve old cached content, so a fixed page still looks broken. We need to be able to clear and configure them.</p>
+
+<h2>3. Getting inside the website — WordPress</h2>
+
+<p class="q"><span class="num">3.1</span> Please create an <b>Administrator</b> account for us, and send the full list of existing admin users.</p>
+<p class="why"><b>Why:</b> this is how we edit pages, fix links and update content. The existing list matters because accounts belonging to people who have left are a live security risk we will want to close.</p>
+
+<p class="q"><span class="num">3.2</span> Confirm the theme in use (we believe it is <b>Avada</b>). Is the licence registered to Kohlex, is it still valid, and which Envato/ThemeForest account holds it?</p>
+<p class="why"><b>Why:</b> without a valid licence we cannot download theme updates or get support — so we cannot fix theme-level bugs or keep the design working on new browsers.</p>
+
+<p class="q"><span class="num">3.3</span> Please list every plugin in use, marking which are paid, whether the licence is active, who renews it, and the annual cost.</p>
+<p class="why"><b>Why:</b> paid plugins stop updating when a licence lapses, and broken plugins are a very common cause of broken pages and dead forms. We need to know what we are inheriting and what it costs to keep alive.</p>
+
+<p class="q"><span class="num">3.4</span> Has any custom code been written for this site — a child theme, custom plugin, or snippets pasted into theme files? Where is it, and does Kohlex own it?</p>
+<p class="why"><b>Why:</b> custom code is invisible until it breaks. If we do not know it exists, a routine update can take a page down and we will not know why. We also need written confirmation Kohlex owns it, so we are allowed to change it.</p>
+
+<p class="q"><span class="num">3.5</span> Is the site's code kept in version control (GitHub, Bitbucket, GitLab)? If so, please give access.</p>
+<p class="why"><b>Why:</b> it gives us the history of what changed and when, so we can undo a bad change safely instead of guessing.</p>
+
+<p class="q"><span class="num">3.6</span> Has the site ever been hacked, defaced, or cleaned of malware?</p>
+<p class="why"><b>Why:</b> sites compromised once usually still have a back door left behind. If it has happened, we check for leftovers before doing anything else.</p>
+
+<p class="q"><span class="num">3.7</span> Are there any passwords or API keys written directly into wp-config.php or theme files?</p>
+<p class="why"><b>Why:</b> anything hard-coded stays valid for whoever has seen the files, even after account passwords are changed. These need rotating at handover.</p>
+
+<h2>4. Email and the contact form</h2>
+
+<p class="q"><span class="num">4.1</span> Where does Kohlex email actually run — Google Workspace, Microsoft 365, or the host's own mail? Who has admin access?</p>
+<p class="why"><b>Why:</b> the website sends mail through this. If we cannot see it, we cannot prove a contact form is or is not delivering.</p>
+
+<p class="q"><span class="num">4.2</span> Is the website configured to send mail through a relay (SendGrid, Postmark, Amazon SES, Workspace SMTP)? If yes, the account please. If none has ever existed, please say so explicitly.</p>
+<p class="why"><b>Why:</b> WordPress on its own is very unreliable at sending email — messages usually land in spam or vanish silently. This is the most likely reason enquiries have not been arriving.</p>
+
+<p class="q"><span class="num">4.3</span> Which mailbox was the contact form supposed to deliver to, and has anybody been checking it?</p>
+<p class="why"><b>Why:</b> we need one confirmed destination to test against. Until we have it, we cannot tell a fixed form from a broken one.</p>
+
+<p class="q"><span class="num">4.4</span> Are SPF, DKIM and DMARC records set up for kohlex.com? Please share the current values.</p>
+<p class="why"><b>Why:</b> these tell Gmail and Outlook that mail from Kohlex is genuine. Without them, even a perfectly working form goes to junk.</p>
+
+<p class="q"><span class="num">4.5</span> Roughly how many enquiries has the website produced in the last 24 months?</p>
+<p class="why"><b>Why:</b> it tells us whether the form has been broken all along, and gives us a baseline to prove the fix worked.</p>
+
+<h2>5. Things bolted onto the site</h2>
+
+<p class="q"><span class="num">5.1</span> There is a chat widget on the homepage. Who installed it, is there a contract behind it, and can it be removed without breaking anything?</p>
+<p class="why"><b>Why:</b> it currently appears to be a leftover demo. We want to either make it work properly or take it off — but not delete something under a paid contract.</p>
+
+<p class="q"><span class="num">5.2</span> Is there a Google reCAPTCHA account with keys registered for kohlex.com?</p>
+<p class="why"><b>Why:</b> if the spam-protection keys are wrong or expired, the contact form silently refuses every submission — a common invisible cause of "nobody ever contacts us".</p>
+
+<p class="q"><span class="num">5.3</span> Any other embedded services — live chat, newsletter signup, booking tool, tracking pixels, ad tags? Please list them with the accounts they belong to.</p>
+<p class="why"><b>Why:</b> each can break a page or slow it down, and each needs an owner. We cannot maintain what we do not know is there.</p>
+
+<p class="q"><span class="num">5.4</span> Are there yearly subscriptions attached to the website that we would be taking on? Please list renewal dates and amounts.</p>
+<p class="why"><b>Why:</b> so nothing lapses unnoticed and takes a working feature down with it.</p>
+
+<h2>6. Tracking and search visibility</h2>
+
+<p class="q"><span class="num">6.1</span> Please give access to the Google Analytics account. Does a GA4 property exist, or only the old Universal Analytics one?</p>
+<p class="why"><b>Why:</b> Universal Analytics stopped collecting data in July 2023. If nothing replaced it, the site has recorded nothing for over two years and we cannot measure whether our fixes help.</p>
+
+<p class="q"><span class="num">6.2</span> Is there a Google Search Console property for kohlex.com, and who is the verified owner?</p>
+<p class="why"><b>Why:</b> this is where Google reports broken pages and indexing problems — our fastest route to finding every broken link instead of hunting manually.</p>
+
+<p class="q"><span class="num">6.3</span> Do you hold any exported historical traffic data from before July 2023?</p>
+<p class="why"><b>Why:</b> it is the only "before" picture we will ever get. Once the old account closes, it is gone for good.</p>
+
+<p class="q"><span class="num">6.4</span> Is there a Google Business Profile, Google Ads account, or Bing Webmaster account tied to the site?</p>
+<p class="why"><b>Why:</b> these show wrong addresses and dead links publicly, and are fixed in different places from the website itself.</p>
+
+<h2>7. Ownership — are we allowed to change it?</h2>
+
+<p class="q"><span class="num">7.1</span> Is there a written contract or agreement covering the work done on kohlex.com? Please share it.</p>
+<p class="why"><b>Why:</b> it tells us what was agreed, what is still owed, and — most importantly — who owns the result.</p>
+
+<p class="q"><span class="num">7.2</span> Does that agreement assign intellectual property in the website's code, design and content to Kohlex? If not, who owns it today?</p>
+<p class="why"><b>Why: this is the critical one.</b> If the design or custom code is not Kohlex's property, we are not legally free to modify it and would need written permission before touching it.</p>
+
+<p class="q"><span class="num">7.3</span> Can you confirm in writing that all theme, plugin and stock-image licences on the site are transferable to Kohlex?</p>
+<p class="why"><b>Why:</b> some licences are tied to the buyer's account and do not move. If one does not transfer we must re-buy or replace that component — better to know now than after it stops working.</p>
+
+<p class="q"><span class="num">7.4</span> Was any content, photography or design created or licensed by you rather than Kohlex, and would therefore <i>not</i> transfer?</p>
+<p class="why"><b>Why:</b> we need to know which items must be replaced rather than edited, so Kohlex is not left using something it has no right to.</p>
+
+<p class="q"><span class="num">7.5</span> What notice period applies to ending the current arrangement, and are there exit fees?</p>
+<p class="why"><b>Why:</b> so the handover is planned and clean, with no gap where nobody is looking after the site.</p>
+
+<p class="q"><span class="num">7.6</span> Would you be willing to stay reachable for questions for 30 days after handover?</p>
+<p class="why"><b>Why:</b> there are always a few "why was it done this way" questions. Half an hour of your time saves us days of guesswork and protects the site from us breaking something we did not understand.</p>
+
+<h2>8. People — who we contact when something needs a decision</h2>
+
+<p class="q"><span class="num">8.1</span> Who at Kohlex is the single person we go to for day-to-day approvals — content changes, sign-off on a fix, permission to take something down? Please give a name, email and phone.</p>
+<p class="why"><b>Why:</b> most maintenance work stalls not on technical problems but on waiting for someone to say yes. One named person, reachable, keeps the work moving.</p>
+
+<p class="q"><span class="num">8.2</span> Who else needs to approve, and for what — brand and logo use, legal or policy wording, anything naming a client publicly? Please name a person per item.</p>
+<p class="why"><b>Why:</b> so we ask the right person first time, instead of a change sitting in a queue for weeks.</p>
+
+<p class="q"><span class="num">8.3</span> For each supplier account (hosting, domain registrar, email provider, any paid plugin or service): who is the account holder on record, and is there a named account manager or support contact we can quote a reference number to?</p>
+<p class="why"><b>Why:</b> when a server goes down or a licence is disputed, support will only talk to the account holder. Without that name we cannot open a ticket at the moment we most need one.</p>
+
+<p class="q"><span class="num">8.4</span> Who at your end is our technical contact during handover, and what is the best way and time to reach them?</p>
+<p class="why"><b>Why:</b> so questions during the transition go to a person rather than a shared inbox.</p>
+
+<p class="q"><span class="num">8.5</span> Is there anyone who has maintained this site informally — a freelancer, a past employee, an agency used for one job — who still holds access or knowledge?</p>
+<p class="why"><b>Why:</b> these people almost always still have logins nobody has revoked, and they are usually the only ones who know why something was built the way it was.</p>
+
+<h2>9. The short version — the twelve items that unblock us</h2>
+<p>If nothing else comes back, these twelve are what stop us working entirely:</p>
+<ul class="check">
+  <li>Domain registrar access for kohlex.com</li>
+  <li>DNS access (or a full export of the records)</li>
+  <li>Hosting control panel login</li>
+  <li>SFTP/SSH access and database credentials</li>
+  <li>WordPress administrator account for us, plus the list of existing admins</li>
+  <li>Avada theme licence details and confirmation it is valid</li>
+  <li>List of paid plugins and their licence status</li>
+  <li>Where the contact form is meant to deliver, and any SMTP/mail relay account</li>
+  <li>Confirmation of a working, restorable backup</li>
+  <li>Written confirmation that Kohlex owns the site's code, design and content</li>
+  <li>2FA and recovery details sorted for every account handed over — codes not going to a personal phone or a departed employee's email</li>
+  <li>One named Kohlex contact for day-to-day approvals, with email and phone</li>
+</ul>
+
+<h2>What we are going to fix, in plain English</h2>
+<div class="fixnote">This is the work we intend to start as soon as the access above is in place. <b>Same site, same technology — repaired and brought up to date, not replaced.</b></div>
+
+<h3>Broken links across the site</h3>
+<p>Many links currently lead to pages that no longer exist, giving visitors an error page. We will scan every link on the site, list every broken one, and either point it at the correct page or remove it. Where a page is genuinely gone we set up a redirect, so old links from Google and other websites still land somewhere sensible instead of an error.</p>
+
+<h3>The contact form</h3>
+<p>There is good reason to believe messages sent through the site are not reaching anybody. We will confirm where they are supposed to go, set up a proper mail-sending service so messages cannot silently vanish, fix the spam protection, and test it end to end — we send a message and confirm it arrives in the inbox. We will also add an on-screen confirmation so the visitor knows it worked.</p>
+
+<h3>The navigation menu</h3>
+<p>The menu is the map of the site. We will make sure every item leads somewhere real, remove entries pointing at pages that no longer exist, and reorder it so the things Kohlex actually sells come first. Same for the footer, which usually collects the oldest and most neglected links.</p>
+
+<h3>Out-of-date content</h3>
+<p>Pages describing services, people or capabilities that have moved on. We go through the site page by page with Kohlex and mark each one: keep as is, needs a text refresh, or remove. Then we update text and images accordingly. No page gets left in an obviously old state.</p>
+
+<h3>The gallery and images</h3>
+<p>Images that fail to load, load very slowly, or appear stretched. We replace the missing ones, compress the oversized ones so pages load quickly, and add proper descriptions to each image so the site works for screen readers and appears in image search.</p>
+
+<h3>Software updates and security</h3>
+<p>WordPress, the theme and the plugins are all likely behind. We take a full backup first, then update everything in a safe order, checking the site after each step. Anything no longer used is removed. Old administrator accounts are closed and passwords changed.</p>
+
+<h3>Speed and mobile</h3>
+<p>We check how the site behaves on a phone — how most visitors arrive — and fix the layout where it breaks. Then we deal with what makes pages slow: large images, unnecessary scripts, missing caching.</p>
+
+<h3>Search visibility</h3>
+<p>We connect Google Search Console so we can see exactly which pages Google thinks are broken, set up current analytics so there is real data again, and make sure each page has a proper title and description rather than a default one.</p>
+
+<h3>The safety net</h3>
+<p>Before any of the above, we put a proper backup schedule in place and — where possible — a copy of the site we can test changes on first. Nothing we do then risks the live site, and if anything does go wrong we restore it in minutes rather than hours.</p>
+
+<p class="foot">kohlex.ai is a separate property and is not covered by this document. We will pick that up as a separate conversation once kohlex.com is stable.</p>
+
+</div>
+</body>
+</html>
