@@ -7,6 +7,22 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   server: { port: 5100, host: 'localhost' },
   devToolbar: { enabled: false },
+  // Every legacy kohlex.com URL lands somewhere useful (audit: 301 redirect map).
+  redirects: {
+    '/kohlex-gallery': '/work/',
+    '/info-brochure': '/capabilities/',
+    '/downloads': '/capabilities/',
+    '/overviews': '/about/',
+    '/process': '/how-it-works/',
+    '/what': '/how-it-works/',
+    '/why': '/about/',
+    '/comparison': '/how-it-works/',
+    '/faq': '/how-it-works/#faq',
+    '/books': '/about/',
+    '/books_old': '/about/',
+    '/blogs': '/about/',
+    '/privacy-policy': '/privacy/',
+  },
   vite: {
     plugins: [tailwindcss()],
     server: { strictPort: true },

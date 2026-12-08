@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { LOCATIONS, TESTIMONIALS } from '../config';
+---
+<Base title="About" description="Kohlex is a product design and engineering company with US management in Aliso Viejo, California and engineers at the Kohlex India Design Center in Hyderabad.">
+  <PageHead title="About Kohlex" lede="We are a product design and engineering company. Our management team is in Southern California; our engineers work from the Kohlex India Design Center in Hyderabad, one of India's engineering hubs." />
+
+  <section class="section">
+    <div class="wrap prose">
+      <h2>What we do</h2>
+      <p>Companies hire Kohlex engineers to add design capacity without adding headcount. Your engineers work with your existing engineering team every day, in your systems, on your projects. We recruit them, equip them and look after them; you direct the work.</p>
+      <h2>How we work</h2>
+      <p>We say what we mean and take responsibility for what we deliver. Our engineers are dedicated to one customer, so they learn your products, your standards and your people, and they get better at your work the longer they do it.</p>
+      <p>We talk to you over HD video and share live 3D models over secure connections, so reviews feel like being in the same room.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title">Where we are</h2>
+      <div class="locs">
+        {LOCATIONS.map((l) => (
+          <div class="loc">
+            <h3>{l.place}</h3>
+            <p class="what">{l.name}</p>
+            <address>{l.lines.map((x) => <>{x}<br /></>)}</address>
+            <p class="note">{l.note}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title">What customers say</h2>
+      <div class="quotes">
+        {TESTIMONIALS.map((t) => (
+          <figure>
+            <blockquote>{t.quote}</blockquote>
+            <figcaption><b>{t.name}</b><span>{t.role}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactBlock />
+</Base>
+
+<style>
+  .locs { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .loc { border: 1px solid var(--color-rule); border-radius: 8px; padding: 28px; }
+  .loc h3 { font-size: 26px; margin: 0 0 4px; }
+  .what { margin: 0 0 14px; font-weight: 700; color: var(--color-muted); }
+  address { font-style: normal; }
+  .note { margin: 14px 0 0; color: var(--color-muted); font-size: 17px; }
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  figure { margin: 0; border-left: 3px solid var(--color-red); padding-left: 20px; }
+  blockquote { margin: 0 0 16px; font: 500 20px/1.45 var(--font-serif); color: var(--color-ink); }
+  figcaption b { display: block; }
+  figcaption span { color: var(--color-muted); font-size: 16px; }
+  @media (max-width: 800px) { .locs, .quotes { grid-template-columns: 1fr; } }
+</style>

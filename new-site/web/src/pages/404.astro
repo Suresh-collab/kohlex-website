@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+---
+<Base title="Page not found" description="This page doesn't exist on the Kohlex website.">
+  <PageHead title="We can't find that page" lede="The link may be old or mistyped. These will get you where you were going.">
+    <p class="links"><a class="btn" href="/">Go to the homepage</a> <a class="btn btn-quiet" href="/services/">See our services</a> <a class="btn btn-quiet" href="/contact/">Contact us</a></p>
+  </PageHead>
+  <div style="height:96px"></div>
+</Base>
+
+<style>
+  .links { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 0; }
+</style>

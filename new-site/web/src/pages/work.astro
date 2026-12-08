@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+
+// Captions replace the live gallery's filename captions like "1_03_A" (audit K-13).
+const work = [
+  { img: 'concept-bicycle.jpg', title: 'Concept bicycle', kind: 'Industrial design', alt: 'Hubless concept bicycle in black and lime' },
+  { img: 'collapsible-speaker.jpg', title: 'Collapsible speaker', kind: 'Industrial design', alt: 'Collapsible portable speaker in three parts' },
+  { img: 'bluetooth-headset.jpg', title: 'Bluetooth headset', kind: 'Industrial design', alt: 'Over-ear Bluetooth sports headset' },
+  { img: 'commercial-headset.jpg', title: 'Commercial headphones', kind: 'Industrial design', alt: 'Over-ear headphones with red ear cushions' },
+  { img: 'electric-machine.jpg', title: 'Electric machine housing', kind: 'Mechanical engineering', alt: 'Chrome housing for an electric machine' },
+  { img: 'castor-wheel.jpg', title: 'Industrial castor wheel', kind: 'Mechanical engineering', alt: 'Orange and grey industrial castor wheel' },
+  { img: 'computer-cabinet.jpg', title: 'Computer cabinet', kind: 'Mechanical engineering', alt: 'White computer tower cabinet on a stand' },
+  { img: 'clothes-iron.jpg', title: 'Clothes iron', kind: 'Industrial design', alt: 'White and purple steam iron' },
+];
+const kinds = ['All', ...new Set(work.map((w) => w.kind))];
+---
+<Base title="Work" description="Products designed and engineered by Kohlex: consumer audio, mobility, enclosures and industrial hardware.">
+  <PageHead title="Our work" lede="A selection of products our engineers have designed. Most customer work is under NDA, so what we can show is only part of it." />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filter work">
+        {kinds.map((k, i) => <button type="button" data-kind={k} aria-pressed={i === 0 ? 'true' : 'false'}>{k}</button>)}
+      </div>
+      <div class="grid">
+        {work.map((w) => (
+          <figure data-kind={w.kind}>
+            <img src={`/images/work/${w.img}`} alt={w.alt} width="220" height="150" loading="lazy" decoding="async" />
+            <figcaption><b>{w.title}</b><span>{w.kind}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="note">Placeholder images: the live site only has these at 220×150 px. Larger originals are needed before launch.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title">Case studies</h2>
+      <p class="intro">Each case study will say who the customer was, what problem they had and what changed. These three are placeholders until Kohlex supplies real projects.</p>
+      <div class="cases">
+        {['Customer and sector', 'Customer and sector', 'Customer and sector'].map((c, i) => (
+          <article class="case">
+            <p class="tag">Case study {i + 1}, placeholder</p>
+            <h3>{c}</h3>
+            <dl>
+              <dt>The problem</dt><dd>What the customer needed and why they couldn't do it in-house.</dd>
+              <dt>What we did</dt><dd>The engineers, the disciplines and how long it took.</dd>
+              <dt>The outcome</dt><dd>A measurable result: time to market, cost, units shipped.</dd>
+            </dl>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactBlock />
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  const items = document.querySelectorAll<HTMLElement>('.grid figure');
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    items.forEach((it) => { it.hidden = b.dataset.kind !== 'All' && it.dataset.kind !== b.dataset.kind; });
+  }));
+</script>
+
+<style>
+  .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+  .filters button { font: 600 16px var(--font-sans); padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--color-navy); background: #fff; color: var(--color-navy); cursor: pointer; }
+  .filters button[aria-pressed='true'] { background: var(--color-navy); color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 24px; }
+  figure { margin: 0; }
+  figure[hidden] { display: none; }
+  figure img { display: block; width: 100%; aspect-ratio: 22 / 15; object-fit: cover; border-radius: 6px; }
+  figcaption { padding-top: 10px; }
+  figcaption b { display: block; }
+  figcaption span { color: var(--color-muted); font-size: 15px; }
+  .note { font-size: 15px; color: var(--color-muted); margin-top: 24px; }
+  .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .case { border: 1.5px dashed #9AA8B5; border-radius: 8px; padding: 24px; }
+  .tag { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--color-muted); }
+  .case h3 { font-size: 22px; margin: 0 0 12px; }
+  dl { margin: 0; }
+  dt { font-weight: 700; margin-top: 10px; }
+  dd { margin: 2px 0 0; color: var(--color-muted); font-size: 16px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } .cases { grid-template-columns: 1fr; } }
+</style>

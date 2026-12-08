@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Drawing from '../components/Drawing.astro';
 import ContactBlock from '../components/ContactBlock.astro';
-import { SERVICES } from '../config';
+import { SERVICES, STEPS } from '../config';
 
 const work = [
   { img: 'concept-bicycle.jpg', title: 'Concept bicycle', alt: 'Hubless concept bicycle in black and lime' },
@@ -14,12 +14,12 @@ const work = [
 <Base
   fullTitle
   title="Kohlex | Product design and engineering"
-  description="Kohlex designs and engineers physical products: industrial design, mechanical, electrical and IoT. Free 20-minute consultation, NDA before you share anything."
+  description="Dedicated design engineers for your team: industrial design, mechanical, electrical and structural. US management, engineers in Hyderabad, you own all IP. NDA before you share anything."
 >
   <div class="wrap hero">
     <div class="hero-copy">
       <h1>Engineering help for hardware teams that need to ship.</h1>
-      <p class="lede">Kohlex designs and engineers physical products, from the first sketch to files a factory can build from. Industrial design, mechanical, electrical and IoT, under one contract.</p>
+      <p class="lede">Kohlex gives you dedicated design engineers who work as part of your team: industrial design, mechanical, electrical and structural. US management, engineers at our design center in Hyderabad, and every file they make is yours.</p>
       <div class="actions">
         <a class="btn" href="/contact/">Book a free 20-minute call</a>
         <a class="btn btn-quiet" href="/e-nda/">Sign our NDA first</a>
@@ -32,25 +32,23 @@ const work = [
     <div class="wrap">
       <h2 id="next-h">What happens after you get in touch</h2>
       <ol>
-        <li><b>You sign our NDA online</b><span>Before you share any details.</span></li>
-        <li><b>We talk for 20 minutes</b><span>Free. We'll say plainly if we're not the right fit.</span></li>
-        <li><b>You get a fixed quote</b><span>Scope, timeline and price in writing.</span></li>
+        {STEPS.map((s) => <li><b>{s.title}</b><span>{s.text}</span></li>)}
       </ol>
     </div>
   </section>
 
   <div class="trust" aria-label="How we protect your work">
     <div class="wrap trust-row">
-      <div><b>You own the IP</b><p>Every file and drawing we make for you is yours.</p></div>
-      <div><b>NDA first, always</b><p>Signed online before the first conversation.</p></div>
-      <div><b>A named lead engineer</b><p>One person accountable from quote to handover.</p></div>
+      <div><b>You own the IP</b><p>All IP and patents from our work belong to you.</p></div>
+      <div><b>Never shared</b><p>Your engineers work for your company and only yours.</p></div>
+      <div><b>No set-up fees</b><p>We cover software, hardware and the data centre.</p></div>
     </div>
   </div>
 
   <section class="section" id="services">
     <div class="wrap">
       <h2 class="section-title">What we do</h2>
-      <p class="intro">Take one service or all four. One team covers the whole product, so the parts fit together.</p>
+      <p class="intro">Four disciplines, one team. Your engineers can work across them, so the housing fits the board and the frame carries the load.</p>
       <div class="svc">
         {SERVICES.map((s) => (
           <a href={`/services/${s.slug}/`}><b>{s.name}</b><span>{s.short}</span></a>

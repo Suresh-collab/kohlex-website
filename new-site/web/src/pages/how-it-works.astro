@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { STEPS, FAQ } from '../config';
+---
+<Base title="How it works" description="How to start with Kohlex: a video call and mutual NDA, interview shortlisted engineers, then we connect them to your VPN, PDM and SolidWorks. Answers to common questions.">
+  <PageHead title="How a project starts" lede="Three steps from first call to an engineer working in your systems. No recruiting fees and no set-up charges." />
+
+  <section class="section">
+    <div class="wrap">
+      <ol class="steps">
+        {STEPS.map((s) => <li><h2>{s.title}</h2><p>{s.text}</p></li>)}
+      </ol>
+      <p class="cta-line"><a class="btn" href="/contact/">Book the first call</a> <a class="btn btn-quiet" href="/e-nda/">Sign the NDA now</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title">How the work runs day to day</h2>
+      <div class="three">
+        <div><h3>In your systems</h3><p>Engineers connect through our encrypted data centre into your VPN and PDM, with SolidWorks licences we provide. You can reach your secure data at any time.</p></div>
+        <div><h3>On your hours</h3><p>Pick the hours. Most teams overlap with US mornings or evenings, so a handover at the end of your day comes back done.</p></div>
+        <div><h3>In short sprints</h3><p>We plan work in Scrum sprints, so you see progress every week and problems show up early.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap faq">
+      <h2 class="section-title">Questions customers ask</h2>
+      {FAQ.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <ContactBlock />
+</Base>
+
+<style>
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; counter-reset: n; }
+  .steps li { counter-increment: n; border-top: 3px solid var(--color-navy); padding-top: 20px; }
+  .steps li::before { content: "Step " counter(n); display: block; font-weight: 700; color: var(--color-muted); font-size: 16px; margin-bottom: 6px; }
+  .steps h2 { font-size: 26px; line-height: 1.2; margin: 0 0 8px; }
+  .steps p { margin: 0; color: var(--color-muted); }
+  .cta-line { margin-top: 40px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .three h3 { font-size: 22px; margin: 0 0 8px; }
+  .three p { margin: 0; color: var(--color-muted); }
+  .faq { max-width: 860px; }
+  details { border-top: 1px solid var(--color-rule); }
+  details:last-of-type { border-bottom: 1px solid var(--color-rule); }
+  summary { cursor: pointer; padding: 20px 40px 20px 0; font-weight: 700; font-size: 19px; color: var(--color-navy); list-style: none; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 8px; top: 16px; font-size: 26px; font-weight: 400; }
+  details[open] summary::after { content: "−"; }
+  details p { margin: 0 0 22px; color: var(--color-ink); max-width: 68ch; }
+  @media (max-width: 800px) { .steps, .three { grid-template-columns: 1fr; } }
+</style>

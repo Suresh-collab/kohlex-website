@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { SITE } from '../config';
+---
+<Base title="Privacy policy" description="What personal information the Kohlex website collects, why, and how to ask us to delete it.">
+  <PageHead title="Privacy policy" lede="Plain-language draft. Kohlex's lawyers need to review this before launch." />
+
+  <section class="section">
+    <div class="wrap prose">
+      <h2>What we collect</h2>
+      <p>When you send an enquiry or sign our NDA, we collect what you type into the form: your name, job title, company, work email and your message.</p>
+      <p>We measure how the site is used with an analytics tool that counts visits and form submissions. <span class="ph">To confirm: which analytics tool, and whether it sets cookies.</span></p>
+      <h2>Why we collect it</h2>
+      <p>To reply to your enquiry, to prepare and countersign your NDA, and to understand which pages help visitors. We don't sell your information or use it for unrelated marketing.</p>
+      <h2>Who sees it</h2>
+      <p>Kohlex staff who handle enquiries and NDAs, and the service that delivers our email. <span class="ph">To confirm: the email delivery provider.</span></p>
+      <h2>How long we keep it</h2>
+      <p><span class="ph">To confirm with Kohlex: retention period for enquiries and NDAs.</span></p>
+      <h2>Your choices</h2>
+      <p>Ask us to show you, correct or delete what we hold about you by emailing <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+  </section>
+  <div class="spacer"></div>
+</Base>
+
+<style>
+  .ph { color: #8A5A00; font-weight: 600; }
+  .spacer { height: 96px; }
+</style>

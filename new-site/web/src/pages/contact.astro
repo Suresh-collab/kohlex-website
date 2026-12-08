@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { SITE, LOCATIONS } from '../config';
+---
+<Base title="Contact" description="Book a free 20-minute call with Kohlex, call us or email. Offices in Aliso Viejo, California and Hyderabad, India.">
+  <PageHead title="Book a free 20-minute call" lede="Tell us what you're working on and we'll set up a video call with our US team. Want an NDA in place first? Sign it online before you share anything.">
+    <div class="ways">
+      <a href={`tel:${SITE.phoneTel}`}><span>Call</span><b>{SITE.phoneDisplay}</b></a>
+      <a href={`mailto:${SITE.email}`}><span>Email</span><b>{SITE.email}</b></a>
+      <a href="/e-nda/"><span>NDA first</span><b>Sign online</b></a>
+    </div>
+  </PageHead>
+
+  <ContactBlock heading="Send us a message" />
+
+  <section class="section">
+    <div class="wrap locs">
+      {LOCATIONS.map((l) => (
+        <div>
+          <h2>{l.place}</h2>
+          <p class="what">{l.name}</p>
+          <address>{l.lines.map((x) => <>{x}<br /></>)}</address>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ways { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
+  .ways a { display: grid; gap: 2px; text-decoration: none; background: #fff; border: 1px solid var(--color-rule); border-radius: 8px; padding: 16px 20px; min-width: 220px; }
+  .ways a:hover { border-color: var(--color-navy); }
+  .ways span { font-size: 15px; color: var(--color-muted); font-weight: 600; }
+  .ways b { font-size: 19px; color: var(--color-navy); }
+  .locs { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding-bottom: 96px; }
+  .locs h2 { font-size: 26px; margin: 0 0 4px; }
+  .what { margin: 0 0 12px; font-weight: 700; color: var(--color-muted); }
+  address { font-style: normal; }
+  @media (max-width: 700px) { .locs { grid-template-columns: 1fr; } .ways a { flex: 1 1 100%; } }
+</style>

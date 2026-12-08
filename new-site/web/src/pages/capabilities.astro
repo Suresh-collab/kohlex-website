@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE, SERVICES, LOCATIONS } from '../config';
+---
+<Base title="Capability statement" description="Kohlex capability statement: services, how we work, engineer experience, tools and locations on one printable page.">
+  <div class="wrap sheet">
+    <header class="top">
+      <div>
+        <p class="kicker">Capability statement</p>
+        <h1>Kohlex product design and engineering</h1>
+        <p class="lede">Dedicated design engineers who join your team: industrial design, mechanical, electrical and structural. US management, engineers at the Kohlex India Design Center in Hyderabad.</p>
+      </div>
+      <button class="btn btn-quiet print" type="button" onclick="window.print()">Print or save as PDF</button>
+    </header>
+
+    <div class="cols">
+      <section>
+        <h2>Services</h2>
+        <dl>{SERVICES.map((s) => <><dt>{s.name}</dt><dd>{s.short}</dd></>)}</dl>
+      </section>
+      <section>
+        <h2>How we work</h2>
+        <ul>
+          <li>Engineers dedicated to one customer, never shared</li>
+          <li>Work in your VPN and PDM through our encrypted data centre</li>
+          <li>Hours that overlap with yours</li>
+          <li>Scrum sprints with weekly progress</li>
+          <li>No recruiting, set-up or hidden fees</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Our engineers</h2>
+        <ul>
+          <li>College graduates, 5 to 7 years in their specialty</li>
+          <li>Draftsmen with 3 to 5 years, at a lower rate</li>
+          <li>Many hold B1 visas for US visits</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Tools and methods</h2>
+        <ul>
+          <li>SolidWorks, licensed by Kohlex</li>
+          <li>PDM and VPN integration</li>
+          <li>GD&amp;T drawing practice</li>
+          <li>Design thinking and Scrum</li>
+        </ul>
+        <p class="ph">To confirm: other CAD, electrical and analysis tools in use.</p>
+      </section>
+      <section>
+        <h2>Protecting your work</h2>
+        <ul>
+          <li>You own all IP and patents</li>
+          <li>Mutual NDA before any details are shared</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Contact</h2>
+        <p>{SITE.phoneDisplay}<br />{SITE.email}</p>
+        {LOCATIONS.map((l) => <p><b>{l.place}</b><br />{l.lines.join(', ')}</p>)}
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .sheet { padding-block: 56px 96px; }
+  .top { display: flex; justify-content: space-between; gap: 32px; align-items: flex-start; border-bottom: 3px solid var(--color-navy); padding-bottom: 28px; }
+  .kicker { margin: 0 0 6px; font-weight: 700; color: var(--color-muted); }
+  h1 { font-size: clamp(32px, 3.6vw, 46px); line-height: 1.1; margin: 0 0 12px; }
+  .lede { margin: 0; color: var(--color-muted); max-width: 62ch; font-size: 19px; }
+  .print { flex: none; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 48px; margin-top: 40px; }
+  section h2 { font-size: 22px; margin: 0 0 12px; }
+  dl { margin: 0; }
+  dt { font-weight: 700; }
+  dd { margin: 0 0 12px; color: var(--color-muted); font-size: 16px; }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin-bottom: 6px; font-size: 17px; }
+  section p { font-size: 17px; margin: 0 0 12px; }
+  .ph { color: #8A5A00; font-weight: 600; font-size: 15px; }
+  @media (max-width: 900px) { .cols { grid-template-columns: 1fr 1fr; } .top { flex-direction: column; } }
+  @media (max-width: 600px) { .cols { grid-template-columns: 1fr; } }
+  @media print {
+    :global(.util), :global(.site-header), :global(.site-footer), :global(.draft), .print { display: none !important; }
+    .sheet { padding: 0; }
+    .cols { grid-template-columns: repeat(3, 1fr); }
+    :global(body) { font-size: 12pt; }
+  }
+</style>

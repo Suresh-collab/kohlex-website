@@ -1,0 +1,24 @@
+---
+// Title band for inner pages. `crumb` gives a one-level "back to" link.
+interface Props { title: string; lede?: string; crumb?: { href: string; label: string } }
+const { title, lede, crumb } = Astro.props;
+---
+<div class="head">
+  <div class="wrap">
+    {crumb && <p class="crumb"><a href={crumb.href}>{crumb.label}</a></p>}
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+</div>
+
+<style>
+  .head { background: var(--color-tint); border-bottom: 1px solid var(--color-rule); padding-block: 64px 56px; }
+  .crumb { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
+  .crumb a { text-decoration: none; }
+  .crumb a::before { content: "‹ "; }
+  .crumb a:hover { text-decoration: underline; }
+  h1 { font-size: clamp(36px, 4.4vw, 56px); line-height: 1.1; margin: 0 0 16px; max-width: 22ch; }
+  .lede { font-size: 20px; color: var(--color-muted); max-width: 60ch; margin: 0; }
+  @media (max-width: 520px) { .head { padding-block: 44px 40px; } }
+</style>

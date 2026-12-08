@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ContactBlock from '../../components/ContactBlock.astro';
+import { SERVICES, type Service } from '../../config';
+
+export function getStaticPaths() {
+  return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const others = SERVICES.filter((o) => o.slug !== s.slug);
+---
+<Base title={s.name} description={`${s.name} from Kohlex: ${s.short} Dedicated engineers, US management, you own all IP.`}>
+  <PageHead title={s.name} lede={s.lede} crumb={{ href: '/services/', label: 'All services' }}>
+    <div class="head-actions">
+      <a class="btn" href="/contact/">Talk to us about {s.name.toLowerCase()}</a>
+    </div>
+  </PageHead>
+
+  <section class="section">
+    <div class="wrap cols">
+      <div>
+        <h2 class="section-title">What you get</h2>
+        <ul class="ticks">{s.deliver.map((d) => <li>{d}</li>)}</ul>
+      </div>
+      <div>
+        <h2 class="section-title">Typical work</h2>
+        <ul class="plain">{s.examples.map((e) => <li>{e}</li>)}</ul>
+        <p class="aside">Every engineer works only for your company, inside your systems, and all IP is yours. <a href="/how-it-works/">How it works</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title">Other services</h2>
+      <div class="others">
+        {others.map((o) => <a href={`/services/${o.slug}/`}><b>{o.name}</b><span>{o.short}</span></a>)}
+      </div>
+    </div>
+  </section>
+
+  <ContactBlock heading={`Tell us about your ${s.name.toLowerCase()} work`} />
+</Base>
+
+<style>
+  .head-actions { margin-top: 28px; }
+  .cols { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  .ticks li { position: relative; padding: 14px 0 14px 34px; border-top: 1px solid var(--color-rule); }
+  .ticks li::before { content: ""; position: absolute; left: 4px; top: 22px; width: 14px; height: 8px; border-left: 3px solid var(--color-navy); border-bottom: 3px solid var(--color-navy); transform: rotate(-45deg); }
+  .plain li { padding: 14px 0; border-top: 1px solid var(--color-rule); }
+  .aside { margin-top: 28px; color: var(--color-muted); font-size: 17px; }
+  .others { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .others a { display: block; text-decoration: none; color: var(--color-ink); padding-top: 18px; border-top: 3px solid var(--color-navy); }
+  .others b { display: block; font: 600 22px/1.2 var(--font-serif); color: var(--color-navy); margin-bottom: 6px; }
+  .others span { color: var(--color-muted); font-size: 16px; }
+  .others a:hover b { text-decoration: underline; }
+  @media (max-width: 800px) { .cols, .others { grid-template-columns: 1fr; gap: 40px; } }
+</style>

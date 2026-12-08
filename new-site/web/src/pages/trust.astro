@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+---
+<Base title="IP, data and security" description="How Kohlex protects your designs: you own all IP, a mutual NDA before any details, dedicated engineers, and access through an encrypted data centre.">
+  <PageHead title="Your IP, your data" lede="Handing design work to an outside team only works if you trust what happens to your files. Here is exactly how we handle them." />
+
+  <section class="section">
+    <div class="wrap items">
+      <article>
+        <h2>You own the IP</h2>
+        <p>All intellectual property and patents from our work belong to you. Our engineers also flag design changes that could help you get patent protection.</p>
+      </article>
+      <article>
+        <h2>NDA before anything else</h2>
+        <p>We sign a mutual NDA before you share project details. You can <a href="/e-nda/">sign it online</a> before the first call.</p>
+      </article>
+      <article>
+        <h2>Engineers dedicated to you</h2>
+        <p>Your engineers work only for your company. They don't move between customers, so your files don't either.</p>
+      </article>
+      <article>
+        <h2>Access through an encrypted data centre</h2>
+        <p>Engineers reach your VPN and PDM through our encrypted data centre, from Kohlex workstations with licensed software. You can reach your secure data at any time.</p>
+      </article>
+      <article class="todo">
+        <h2>Export control and ITAR</h2>
+        <p>If your project is export-controlled, tell us on the first call and we will confirm whether we can take it on.</p>
+        <p class="ph">To confirm with Kohlex: the exact export-control and ITAR position.</p>
+      </article>
+      <article class="todo">
+        <h2>Security certifications</h2>
+        <p class="ph">To confirm with Kohlex: any certifications held (for example ISO 27001), and the data-retention policy when an engagement ends.</p>
+      </article>
+    </div>
+  </section>
+
+  <ContactBlock heading="Questions about security? Ask us." />
+</Base>
+
+<style>
+  .items { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; }
+  article { border-top: 3px solid var(--color-navy); padding-top: 18px; }
+  article h2 { font-size: 26px; line-height: 1.2; margin: 0 0 8px; }
+  article p { margin: 0 0 10px; color: var(--color-ink); }
+  .todo { border-top-style: dashed; border-top-color: #9AA8B5; }
+  .ph { color: #8A5A00; font-weight: 600; font-size: 16px; }
+  @media (max-width: 800px) { .items { grid-template-columns: 1fr; } }
+</style>
