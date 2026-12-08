@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kohlex — product design and engineering (Option A: Drawing sheet)</title>
+<meta name="description" content="Kohlex designs and engineers physical products: industrial design, mechanical, electrical and IoT. Free 20-minute consultation; NDA before you share anything.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F6F7; --sheet:#FFFFFF; --ink:#1B2A38; --ink-2:#4A5A68; --line:#B9C4CC;
+    --grid:#E3E9ED; --red:#ED1B24; --red-ink:#C3141C;
+    --display:"Barlow Condensed", "Arial Narrow", sans-serif;
+    --body:"IBM Plex Sans", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body)}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--red);outline-offset:3px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+
+  /* draft tag */
+  .draft{position:fixed;right:14px;bottom:14px;z-index:50;background:var(--ink);color:#fff;font:500 13px/1 var(--body);padding:9px 12px;border-radius:4px}
+
+  /* header */
+  header{border-bottom:1px solid var(--line);background:var(--sheet)}
+  .bar{display:flex;align-items:center;gap:28px;height:72px}
+  .logo{display:inline-grid;place-items:center;width:66px;height:66px;background:var(--red);color:#fff;text-decoration:none;font:700 14px/1 Arial, Helvetica, sans-serif;letter-spacing:-.02em}
+  nav{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:15px}
+  nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+  nav a:hover{border-color:var(--ink)}
+  .tel{font-weight:600;text-decoration:none;white-space:nowrap}
+  .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:13px 20px;border-radius:3px;border:2px solid var(--ink)}
+  .btn:hover{background:#0f1a24}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .menu-btn{display:none}
+
+  /* hero = the drawing sheet */
+  .sheet{position:relative;margin:36px auto 0;background:var(--sheet);border:1.5px solid var(--ink);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:24px 24px}
+  .sheet::before{content:"";position:absolute;inset:10px;border:1px solid var(--ink);pointer-events:none}
+  .zone{position:absolute;font:600 12px/1 var(--display);color:var(--ink-2)}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;padding:64px 56px 0}
+  h1{font:700 clamp(44px,5.4vw,74px)/.95 var(--display);letter-spacing:-.01em;margin:0 0 22px;max-width:15ch}
+  .lede{font-size:19px;max-width:44ch;color:var(--ink-2);margin:0 0 30px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .drawing{align-self:center;justify-self:center;width:100%;max-width:470px}
+  .drawing text{font:600 14px var(--display);fill:var(--ink-2)}
+  .stamp{transform:rotate(-6deg);transform-origin:center}
+
+  /* title block: the memorable bit */
+  .titleblock{display:grid;grid-template-columns:repeat(4,1fr);margin:56px 10px 10px;border-top:1.5px solid var(--ink);background:var(--sheet)}
+  .titleblock div{padding:14px 18px;border-right:1px solid var(--ink)}
+  .titleblock div:last-child{border-right:0;background:var(--ink);color:#fff}
+  .titleblock small{display:block;font:600 13px/1.2 var(--display);color:var(--ink-2);margin-bottom:4px}
+  .titleblock div:last-child small{color:#B9C4CC}
+  .titleblock b{font:600 18px/1.25 var(--body)}
+  .titleblock a{color:#fff}
+
+  section{padding:96px 0 0}
+  h2{font:700 clamp(32px,3.6vw,48px)/1 var(--display);margin:0 0 12px}
+  .intro{color:var(--ink-2);max-width:60ch;margin:0 0 36px}
+
+  /* parts list */
+  table{width:100%;border-collapse:collapse;background:var(--sheet);border:1.5px solid var(--ink)}
+  th,td{text-align:left;padding:18px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font:600 15px var(--display);color:var(--ink-2);border-bottom:1.5px solid var(--ink)}
+  td:first-child{font:700 26px/1 var(--display);width:72px;color:var(--ink-2)}
+  td b{display:block;font-size:19px;margin-bottom:2px}
+  td a{font-weight:600}
+  tr:last-child td{border-bottom:0}
+
+  /* steps: real sequence, so numbered */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1.5px solid var(--ink);background:var(--sheet)}
+  .steps li{list-style:none;padding:24px 22px 28px;border-right:1px solid var(--line);position:relative}
+  .steps li:last-child{border-right:0}
+  .steps{counter-reset:s;padding:0;margin:0}
+  .steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border:1.5px solid var(--ink);border-radius:50%;font:700 17px var(--display);margin-bottom:16px}
+  .steps b{display:block;font-size:18px;margin-bottom:6px}
+  .steps p{margin:0;color:var(--ink-2);font-size:16px}
+
+  .work{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  figure{margin:0;background:var(--sheet);border:1px solid var(--line);padding:12px}
+  figure img{display:block;width:100%;height:auto;aspect-ratio:22/15;object-fit:cover}
+  figcaption{font-size:15px;padding-top:10px}
+  .note{font-size:14px;color:var(--ink-2);margin-top:14px}
+
+  .cta{margin:96px 0 0;background:var(--ink);color:#fff;padding:56px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+  .cta h2{color:#fff}
+  .cta p{color:#C8D2DA;margin:0}
+  .cta .btn{background:var(--red);border-color:var(--red)}
+  .cta .btn:hover{background:var(--red-ink)}
+  .cta .btn.ghost{background:transparent;border-color:#fff;color:#fff}
+  footer{padding:40px 0 56px;color:var(--ink-2);font-size:15px}
+  footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+
+  @media (max-width:900px){
+    nav,.bar .tel{display:none}
+    .menu-btn{display:inline-block;margin-left:auto;background:none;border:1.5px solid var(--ink);padding:9px 14px;font:600 15px var(--body);border-radius:3px}
+    .bar .btn{display:none}
+    .hero{grid-template-columns:1fr;padding:44px 26px 0}
+    .drawing{max-width:360px}
+    .titleblock{grid-template-columns:1fr 1fr}
+    .titleblock div:nth-child(2){border-right:0}
+    .titleblock div:nth-child(-n+2){border-bottom:1px solid var(--ink)}
+    .steps{grid-template-columns:1fr 1fr}
+    .steps li:nth-child(2){border-right:0}
+    .steps li:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    .work{grid-template-columns:1fr 1fr}
+    .cta{grid-template-columns:1fr;padding:36px 26px}
+    td:first-child{display:none}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 18px}
+    .titleblock,.steps{grid-template-columns:1fr}
+    .titleblock div,.steps li{border-right:0!important;border-bottom:1px solid var(--line)}
+    .zone{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<span class="draft">Design option A, draft copy</span>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#" aria-label="Kohlex home">KOHLEX</a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a href="#work">Work</a>
+      <a href="#">About</a>
+    </nav>
+    <a class="tel" href="tel:+18006561952">+1 800 656 1952</a>
+    <a class="btn" href="#contact">Book a free call</a>
+    <button class="menu-btn" aria-label="Open menu">Menu</button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="sheet">
+      <span class="zone" style="left:22px;top:22px">A</span>
+      <span class="zone" style="right:22px;top:22px">1</span>
+      <div class="hero">
+        <div>
+          <h1>Send us the problem. Get back drawings you can build from.</h1>
+          <p class="lede">Kohlex designs and engineers physical products: the enclosure, the mechanism, the circuit board and the firmware that ties them together. You get a named engineer and a fixed quote before any work starts.</p>
+          <div class="actions">
+            <a class="btn" href="#contact">Book a free 20-minute call</a>
+            <a class="btn ghost" href="#">Sign our NDA first</a>
+          </div>
+        </div>
+
+        <svg class="drawing" viewBox="0 0 470 380" role="img" aria-label="Line drawing of a product enclosure with dimension lines">
+          <g fill="none" stroke="#1B2A38" stroke-width="2" stroke-linejoin="round">
+            <path d="M120 150 L260 95 L400 150 L260 205 Z"/>
+            <path d="M120 150 L120 260 L260 315 L260 205"/>
+            <path d="M400 150 L400 260 L260 315"/>
+            <path d="M175 175 L260 142 L345 175" stroke-width="1.2" stroke-dasharray="6 5"/>
+            <circle cx="330" cy="243" r="11"/><circle cx="360" cy="231" r="6"/>
+            <path d="M150 215 L230 246" stroke-width="1.2"/><path d="M150 228 L230 259" stroke-width="1.2"/>
+          </g>
+          <g stroke="#4A5A68" stroke-width="1" fill="none">
+            <path d="M120 270 L120 300 M260 325 L260 355"/><path d="M120 292 L260 347" marker-start="url(#a)" marker-end="url(#a)"/>
+            <path d="M410 150 L440 150 M410 260 L440 260"/><path d="M432 150 L432 260" marker-start="url(#a)" marker-end="url(#a)"/>
+          </g>
+          <defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 Z" fill="#4A5A68"/></marker></defs>
+          <text x="160" y="340" transform="rotate(21 160 340)">142.0</text>
+          <text x="440" y="210" transform="rotate(90 440 210)">68.5</text>
+          <g class="stamp">
+            <rect x="24" y="40" width="148" height="58" fill="none" stroke="#ED1B24" stroke-width="2.5"/>
+            <text x="38" y="66" style="fill:#ED1B24;font-size:17px">Released for</text>
+            <text x="38" y="87" style="fill:#ED1B24;font-size:17px">manufacture</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="titleblock" aria-label="Summary">
+        <div><small>Disciplines</small><b>Industrial, mechanical, electrical, IoT</b></div>
+        <div><small>Sectors</small><b>Solar, robotics, IoT, oil and gas</b></div>
+        <div><small>Before you share anything</small><b>Mutual NDA, signed online</b></div>
+        <div><small>Next step</small><b><a href="#contact">Free 20-minute call</a></b></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>What we take on</h2>
+      <p class="intro">One team covers the whole product, so the housing fits the board and the board fits the budget. Hire us for one piece or all of it.</p>
+      <table>
+        <thead><tr><th>Item</th><th>Service</th><th>What you get</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><b>Industrial design</b>Form, ergonomics, colour and finish</td><td>Concept sketches, 3D models and photoreal renders you can test with buyers. <a href="#">Industrial design</a></td></tr>
+          <tr><td>2</td><td><b>Mechanical engineering</b>Parts, assemblies and tolerances</td><td>Production-ready CAD, drawings and a bill of materials your manufacturer can quote from. <a href="#">Mechanical engineering</a></td></tr>
+          <tr><td>3</td><td><b>Electrical engineering</b>Schematics and circuit boards</td><td>Schematics, PCB layout and a tested prototype board. <a href="#">Electrical engineering</a></td></tr>
+          <tr><td>4</td><td><b>IoT devices</b>Connected hardware and firmware</td><td>A working connected prototype, from sensor to cloud dashboard. <a href="#">IoT devices</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <h2>How a project starts</h2>
+      <p class="intro">Four steps, and you can stop after any of them without owing us for the next one.</p>
+      <ol class="steps">
+        <li><b>Sign the NDA</b><p>Online, in a couple of minutes, before you tell us anything.</p></li>
+        <li><b>20-minute call</b><p>You describe the product. We tell you honestly whether we're the right team.</p></li>
+        <li><b>Fixed quote</b><p>Scope, timeline and price in writing, with a named lead engineer.</p></li>
+        <li><b>Work begins</b><p>Weekly check-ins and files you own from day one.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Recent work</h2>
+      <p class="intro">A few products from our portfolio.</p>
+      <div class="work">
+        <figure><img src="../assets-from-site/Mountain-Bike-Industrial-Product-Design-by-Kohlex.jpg" alt="Hubless concept bicycle in black and lime"><figcaption>Concept bicycle</figcaption></figure>
+        <figure><img src="../assets-from-site/1_Collapsible-Speakers-Industrial-Product-Design.jpg" alt="Collapsible portable speaker"><figcaption>Collapsible speaker</figcaption></figure>
+        <figure><img src="../assets-from-site/1_Electric-Machine-Product-Design.jpg" alt="Electric machine housing"><figcaption>Electric machine housing</figcaption></figure>
+        <figure><img src="../assets-from-site/1_Castor-Wheel-Industrial-Product-Design-Orange.jpg" alt="Orange industrial castor wheel"><figcaption>Industrial castor wheel</figcaption></figure>
+      </div>
+      <p class="note">Placeholder: the live site only has these images at 220×150 px. Real case studies need larger images.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cta" id="contact">
+      <div>
+        <h2>Tell us what you're building</h2>
+        <p>We reply within one working day. Prefer email? Write to <a href="mailto:ku3@kohlex.com" style="color:#fff">ku3@kohlex.com</a>.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#">Book a free 20-minute call</a>
+        <a class="btn ghost" href="tel:+18006561952">Call +1 800 656 1952</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <script>document.write(new Date().getFullYear())</script> Kohlex</span>
+    <nav aria-label="Footer" style="display:flex;gap:22px"><a href="#">Privacy</a><a href="#">e-NDA</a><a href="#">Contact</a></nav>
+  </div>
+</footer>
+</body>
+</html>

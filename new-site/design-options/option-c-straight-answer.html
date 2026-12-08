@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kohlex — product design and engineering (Option C: Straight answer)</title>
+<meta name="description" content="Kohlex designs and engineers physical products: industrial design, mechanical, electrical and IoT. Free 20-minute consultation; NDA before you share anything.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16324F; --navy-2:#2C4A69; --text:#1F2933; --muted:#52606D; --rule:#D9E0E6;
+    --tint:#EEF3F7; --red:#ED1B24; --white:#fff;
+    --serif:"Source Serif 4", Georgia, serif; --sans:"Source Sans 3", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--text);background:var(--white);font:400 18px/1.6 var(--sans)}
+  a{color:var(--navy)}
+  :focus-visible{outline:3px solid var(--red);outline-offset:3px}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+  .draft{position:fixed;right:14px;bottom:14px;z-index:50;background:var(--navy);color:#fff;font:600 13px/1 var(--sans);padding:9px 12px;border-radius:4px}
+
+  .util{background:var(--navy);color:#DCE6EF;font-size:15px}
+  .util .wrap{display:flex;justify-content:flex-end;gap:28px;padding-top:8px;padding-bottom:8px}
+  .util a{color:#fff;text-decoration:none;font-weight:600}
+  header{border-bottom:1px solid var(--rule)}
+  .bar{display:flex;align-items:center;gap:32px;height:80px}
+  .logo{display:inline-grid;place-items:center;width:66px;height:66px;background:var(--red);color:#fff;text-decoration:none;font:700 14px/1 Arial, Helvetica, sans-serif;letter-spacing:-.02em}
+  nav{display:flex;gap:28px;margin-left:auto;font-weight:600;font-size:16px}
+  nav a{text-decoration:none;color:var(--text)}
+  nav a:hover{color:var(--navy);text-decoration:underline;text-underline-offset:6px}
+  .btn{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:6px;border:2px solid var(--navy)}
+  .btn:hover{background:var(--navy-2)}
+  .btn.quiet{background:#fff;color:var(--navy)}
+  .menu-btn{display:none}
+
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;padding-top:80px;padding-bottom:88px;align-items:start}
+  h1{font:600 clamp(40px,4.8vw,62px)/1.08 var(--serif);color:var(--navy);margin:0 0 22px;letter-spacing:-.01em}
+  .lede{font-size:20px;color:var(--muted);max-width:46ch;margin:0 0 32px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .next{background:var(--tint);border-radius:10px;padding:32px 32px 28px}
+  .next h2{font:600 24px/1.2 var(--serif);color:var(--navy);margin:0 0 20px}
+  .next ol{margin:0;padding:0;list-style:none;counter-reset:n}
+  .next li{counter-increment:n;display:grid;grid-template-columns:40px 1fr;gap:4px 14px;padding:16px 0;border-top:1px solid var(--rule)}
+  .next li::before{content:counter(n);grid-row:span 2;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700}
+  .next b{font-size:18px}
+  .next span{color:var(--muted);font-size:16px}
+
+  .trust{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .trust .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+  .trust .wrap > div{padding:28px 28px 28px 0}
+  .trust .wrap > div + div{padding-left:28px;border-left:1px solid var(--rule)}
+  .trust b{display:block;color:var(--navy);font-size:18px;margin-bottom:4px}
+  .trust p{margin:0;color:var(--muted);font-size:16px}
+
+  section{padding:96px 0 0}
+  section h2{font:600 clamp(30px,3.2vw,42px)/1.15 var(--serif);color:var(--navy);margin:0 0 12px}
+  .intro{color:var(--muted);max-width:60ch;margin:0 0 40px}
+  .svc{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+  .svc a{display:block;text-decoration:none;color:var(--text);padding:26px 0;border-top:1px solid var(--rule)}
+  .svc b{display:block;font:600 24px/1.2 var(--serif);color:var(--navy);margin-bottom:6px}
+  .svc a:hover b{text-decoration:underline;text-underline-offset:5px}
+  .svc span{color:var(--muted)}
+
+  .work{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  figure{margin:0}
+  figure img{display:block;width:100%;height:auto;aspect-ratio:22/15;object-fit:cover;border-radius:6px}
+  figcaption{font-size:16px;font-weight:600;padding-top:10px}
+  .note{font-size:15px;color:var(--muted)}
+
+  .contact{margin-top:96px;background:var(--navy);color:#fff}
+  .contact .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;padding-top:72px;padding-bottom:72px}
+  .contact h2{font:600 clamp(30px,3.2vw,42px)/1.15 var(--serif);color:#fff;margin:0 0 12px}
+  .contact p{color:#C9D6E2}
+  .contact a{color:#fff}
+  form{display:grid;gap:14px}
+  label{font-weight:600;font-size:16px;display:grid;gap:6px}
+  input,textarea{font:inherit;font-size:17px;padding:12px 14px;border-radius:6px;border:1px solid #8AA1B7;background:#fff;color:var(--text)}
+  form .btn{background:var(--red);border-color:var(--red);justify-self:start;cursor:pointer;font-family:inherit;font-size:17px}
+  form .btn:hover{background:#C3141C}
+  footer{padding:32px 0 56px;color:var(--muted);font-size:15px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+  footer nav{margin:0;font-weight:400;font-size:15px}
+
+  @media (max-width:900px){
+    nav,.bar .btn{display:none}
+    .menu-btn{display:inline-block;margin-left:auto;background:#fff;border:2px solid var(--navy);color:var(--navy);padding:9px 14px;font:700 15px var(--sans);border-radius:6px}
+    .hero{grid-template-columns:1fr;gap:40px;padding-top:48px;padding-bottom:56px}
+    .trust .wrap{grid-template-columns:1fr}
+    .trust .wrap > div,.trust .wrap > div + div{padding:20px 0;border-left:0}
+    .trust .wrap > div + div{border-top:1px solid var(--rule)}
+    .svc{grid-template-columns:1fr}
+    .work{grid-template-columns:1fr 1fr}
+    .contact .wrap{grid-template-columns:1fr;gap:32px}
+    footer nav{display:flex}
+  }
+  @media (max-width:520px){ .wrap{padding:0 20px} .util .wrap{justify-content:space-between;gap:12px} }
+</style>
+</head>
+<body>
+<span class="draft">Design option C, draft copy</span>
+
+<div class="util"><div class="wrap">
+  <a href="tel:+18006561952">+1 800 656 1952</a>
+  <a href="mailto:ku3@kohlex.com">ku3@kohlex.com</a>
+</div></div>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#" aria-label="Kohlex home">KOHLEX</a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#">How it works</a>
+      <a href="#">About</a>
+    </nav>
+    <a class="btn" href="#contact">Book a free call</a>
+    <button class="menu-btn" aria-label="Open menu">Menu</button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <div>
+      <h1>Engineering help for hardware teams that need to ship.</h1>
+      <p class="lede">Kohlex designs and engineers physical products, from the first sketch to files a factory can build from. Industrial design, mechanical, electrical and IoT, under one contract.</p>
+      <div class="actions">
+        <a class="btn" href="#contact">Book a free 20-minute call</a>
+        <a class="btn quiet" href="#">Sign our NDA first</a>
+      </div>
+    </div>
+    <aside class="next" aria-labelledby="next-h">
+      <h2 id="next-h">What happens after you get in touch</h2>
+      <ol>
+        <li><b>You sign our NDA online</b><span>Before you share any details.</span></li>
+        <li><b>We talk for 20 minutes</b><span>Free. We'll say plainly if we're not the right fit.</span></li>
+        <li><b>You get a fixed quote</b><span>Scope, timeline and price in writing.</span></li>
+      </ol>
+    </aside>
+  </div>
+
+  <div class="trust" aria-label="How we protect your work">
+    <div class="wrap">
+      <div><b>You own the IP</b><p>Every file and drawing we make for you is yours.</p></div>
+      <div><b>NDA first, always</b><p>Signed online before the first conversation.</p></div>
+      <div><b>A named lead engineer</b><p>One person accountable from quote to handover.</p></div>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>What we do</h2>
+      <p class="intro">Take one service or all four. One team covers the whole product, so the parts fit together.</p>
+      <div class="svc">
+        <a href="#"><b>Industrial design</b><span>Form, ergonomics, colour and finish, from sketches to photoreal renders.</span></a>
+        <a href="#"><b>Mechanical engineering</b><span>Production-ready CAD, drawings and a bill of materials your manufacturer can quote from.</span></a>
+        <a href="#"><b>Electrical engineering</b><span>Schematics, PCB layout and a tested prototype board.</span></a>
+        <a href="#"><b>IoT devices</b><span>Connected hardware and firmware, from sensor to cloud dashboard.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Recent work</h2>
+      <p class="intro">Solar, robotics, IoT, oil and gas, consumer products.</p>
+      <div class="work">
+        <figure><img src="../assets-from-site/Mountain-Bike-Industrial-Product-Design-by-Kohlex.jpg" alt="Hubless concept bicycle"><figcaption>Concept bicycle</figcaption></figure>
+        <figure><img src="../assets-from-site/1_Collapsible-Speakers-Industrial-Product-Design.jpg" alt="Collapsible portable speaker"><figcaption>Collapsible speaker</figcaption></figure>
+        <figure><img src="../assets-from-site/1_Bluetooth-Headset-Industrial-Product-Design.jpg" alt="Bluetooth headset"><figcaption>Bluetooth headset</figcaption></figure>
+        <figure><img src="../assets-from-site/1_Electric-Machine-Product-Design.jpg" alt="Electric machine housing"><figcaption>Electric machine housing</figcaption></figure>
+      </div>
+      <p class="note">Placeholder: the live site only has these images at 220×150 px.</p>
+    </div>
+  </section>
+
+  <div class="contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Tell us what you're building</h2>
+        <p>We reply within one working day. You can also call <a href="tel:+18006561952">+1 800 656 1952</a> or email <a href="mailto:ku3@kohlex.com">ku3@kohlex.com</a>.</p>
+      </div>
+      <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Sent (demo only)'">
+        <label>Your name<input name="name" autocomplete="name" required></label>
+        <label>Work email<input name="email" type="email" autocomplete="email" required></label>
+        <label>What are you building?<textarea name="msg" rows="4"></textarea></label>
+        <button class="btn" type="submit">Send enquiry</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <script>document.write(new Date().getFullYear())</script> Kohlex</span>
+    <nav aria-label="Footer" style="display:flex;gap:22px"><a href="#">Privacy</a><a href="#">e-NDA</a><a href="#">Contact</a></nav>
+  </div>
+</footer>
+</body>
+</html>
