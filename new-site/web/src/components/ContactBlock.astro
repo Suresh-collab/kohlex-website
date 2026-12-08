@@ -15,7 +15,7 @@ const { heading = "Tell us what you're building" } = Astro.props;
       <label>Work email<input name="email" type="email" autocomplete="email" required /></label>
       <label>Company <span class="opt">(optional)</span><input name="company" autocomplete="organization" /></label>
       <label>What are you building?<textarea name="message" rows="4" required></textarea></label>
-      <!-- Honeypot instead of the broken reCAPTCHA shortcode (audit K-03). Humans never see it. -->
+      {/* Honeypot instead of the broken reCAPTCHA shortcode (audit K-03). Humans never see it. */}
       <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
       <button class="btn btn-red" type="submit">Send enquiry</button>
       <p class="status" role="status" aria-live="polite"></p>
@@ -24,10 +24,18 @@ const { heading = "Tell us what you're building" } = Astro.props;
 </section>
 
 <script>
-  // Phase 4 replaces this with real delivery to the address in src/config.ts.
+  // Sends to the inbox tied to the Web3Forms key (ku3@kohlex.com for the demo). See src/lib/deliver.ts.
+  import { deliver } from '../lib/deliver';
+  import { track } from '../lib/track';
+  import { SITE } from '../config';
+
   document.querySelectorAll<HTMLFormElement>('form.enquiry').forEach((form) => {
-    form.addEventListener('submit', (e) => {
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const value = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim();
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (button.disabled) return;
       const status = form.querySelector('.status')!;
       const missing = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')].filter((f) => !f.value.trim());
       const email = form.querySelector<HTMLInputElement>('input[type=email]')!;
@@ -44,7 +52,30 @@ const { heading = "Tell us what you're building" } = Astro.props;
         email.focus();
         return;
       }
-      status.textContent = 'Demo build: sending is switched on in the next phase. Nothing was sent.';
+      // Honeypot filled in: a bot. Look like it worked, send nothing.
+      if (value('website')) { form.reset(); status.textContent = 'Thanks, we have your enquiry.'; return; }
+
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      status.textContent = '';
+      const result = await deliver(
+        `Website enquiry: ${value('name')}${value('company') ? `, ${value('company')}` : ''}`,
+        { name: value('name'), email: value('email'), company: value('company') || '(not given)', message: value('message'), page: location.pathname },
+        value('email'),
+      );
+      button.disabled = false;
+      button.textContent = 'Send enquiry';
+
+      if (result.ok) {
+        status.textContent = `Thanks, we have your enquiry. We'll reply to ${value('email')} within one working day.`;
+        track('generate_lead', { form: 'contact', page: location.pathname });
+        form.reset();
+      } else if (result.reason === 'off') {
+        status.textContent = 'Demo build: sending is not switched on yet, so nothing was sent.';
+      } else {
+        status.textContent = `That didn't send. Your message is still here, so try again, or email ${SITE.email}.`;
+        track('form_error', { form: 'contact', detail: result.detail });
+      }
     });
   });
 </script>

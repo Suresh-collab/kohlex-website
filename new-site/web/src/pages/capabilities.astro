@@ -55,7 +55,7 @@ import { SITE, SERVICES, LOCATIONS } from '../config';
       </section>
       <section>
         <h2>Contact</h2>
-        <p>{SITE.phoneDisplay}<br />{SITE.email}</p>
+        <p><a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a><br /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
         {LOCATIONS.map((l) => <p><b>{l.place}</b><br />{l.lines.join(', ')}</p>)}
       </section>
     </div>

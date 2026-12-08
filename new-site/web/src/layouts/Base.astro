@@ -27,7 +27,8 @@ const buildYear = new Date().getFullYear();
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
-  <meta name="robots" content="noindex" /> <!-- demo build: keep out of search until launch -->
+  {/* demo build: keep out of search until launch */}
+  <meta name="robots" content="noindex" />
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>
@@ -94,6 +95,25 @@ const buildYear = new Date().getFullYear();
   {SITE.draft && <span class="draft">Demo build, draft copy</span>}
 
   <script>
+    // Analytics (audit K-08). GA4 loads only when PUBLIC_GA4_ID is set; until then
+    // events still land in window.dataLayer so they can be checked in the browser.
+    import { track } from '../lib/track';
+    const GA4 = import.meta.env.PUBLIC_GA4_ID as string | undefined;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    if (GA4) {
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA4)}`;
+      document.head.appendChild(s);
+      window.gtag('config', GA4);
+    }
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest?.('a[href^="tel:"], a[href^="mailto:"]') as HTMLAnchorElement | null;
+      if (a) track(a.protocol === 'tel:' ? 'call_click' : 'email_click', { page: location.pathname });
+    });
+
     // Footer year stays current even if the site isn't rebuilt (audit K-10).
     document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
 

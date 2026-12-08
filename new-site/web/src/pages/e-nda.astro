@@ -2,13 +2,14 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { SITE } from '../config';
+import { deliveryOn } from '../lib/deliver';
 ---
 <Base title="Sign our NDA" description="Sign a mutual non-disclosure agreement with Kohlex online before you share any project details.">
   <PageHead title="Sign a mutual NDA" lede="Put an NDA in place before you tell us anything. It protects both sides, takes about two minutes, and we countersign it and send you a copy." />
 
   <section class="section">
     <div class="wrap nda">
-      <p class="demo-note"><b>Clickable demo.</b> This shows how signing will work. The agreement text below is a placeholder, and nothing is sent or stored.</p>
+      <p class="demo-note"><b>Demo.</b> The agreement text below is a placeholder until Kohlex supplies its own NDA. {deliveryOn ? `Signing sends your details to ${SITE.email}.` : 'Sending is not switched on yet, so nothing is sent or stored.'}</p>
 
       <form id="nda" novalidate>
         <fieldset>
@@ -40,20 +41,25 @@ import { SITE } from '../config';
           <label class="sig">Type your full name to sign<input name="signature" autocomplete="off" required /></label>
           <p class="hint" id="sig-hint">Your typed name must match the full name above.</p>
           <button class="btn btn-red" type="submit" id="sign" disabled>Sign the NDA</button>
+          <p class="status" id="nda-status" role="status" aria-live="polite"></p>
         </fieldset>
       </form>
 
       <div class="done" id="done" hidden tabindex="-1">
         <h2>NDA signed</h2>
-        <p>Thank you, <b id="done-name"></b>. In the live version, a copy goes to <b id="done-email"></b> and to {SITE.email} for Kohlex to countersign, and the fully signed copy comes back to you by email.</p>
+        <p>Thank you, <b id="done-name"></b>. Kohlex has your signature and will countersign, then email the signed copy to <b id="done-email"></b>.</p>
         <p><a class="btn" href="/contact/">Now book your first call</a></p>
-        <p class="ph">Demo build: nothing was sent or stored.</p>
+        <p class="ph" id="done-demo" hidden>Demo build: sending is not switched on yet, so nothing was sent or stored.</p>
       </div>
     </div>
   </section>
 </Base>
 
 <script>
+  import { deliver } from '../lib/deliver';
+  import { track } from '../lib/track';
+  import { SITE } from '../config';
+  const SITE_EMAIL = SITE.email;
   const form = document.getElementById('nda') as HTMLFormElement;
   const consent = form.querySelector<HTMLInputElement>('[name=consent]')!;
   const step2 = document.getElementById('step2') as HTMLFieldSetElement;
@@ -71,9 +77,32 @@ import { SITE } from '../config';
   }
   form.addEventListener('input', check);
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (sign.disabled) return;
+    const status = document.getElementById('nda-status')!;
+    sign.disabled = true;
+    sign.textContent = 'Signing…';
+    status.textContent = '';
+    const signedAt = new Date().toISOString();
+    const result = await deliver(
+      `NDA signed: ${v('name')}, ${v('company')}`,
+      {
+        name: v('name'), job_title: v('title'), company: v('company'), email: v('email'),
+        typed_signature: v('signature'), consent_to_sign_electronically: 'yes',
+        signed_at_utc: signedAt, agreement_version: 'PLACEHOLDER (demo text)',
+      },
+      v('email'),
+    );
+    sign.textContent = 'Sign the NDA';
+    if (!result.ok && result.reason === 'failed') {
+      sign.disabled = false;
+      status.textContent = `That didn't go through. Your details are still here, so try again, or email ${SITE_EMAIL}.`;
+      track('form_error', { form: 'nda', detail: result.detail });
+      return;
+    }
+    document.getElementById('done-demo')!.hidden = result.ok;
+    if (result.ok) track('nda_signed', { company: v('company') });
     document.getElementById('done-name')!.textContent = v('name');
     document.getElementById('done-email')!.textContent = v('email');
     form.hidden = true;
@@ -102,6 +131,7 @@ import { SITE } from '../config';
   .sig input { font-family: var(--font-serif); font-size: 22px; font-style: italic; }
   .hint { color: var(--color-muted); font-size: 15px; margin: 6px 0 20px; }
   button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .status { min-height: 1.6em; margin: 12px 0 0; font-weight: 600; color: var(--color-red-dark); }
   .done { border: 2px solid var(--color-navy); border-radius: 10px; padding: 32px; }
   .done h2 { margin-top: 0; }
   @media (max-width: 600px) { .fields { grid-template-columns: 1fr; } }
