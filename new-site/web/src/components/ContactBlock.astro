@@ -1,0 +1,68 @@
+---
+import { SITE } from '../config';
+interface Props { heading?: string }
+const { heading = "Tell us what you're building" } = Astro.props;
+---
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 id="contact-h">{heading}</h2>
+      <p>We reply within one working day. You can also call <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a> or email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+      <p class="small">Want an NDA in place first? <a href="/e-nda/">Sign it online</a> before you tell us anything.</p>
+    </div>
+    <form class="enquiry" novalidate>
+      <label>Your name<input name="name" autocomplete="name" required /></label>
+      <label>Work email<input name="email" type="email" autocomplete="email" required /></label>
+      <label>Company <span class="opt">(optional)</span><input name="company" autocomplete="organization" /></label>
+      <label>What are you building?<textarea name="message" rows="4" required></textarea></label>
+      <!-- Honeypot instead of the broken reCAPTCHA shortcode (audit K-03). Humans never see it. -->
+      <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+      <button class="btn btn-red" type="submit">Send enquiry</button>
+      <p class="status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  // Phase 4 replaces this with real delivery to the address in src/config.ts.
+  document.querySelectorAll<HTMLFormElement>('form.enquiry').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = form.querySelector('.status')!;
+      const missing = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')].filter((f) => !f.value.trim());
+      const email = form.querySelector<HTMLInputElement>('input[type=email]')!;
+      form.querySelectorAll('[aria-invalid]').forEach((f) => f.removeAttribute('aria-invalid'));
+      if (missing.length) {
+        missing.forEach((f) => f.setAttribute('aria-invalid', 'true'));
+        status.textContent = 'Fill in your name, work email and what you are building, then send again.';
+        missing[0].focus();
+        return;
+      }
+      if (!email.validity.valid) {
+        email.setAttribute('aria-invalid', 'true');
+        status.textContent = 'That email address looks incomplete. Check it and send again.';
+        email.focus();
+        return;
+      }
+      status.textContent = 'Demo build: sending is switched on in the next phase. Nothing was sent.';
+    });
+  });
+</script>
+
+<style>
+  .contact { margin-top: 96px; background: var(--color-navy); color: #fff; }
+  .contact-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; padding-block: 72px; }
+  h2 { font-size: clamp(30px, 3.2vw, 42px); line-height: 1.15; color: #fff; margin: 0 0 16px; }
+  p { color: #C9D6E2; margin: 0 0 14px; }
+  a { color: #fff; }
+  .small { font-size: 16px; }
+  form { display: grid; gap: 14px; align-content: start; }
+  label { font-weight: 600; font-size: 16px; display: grid; gap: 6px; }
+  .opt { font-weight: 400; color: #C9D6E2; }
+  input, textarea { font: inherit; font-size: 17px; padding: 12px 14px; border-radius: 6px; border: 1px solid #8AA1B7; background: #fff; color: var(--color-ink); }
+  [aria-invalid='true'] { border: 2px solid #FF9AA0; }
+  button { justify-self: start; }
+  .status { min-height: 1.6em; margin: 0; color: #fff; font-weight: 600; }
+  .hp { position: absolute; left: -9999px; }
+  @media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; gap: 32px; padding-block: 56px; } }
+</style>

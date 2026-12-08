@@ -1,0 +1,162 @@
+---
+import '../styles/global.css';
+import { SITE, NAV, SERVICES } from '../config';
+
+interface Props {
+  title: string;        // shown as "<title> | Kohlex"; homepage passes the full title
+  description: string;  // meta description, required on every page (audit K-09)
+  fullTitle?: boolean;
+}
+const { title, description, fullTitle = false } = Astro.props;
+const pageTitle = fullTitle ? title : `${title} | ${SITE.name}`;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const path = Astro.url.pathname;
+const buildYear = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE.name} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta name="robots" content="noindex" /> <!-- demo build: keep out of search until launch -->
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+
+  <div class="util">
+    <div class="wrap util-row">
+      <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a>
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="/" aria-label="Kohlex home">KOHLEX</a>
+      <nav class="main-nav" id="main-nav" aria-label="Main">
+        {NAV.map((n) => (
+          <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
+        ))}
+        <a class="btn nav-cta" href="/contact/">Book a free call</a>
+      </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot-grid">
+      <div>
+        <a class="logo logo-sm" href="/" aria-label="Kohlex home">KOHLEX</a>
+        <p>Product design and engineering.</p>
+        <p><a href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a><br /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>{SERVICES.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/work/">Work</a></li>
+          <li><a href="/how-it-works/">How it works</a></li>
+          <li><a href="/capabilities/">Capability statement</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Working with us</h2>
+        <ul>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/e-nda/">Sign the NDA</a></li>
+          <li><a href="/trust/">IP, data and security</a></li>
+          <li><a href="/privacy/">Privacy policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap foot-base">
+      <span>© <span data-year>{buildYear}</span> Kohlex</span>
+    </div>
+  </footer>
+
+  {SITE.draft && <span class="draft">Demo build, draft copy</span>}
+
+  <script>
+    // Footer year stays current even if the site isn't rebuilt (audit K-10).
+    document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = String(new Date().getFullYear())));
+
+    // Mobile menu: a real button with aria-expanded (audit K-17).
+    const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+    const nav = document.getElementById('main-nav');
+    btn?.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      btn.textContent = open ? 'Menu' : 'Close';
+      nav?.classList.toggle('open', !open);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav?.classList.contains('open')) { btn?.click(); btn?.focus(); }
+    });
+  </script>
+</body>
+</html>
+
+<style>
+  .skip { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--color-navy); color: #fff; padding: 10px 14px; border-radius: 4px; }
+  .skip:focus { left: 8px; }
+
+  .util { background: var(--color-navy); color: #DCE6EF; font-size: 15px; }
+  .util-row { display: flex; justify-content: flex-end; gap: 28px; padding-block: 8px; }
+  .util a { color: #fff; text-decoration: none; font-weight: 600; }
+  .util a:hover { text-decoration: underline; }
+
+  .site-header { border-bottom: 1px solid var(--color-rule); background: #fff; }
+  .bar { display: flex; align-items: center; gap: 32px; height: 84px; }
+  .logo { display: inline-grid; place-items: center; width: 66px; height: 66px; background: var(--color-red); color: #fff;
+          text-decoration: none; font: 700 14px/1 Arial, Helvetica, sans-serif; letter-spacing: -0.02em; flex: none; }
+  .logo-sm { width: 52px; height: 52px; font-size: 11px; }
+  .main-nav { display: flex; align-items: center; gap: 28px; margin-left: auto; font-weight: 600; font-size: 16px; }
+  .main-nav a:not(.btn) { text-decoration: none; color: var(--color-ink); padding: 6px 0; border-bottom: 2px solid transparent; }
+  .main-nav a:not(.btn):hover, .main-nav a[aria-current='page'] { border-bottom-color: var(--color-navy); color: var(--color-navy); }
+  .menu-btn { display: none; margin-left: auto; background: #fff; border: 2px solid var(--color-navy); color: var(--color-navy);
+              padding: 9px 14px; font: 700 15px var(--font-sans); border-radius: 6px; cursor: pointer; }
+
+  .site-footer { margin-top: 0; border-top: 1px solid var(--color-rule); padding-top: 56px; color: var(--color-muted); font-size: 16px; }
+  .foot-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 32px; }
+  .foot-grid h2 { font: 700 15px/1.2 var(--font-sans); color: var(--color-ink); margin: 0 0 12px; letter-spacing: 0; }
+  .foot-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .foot-grid a { color: var(--color-muted); text-decoration: none; }
+  .foot-grid a:hover { color: var(--color-navy); text-decoration: underline; }
+  .foot-grid p { margin: 12px 0 0; }
+  .foot-base { padding-block: 32px 56px; margin-top: 40px; border-top: 1px solid var(--color-rule); font-size: 15px; }
+
+  .draft { position: fixed; right: 14px; bottom: 14px; z-index: 50; background: var(--color-navy); color: #fff;
+           font: 600 13px/1 var(--font-sans); padding: 9px 12px; border-radius: 4px; pointer-events: none; }
+
+  @media (max-width: 900px) {
+    .menu-btn { display: inline-block; }
+    .main-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 40; background: #fff;
+                flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 20px; border-bottom: 1px solid var(--color-rule); }
+    .main-nav.open { display: flex; }
+    .main-nav a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--color-rule); }
+    .main-nav .nav-cta { margin-top: 16px; text-align: center; }
+    .site-header { position: relative; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .util-row { justify-content: space-between; gap: 12px; font-size: 14px; }
+    .foot-grid { grid-template-columns: 1fr; }
+  }
+</style>
