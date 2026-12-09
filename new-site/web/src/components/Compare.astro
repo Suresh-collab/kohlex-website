@@ -1,0 +1,42 @@
+---
+// Before/after drag slider. A native range input drives it, so mouse, touch, keyboard and
+// screen readers all work without a library. The "after" image is clipped with clip-path
+// (compositor-friendly; no layout work while dragging).
+interface Props { before: string; after: string; beforeLabel: string; afterLabel: string; caption: string; beforeAlt: string; afterAlt: string }
+const { before, after, beforeLabel, afterLabel, caption, beforeAlt, afterAlt } = Astro.props;
+---
+<figure class="cmp">
+  <div class="cmp-frame" style="--pos:50%">
+    <img src={`/images/work/${before}`} alt={beforeAlt} loading="lazy" decoding="async" />
+    <img class="after" src={`/images/work/${after}`} alt={afterAlt} loading="lazy" decoding="async" />
+    <span class="tag l" aria-hidden="true">{beforeLabel}</span>
+    <span class="tag r" aria-hidden="true">{afterLabel}</span>
+    <span class="handle" aria-hidden="true"></span>
+    <input type="range" min="0" max="100" value="50" aria-label={`Compare ${beforeLabel.toLowerCase()} and ${afterLabel.toLowerCase()}: left shows ${beforeLabel.toLowerCase()}, right shows ${afterLabel.toLowerCase()}`} />
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.cmp-frame').forEach((f) => {
+    const r = f.querySelector('input')!;
+    r.addEventListener('input', () => f.style.setProperty('--pos', r.value + '%'));
+  });
+</script>
+
+<style>
+  .cmp { margin: 0; }
+  .cmp-frame { position: relative; overflow: hidden; border: 1px solid var(--color-rule); border-radius: 6px; background: #fff; touch-action: pan-y; }
+  .cmp-frame img { display: block; width: 100%; height: auto; }
+  .after { position: absolute; inset: 0; height: 100%; clip-path: inset(0 0 0 var(--pos)); }
+  .handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--color-navy); box-shadow: 0 0 0 1px #fff; pointer-events: none; }
+  .handle::after { content: "‹ ›"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px;
+                   border-radius: 50%; background: var(--color-navy); border: 2px solid #fff; color: #fff; display: grid; place-items: center; font: 700 16px/1 var(--font-sans);
+                   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); }
+  .tag { position: absolute; bottom: 12px; padding: 4px 10px; border-radius: 4px; background: rgba(22, 50, 79, 0.85); color: #fff;
+         font: 700 13px/1.2 var(--font-sans); letter-spacing: 0.04em; text-transform: uppercase; pointer-events: none; }
+  .tag.l { left: 12px; } .tag.r { right: 12px; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .cmp-frame:has(input:focus-visible) { outline: 3px solid var(--color-red); outline-offset: 3px; }
+  figcaption { margin-top: 10px; font-size: 15px; color: var(--color-muted); }
+</style>

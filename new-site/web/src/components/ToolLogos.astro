@@ -1,0 +1,116 @@
+---
+// Software logos, rendered at build time as inline SVG (no extra requests).
+// Paths come from the simple-icons set (CC0). Where a product has no free logo we show a
+// neutral initials tile rather than redraw someone's mark; swap in official files from the
+// vendor's press kit when Kohlex has them. Design: docs/superpowers/specs/2026-12-08-logos-and-motion-design.md
+import { siDassaultsystemes, siAutodesk, siAutocad, siAsana, siClickup, siTrello, siZoho } from 'simple-icons';
+
+type Logo = { path?: string; hex?: string; mono?: string; scrum?: boolean; wide?: boolean };
+const LOGOS: Record<string, Logo> = {
+  SolidWorks: { path: siDassaultsystemes.path, hex: siDassaultsystemes.hex },
+  Inventor: { path: siAutodesk.path, hex: '0696D7' }, // Autodesk mark; its listed colour is black
+  AutoCAD: { path: siAutocad.path, hex: siAutocad.hex },
+  Asana: { path: siAsana.path, hex: siAsana.hex },
+  ClickUp: { path: siClickup.path, hex: siClickup.hex },
+  Trello: { path: siTrello.path, hex: siTrello.hex },
+  'Zoho CRM': { path: siZoho.path, hex: siZoho.hex, wide: true }, // wordmark: needs more width to read
+  Scrum: { scrum: true },
+  Onshape: { mono: 'On' },
+  KeyShot: { mono: 'KS' }, // no free logo in simple-icons; swap in the Luxion press-kit mark if Kohlex has it
+  Smartsheet: { mono: 'Ss' },
+  Everhour: { mono: 'Eh' },
+  'PLS-POLE': { mono: 'PLS' },
+};
+
+interface Props {
+  groups: { title: string; tools: string[] }[];
+  compact?: boolean; // homepage strip: one row, no group headings
+}
+const { groups, compact = false } = Astro.props;
+const logo = (t: string): Logo => LOGOS[t] ?? { mono: t.slice(0, 2) };
+const all = groups.flatMap((g) => g.tools);
+---
+<div class:list={['tl', { compact }]}>
+  {compact ? (
+    // Homepage: one continuous row of logos sliding left, like the customer-logo row on
+    // keyshot.com (reference checked 9 December 2026). The list is drawn twice so it loops
+    // without a seam; the copy is hidden from screen readers. Pauses on hover.
+    <div class="mq">
+      <ul class="mq-track" aria-label="Software we use" style={`--dur:${all.length * 3}s`}>
+        {[...all, ...all].map((t, i) => {
+          const l = logo(t);
+          const copy = i >= all.length;
+          return (
+            <li aria-hidden={copy ? 'true' : undefined} style={l.hex ? `--brand:#${l.hex}` : undefined}>
+              {l.path && <svg class:list={[{ wide: l.wide }]} viewBox={l.wide ? '0 5 24 14' : '0 0 24 24'} aria-hidden="true" focusable="false"><path d={l.path} /></svg>}
+              {l.scrum && <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="line"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" /><path d="M18.6 3.4v3.9h-3.9" /></svg>}
+              {l.mono && <span class="mono" aria-hidden="true">{l.mono}</span>}
+              <span class="name">{t}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  ) : groups.map((g) => (
+    <div class="tl-group">
+      <h3>{g.title}</h3>
+      <ul>
+        {g.tools.map((t) => {
+          const l = logo(t);
+          return (
+            <li style={l.hex ? `--brand:#${l.hex}` : undefined}>
+              {l.path && <svg class:list={[{ wide: l.wide }]} viewBox={l.wide ? '0 5 24 14' : '0 0 24 24'} aria-hidden="true" focusable="false"><path d={l.path} /></svg>}
+              {l.scrum && <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" class="line"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" /><path d="M18.6 3.4v3.9h-3.9" /></svg>}
+              {l.mono && <span class="mono" aria-hidden="true">{l.mono}</span>}
+              <span class="name">{t}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  ))}
+  <p class="tm">Product names and logos are trademarks of their owners. Shown to list the software we use, not to imply endorsement.</p>
+</div>
+
+<style>
+  .tl { --grey: #6B7785; }
+  .tl-group + .tl-group { margin-top: 28px; }
+  h3 { font-size: 20px; margin: 0 0 14px; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+  li { display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px; border: 1px solid var(--color-rule);
+       border-radius: 10px; background: #fff; font-weight: 600; font-size: 16px; color: var(--color-ink);
+       transition: border-color .2s, box-shadow .2s, transform .2s; }
+  svg { width: 26px; height: 26px; flex: none; fill: var(--grey); transition: fill .2s; }
+  svg.wide { width: 46px; }
+  svg.line { fill: none; stroke: var(--grey); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: stroke .2s; }
+  .mono { display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 4px; box-sizing: border-box; border-radius: 6px;
+          background: var(--color-tint); color: var(--color-navy); font: 700 11px/1 var(--font-sans); letter-spacing: 0.02em; }
+  .tm { margin: 20px 0 0; font-size: 13px; color: var(--color-muted); }
+
+  /* colour on hover where there is hover; always in colour on touch screens */
+  @media (hover: hover) {
+    li:hover { border-color: #C3CDD6; box-shadow: 0 4px 14px rgba(22, 50, 79, 0.08); transform: translateY(-2px); }
+    li:hover svg { fill: var(--brand, var(--color-navy)); }
+    li:hover svg.line { stroke: var(--color-navy); }
+  }
+  @media (hover: none) {
+    svg { fill: var(--brand, var(--grey)); }
+    svg.line { stroke: var(--color-navy); }
+  }
+
+  /* homepage: logo row sliding left, larger marks, no boxes */
+  /* full browser width, like the keyshot.com logo row; the section around it clips the overflow */
+  .mq { overflow: hidden; margin-inline: calc(50% - 50vw); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+  .mq-track { display: flex; flex-wrap: nowrap; gap: 56px; width: max-content; padding: 8px 0;
+              animation: mq-slide var(--dur) linear infinite; }
+  .mq:hover .mq-track { animation-play-state: paused; }
+  .compact li { border: 0; background: transparent; padding: 0; gap: 12px; font-size: 19px; color: #4A5664; white-space: nowrap; }
+  .compact svg { width: 36px; height: 36px; }
+  .compact svg.wide { width: 62px; }
+  .compact .mono { min-width: 36px; height: 36px; font-size: 13px; }
+  .compact .tm { text-align: center; margin-top: 24px; }
+  @keyframes mq-slide { to { transform: translateX(calc(-50% - 28px)); } }
+  /* The row keeps scrolling even when the device asks for reduced motion: the user wants it
+     always in one line and moving (9 December 2026). It is slow and stops on hover. */
+  @media (prefers-reduced-motion: reduce) { li, svg { transition: none; } li:hover { transform: none; } }
+</style>

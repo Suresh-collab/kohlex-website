@@ -1,0 +1,312 @@
+---
+// Full-bleed homepage hero: a realistic engineering drawing sheet (bearing housing,
+// front view + section A-A + detail, dimensions, title block) with a caliper and a
+// pencil lying on it. Modelled on the photo hero at finiteengineering.com
+// /solutions/new-product-development/ but drawn from scratch, so Kohlex owns it.
+// Text goes in the slot and sits on the dark left side of the overlay.
+
+// front view geometry
+const cx = 360, cy = 380;
+const balls = Array.from({ length: 12 }, (_, i) => {
+  const a = (i * Math.PI * 2) / 12;
+  return { x: cx + 88 * Math.cos(a), y: cy + 88 * Math.sin(a) };
+});
+const bolts = [[-110, -110], [110, -110], [110, 110], [-110, 110]].map(([dx, dy]) => ({ x: cx + dx, y: cy + dy }));
+
+// caliper scale ticks (main beam) and vernier ticks (slider window)
+const beamTicks = Array.from({ length: 86 }, (_, i) => ({ x: 92 + i * 6, h: i % 10 === 0 ? 14 : i % 5 === 0 ? 10 : 6, n: i % 10 === 0 ? i / 10 : null }));
+const vernTicks = Array.from({ length: 11 }, (_, i) => ({ x: 246 + i * 5.4, h: i % 5 === 0 ? 9 : 6 }));
+
+// img: views from a real Kohlex drawing (public path, white background, no border or title
+// block), printed on the drawn sheet in place of the bearing-housing views. The sheet, title
+// block, caliper, pencil and bearing stay. User's choice 9 December 2026: the Snail BODY02 views.
+interface Props { img?: string; title?: string; dwg?: string; material?: string; scale?: string; rev?: string }
+const { img, title = 'BEARING HOUSING ASSY', dwg = 'KX-26-0417', material = 'AL 6061-T6', scale = '1 : 2', rev = 'B' } = Astro.props;
+---
+<section class="bp-hero">
+  <svg class="bp-art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <line x1="0" y1="0" x2="0" y2="8" stroke="#3A4654" stroke-width="1" />
+      </pattern>
+      <pattern id="hatch2" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+        <line x1="0" y1="0" x2="0" y2="5" stroke="#3A4654" stroke-width="0.8" />
+      </pattern>
+      <marker id="bpa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+        <path d="M0 2.5 L10 5 L0 7.5 Z" fill="#3A4654" />
+      </marker>
+      <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F4F6F8" /><stop offset="0.45" stop-color="#C9CFD5" />
+        <stop offset="0.55" stop-color="#AEB6BE" /><stop offset="1" stop-color="#E3E7EB" />
+      </linearGradient>
+      <linearGradient id="steelDark" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#D5DAE0" /><stop offset="1" stop-color="#8E979F" />
+      </linearGradient>
+      <linearGradient id="pencil" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F7D16A" /><stop offset="0.5" stop-color="#E8B33A" /><stop offset="1" stop-color="#B98418" />
+      </linearGradient>
+      <radialGradient id="ball" cx="0.35" cy="0.35" r="0.7">
+        <stop offset="0" stop-color="#FFFFFF" /><stop offset="0.5" stop-color="#B8C0C8" /><stop offset="1" stop-color="#6E7881" />
+      </radialGradient>
+      <radialGradient id="vignette" cx="0.6" cy="0.45" r="0.75">
+        <stop offset="0.55" stop-color="#000" stop-opacity="0" /><stop offset="1" stop-color="#000" stop-opacity="0.28" />
+      </radialGradient>
+      <filter id="paper" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7" result="n" />
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.33  0 0 0 0 0.3  0 0 0 0.09 0" />
+      </filter>
+      <filter id="lift" x="-20%" y="-40%" width="140%" height="200%">
+        <feDropShadow dx="10" dy="16" stdDeviation="9" flood-color="#0B1A2A" flood-opacity="0.38" />
+      </filter>
+      <filter id="sheetShadow" x="-10%" y="-10%" width="120%" height="120%">
+        <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0B1A2A" flood-opacity="0.45" />
+      </filter>
+    </defs>
+
+    <!-- desk -->
+    <rect width="1600" height="900" fill="#5E6B78" />
+
+    <!-- drawing sheet -->
+    <g class="sheet" transform="translate(430 30) rotate(-4 650 430)">
+      <rect x="0" y="0" width="1300" height="860" fill="#F5F3EE" filter="url(#sheetShadow)" />
+      <rect x="0" y="0" width="1300" height="860" filter="url(#paper)" />
+
+      <g fill="none" stroke="#2B3440" class="ln" style="--d:0s">
+        <rect pathLength="1" x="20" y="20" width="1260" height="820" stroke-width="1" />
+        <rect pathLength="1" x="40" y="40" width="1220" height="780" stroke-width="2" />
+        <!-- zone ticks -->
+        <path pathLength="1" d="M243 20v20M447 20v20M650 20v20M853 20v20M1057 20v20M20 235v20M20 430v20M20 625v20" stroke-width="1" />
+      </g>
+      <g class="zt">
+        <text x="140" y="34">6</text><text x="343" y="34">5</text><text x="546" y="34">4</text>
+        <text x="750" y="34">3</text><text x="953" y="34">2</text><text x="1156" y="34">1</text>
+        <text x="26" y="140">D</text><text x="26" y="340">C</text><text x="26" y="540">B</text><text x="26" y="730">A</text>
+      </g>
+
+      {img ? (
+        <image class="fd" href={img} x="52" y="122" width="1196" height="509" preserveAspectRatio="xMidYMid meet" />
+      ) : (
+        <g>
+      <!-- FRONT VIEW -->
+      <g fill="none" stroke="#2B3440" style="--d:.35s">
+        <rect pathLength="1" x="210" y="230" width="300" height="300" rx="24" stroke-width="2" />
+        <circle pathLength="1" cx={cx} cy={cy} r="120" stroke-width="2" />
+        <circle pathLength="1" cx={cx} cy={cy} r="100" stroke-width="1.2" />
+        {balls.map((b) => <circle pathLength="1" cx={b.x} cy={b.y} r="10" stroke-width="1.2" />)}
+        <circle pathLength="1" cx={cx} cy={cy} r="76" stroke-width="1.2" />
+        <circle pathLength="1" cx={cx} cy={cy} r="60" stroke-width="1.2" />
+        <circle pathLength="1" cx={cx} cy={cy} r="45" stroke-width="2" />
+        {bolts.map((b) => <circle pathLength="1" cx={b.x} cy={b.y} r="12" stroke-width="2" />)}
+      </g>
+      <g class="fd" fill="none" stroke="#5B6672" stroke-width="0.8" stroke-dasharray="22 4 3 4">
+        <path d={`M${cx - 175} ${cy}H${cx + 175}M${cx} ${cy - 175}V${cy + 175}`} />
+        <circle cx={cx} cy={cy} r="155.6" />
+        {bolts.map((b) => <path d={`M${b.x - 20} ${b.y}h40M${b.x} ${b.y - 20}v40`} />)}
+      </g>
+      <!-- cutting plane A-A -->
+      <g class="fd" stroke="#2B3440" fill="none">
+        <path d="M360 200V215M360 545V560" stroke-width="3" />
+        <path d="M360 205H395M360 555H395" stroke-width="1.2" marker-end="url(#bpa)" />
+      </g>
+      <text class="lbl" x="402" y="210">A</text><text class="lbl" x="402" y="560">A</text>
+      <!-- front view dims -->
+      <g class="fd" stroke="#3A4654" stroke-width="0.9" fill="none">
+        <path d="M210 540V600M510 540V600" />
+        <path d="M212 588H508" marker-start="url(#bpa)" marker-end="url(#bpa)" />
+        <path d="M200 270H150M200 490H150" />
+        <path d="M162 272V488" marker-start="url(#bpa)" marker-end="url(#bpa)" />
+        <path d="M478 262L560 190H640" />
+        <path d="M392 352L300 160H250" />
+      </g>
+      <text class="dim" x="330" y="582">300.00</text>
+      <text class="dim" x="156" y="410" transform="rotate(-90 156 410)">220.00 ±0.05</text>
+      <text class="dim" x="564" y="184">4X Ø12.0 THRU</text>
+      <text class="dim" x="196" y="154">Ø90 H7</text>
+      <text class="vt" x="300" y="640">FRONT VIEW</text>
+
+      <!-- SECTION A-A -->
+      <g style="--d:.6s">
+      <path pathLength="1" d="M700 230H820V530H700ZM730 260V500H790V260ZM700 298V462H730V298ZM790 298V462H820V298Z"
+            fill="url(#hatch)" fill-rule="evenodd" stroke="#2B3440" stroke-width="2" />
+      <path pathLength="1" d="M730 260H790V280H730ZM730 480H790V500H730Z" fill="url(#hatch2)" stroke="#2B3440" stroke-width="1.4" />
+      <path pathLength="1" d="M730 304H790V320H730ZM730 440H790V456H730Z" fill="url(#hatch2)" stroke="#2B3440" stroke-width="1.4" />
+      <circle pathLength="1" cx="760" cy="292" r="10" fill="#F5F3EE" stroke="#2B3440" stroke-width="1.4" />
+      <circle pathLength="1" cx="760" cy="468" r="10" fill="#F5F3EE" stroke="#2B3440" stroke-width="1.4" />
+      </g>
+      <path class="fd" d="M680 380H840" stroke="#5B6672" stroke-width="0.8" stroke-dasharray="22 4 3 4" />
+      <g class="fd" stroke="#3A4654" stroke-width="0.9" fill="none">
+        <path d="M700 222V180M820 222V180" />
+        <path d="M702 192H818" marker-start="url(#bpa)" marker-end="url(#bpa)" />
+        <path d="M828 230H880M828 530H880" />
+        <path d="M868 232V528" marker-start="url(#bpa)" marker-end="url(#bpa)" />
+      </g>
+      <text class="dim" x="742" y="186">120.0</text>
+      <text class="dim" x="862" y="414" transform="rotate(-90 862 414)">300.00</text>
+      <text class="vt" x="712" y="580">SECTION A-A</text>
+
+      <!-- detail B -->
+      <circle class="fd" cx="438" cy="310" r="34" fill="none" stroke="#2B3440" stroke-width="1" stroke-dasharray="6 4" />
+      <text class="lbl" x="470" y="282">B</text>
+      <g transform="translate(1040 330)" style="--d:.85s">
+        <circle pathLength="1" r="110" fill="none" stroke="#2B3440" stroke-width="1.2" />
+        <clipPath id="detclip"><circle r="108" /></clipPath>
+        <g clip-path="url(#detclip)" fill="none" stroke="#2B3440">
+          <path pathLength="1" d="M-200 -70A330 330 0 0 1 200 -40" stroke-width="2.4" />
+          <path pathLength="1" d="M-200 -20A270 270 0 0 1 200 6" stroke-width="1.6" />
+          <path pathLength="1" d="M-200 72A190 190 0 0 1 200 92" stroke-width="1.6" />
+          <circle pathLength="1" cx="0" cy="26" r="34" fill="url(#hatch2)" stroke-width="2" />
+        </g>
+        <path class="fd" d="M34 -30L120 -84H170" stroke="#3A4654" stroke-width="0.9" fill="none" />
+        <text class="dim" x="124" y="-90">R0.5 MAX</text>
+      </g>
+      <text class="vt" x="975" y="470">DETAIL B</text>
+      <text class="dim" x="992" y="490">SCALE 3 : 1</text>
+
+        </g>
+      )}
+
+      <!-- notes -->
+      <g class="note">
+        <text x="70" y="700">NOTES:</text>
+        {img ? (
+          <>
+            <text x="70" y="722">1. INTERPRET DRAWING PER ASME Y14.5-2009.</text>
+            <text x="70" y="742">2. GENERAL TOLERANCE ISO 2768 (F, H CLASS).</text>
+            <text x="70" y="762">3. SURFACE FINISH Ra 3.2 UNLESS NOTED.</text>
+            <text x="70" y="782">4. BREAK ALL SHARP EDGES.</text>
+          </>
+        ) : (
+          <>
+            <text x="70" y="722">1. ALL DIMENSIONS IN MILLIMETRES.</text>
+            <text x="70" y="742">2. BREAK ALL SHARP EDGES 0.5 X 45°.</text>
+            <text x="70" y="762">3. SURFACE FINISH Ra 1.6 UNLESS NOTED.</text>
+            <text x="70" y="782">4. ANODISE CLEAR, MIL-A-8625 TYPE II.</text>
+          </>
+        )}
+      </g>
+
+      <!-- revision table -->
+      <g style="--d:.85s" fill="none" stroke="#2B3440" stroke-width="1">
+        <rect pathLength="1" x="940" y="40" width="320" height="74" />
+        <path pathLength="1" d="M940 64H1260M940 89H1260M980 40V114M1180 40V114" />
+      </g>
+      <g class="tb">
+        <text x="952" y="57">REV</text><text x="990" y="57">DESCRIPTION</text><text x="1190" y="57">DATE</text>
+        <text x="955" y="82">{img ? rev : 'A'}</text><text x="990" y="82">INITIAL RELEASE</text><text x="1188" y="82">03/26</text>
+        {!img && <><text x="955" y="107">B</text><text x="990" y="107">BORE TOL. TO H7</text><text x="1188" y="107">09/26</text></>}
+      </g>
+
+      <!-- title block -->
+      <g style="--d:1s" fill="none" stroke="#2B3440">
+        <rect pathLength="1" x="820" y="660" width="440" height="160" stroke-width="2" />
+        <path pathLength="1" d="M820 700H1260M820 740H1260M820 780H1260M1040 700V820M1150 740V820" stroke-width="1" />
+      </g>
+      <text class="tbig" x="836" y="690">KOHLEX</text>
+      <text class="tb" x="958" y="676">PRODUCT DESIGN</text>
+      <text class="tb" x="958" y="692">&amp; ENGINEERING</text>
+      <g class="tb">
+        <text x="830" y="714">TITLE</text><text class="tv" x="830" y="732">{title}</text>
+        <text x="1050" y="714">MATERIAL</text><text class="tv" x="1050" y="732">{material}</text>
+        <text x="830" y="754">DWG NO.</text><text class="tv" x="830" y="772">{dwg}</text>
+        <text x="1050" y="754">SCALE</text><text class="tv" x="1050" y="772">{scale}</text>
+        <text x="1160" y="754">REV</text><text class="tv" x="1160" y="772">{rev}</text>
+        <text x="830" y="794">DRAWN</text><text class="tv" x="830" y="812">KIDC HYD</text>
+        <text x="1050" y="794">SHEET</text><text class="tv" x="1050" y="812">1 OF 1</text>
+        <text x="1160" y="794">SIZE</text><text class="tv" x="1160" y="812">A2</text>
+      </g>
+    </g>
+
+    <!-- bearing sitting on the sheet: only with the drawn bearing housing; it would cover the real drawing's views -->
+    {!img && (
+    <g transform="translate(1270 205)" filter="url(#lift)">
+      <circle r="62" fill="url(#steelDark)" />
+      <circle r="54" fill="url(#steel)" />
+      <circle r="44" fill="#3D454D" />
+      {Array.from({ length: 10 }, (_, i) => {
+        const a = (i * Math.PI * 2) / 10;
+        return <circle cx={39 * Math.cos(a)} cy={39 * Math.sin(a)} r="8" fill="url(#ball)" />;
+      })}
+      <circle r="31" fill="url(#steel)" />
+      <circle r="22" fill="#4E5862" />
+      <circle r="22" fill="none" stroke="#9AA3AB" stroke-width="2" />
+    </g>
+    )}
+
+    <!-- vernier caliper -->
+    <g transform="translate(760 640) rotate(-16)" filter="url(#lift)">
+      <path d="M0 -40H58V0H0Z" fill="url(#steel)" stroke="#7C868F" />
+      <path d="M0 34H62V112L22 168H0Z" fill="url(#steel)" stroke="#7C868F" />
+      <rect x="0" y="0" width="640" height="34" fill="url(#steel)" stroke="#7C868F" />
+      <rect x="640" y="13" width="70" height="6" fill="url(#steelDark)" stroke="#7C868F" stroke-width="0.6" />
+      <g stroke="#2E353C" stroke-width="1">
+        {beamTicks.map((t) => <path d={`M${t.x} 2v${t.h}`} />)}
+      </g>
+      {beamTicks.filter((t) => t.n !== null).map((t) => <text class="cal" x={t.x - 3} y="27">{t.n}</text>)}
+      <g transform="translate(-6 0)">
+        <path d="M232 -22H362V50H232Z" fill="url(#steelDark)" stroke="#6E7881" />
+        <path d="M232 -22H274V-44H246Z" fill="url(#steel)" stroke="#7C868F" />
+        <path d="M232 50H292V112L258 168H232Z" fill="url(#steel)" stroke="#7C868F" />
+        <rect x="242" y="4" width="68" height="24" fill="#E9EDF0" stroke="#7C868F" />
+        <g stroke="#2E353C" stroke-width="0.9">
+          {vernTicks.map((t) => <path d={`M${t.x} 4v${t.h}`} />)}
+        </g>
+        <circle cx="336" cy="62" r="11" fill="url(#steelDark)" stroke="#6E7881" />
+        <rect x="318" y="-17" width="38" height="10" rx="2" fill="#A7B0B8" />
+      </g>
+    </g>
+
+    <!-- pencil -->
+    <g transform="translate(1110 470) rotate(-122)" filter="url(#lift)">
+      <rect x="0" y="-8" width="270" height="16" fill="url(#pencil)" />
+      <path d="M0 -3H270M0 3H270" stroke="#C99A2E" stroke-width="0.8" />
+      <rect x="270" y="-8.5" width="26" height="17" fill="url(#steel)" stroke="#8E979F" stroke-width="0.6" />
+      <rect x="296" y="-8" width="20" height="16" rx="3" fill="#D96B6B" />
+      <path d="M0 -8L-44 0L0 8Z" fill="#E7C9A0" />
+      <path d="M-30 -2.6L-44 0L-30 2.6Z" fill="#33393F" />
+    </g>
+
+    <rect width="1600" height="900" fill="url(#vignette)" />
+  </svg>
+  <div class="bp-shade"></div>
+  <div class="wrap bp-copy">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .bp-hero { position: relative; overflow: hidden; background: #5E6B78; min-height: clamp(560px, 72vh, 760px); display: flex; align-items: center; }
+  .bp-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .bp-shade { position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(14, 33, 53, 0.94) 0%, rgba(14, 33, 53, 0.86) 34%, rgba(14, 33, 53, 0.35) 62%, rgba(14, 33, 53, 0.05) 85%); }
+  .bp-copy { position: relative; width: 100%; padding-block: 88px; color: #fff; }
+
+  text { font-family: Arial, Helvetica, sans-serif; fill: #2B3440; }
+  .zt text, .zt { font-size: 12px; }
+  .dim { font-size: 13px; fill: #2B3440; }
+  .lbl { font-size: 20px; font-weight: 700; }
+  .vt { font-size: 15px; font-weight: 700; letter-spacing: 0.06em; text-decoration: underline; }
+  .note { font-size: 12.5px; }
+  .tb { font-size: 10px; fill: #52606D; }
+  .tv { font-size: 13.5px; font-weight: 700; fill: #1F2933; }
+  .tbig { font-size: 26px; font-weight: 700; fill: #C3141C; letter-spacing: -0.02em; }
+  .cal { font-size: 9px; fill: #2E353C; }
+
+  /* The drawing drafts itself on load: outlines draw in view by view, then dimensions,
+     centre lines and text fade in. ~2.3 s in all, once. Only the sheet moves; the copy,
+     caliper and pencil are there from the first frame, so nothing waits on it. */
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet [pathLength] { stroke-dasharray: 1 1; stroke-dashoffset: 1;
+      animation: kx-draw 1.2s cubic-bezier(.45, 0, .2, 1) var(--d, 0s) forwards; }
+    .sheet [pathLength][fill^='url'] {
+      animation: kx-draw 1.2s cubic-bezier(.45, 0, .2, 1) var(--d, 0s) forwards, kx-fill .6s ease-out calc(var(--d, 0s) + .9s) both; }
+    .sheet text, .sheet .fd { animation: kx-fade .6s ease-out 1.5s both; }
+  }
+  @keyframes kx-draw { to { stroke-dashoffset: 0; } }
+  @keyframes kx-fill { from { fill-opacity: 0; } }
+  @keyframes kx-fade { from { opacity: 0; } }
+
+  @media (max-width: 900px) {
+    .bp-shade { background: linear-gradient(180deg, rgba(14, 33, 53, 0.9) 0%, rgba(14, 33, 53, 0.82) 60%, rgba(14, 33, 53, 0.7) 100%); }
+    .bp-copy { padding-block: 56px; }
+  }
+</style>

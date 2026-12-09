@@ -1,0 +1,66 @@
+---
+// One page per job file in src/content/jobs/ (closed jobs keep their page, marked closed).
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ApplyForm from '../../components/ApplyForm.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('jobs')).map((j) => ({ params: { id: j.id }, props: { j } }));
+}
+const { j } = Astro.props as { j: CollectionEntry<'jobs'> };
+const { Content } = await render(j);
+const parts = (s: string) => s.split(/(\[\[[^\]]+\]\])/).filter(Boolean).map((p) => (p.startsWith('[[') ? { ph: true, t: p.slice(2, -2) } : { ph: false, t: p }));
+const posted = j.data.posted.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={j.data.title} description={`${j.data.title}, ${j.data.location}. ${j.data.summary}`}>
+  <PageHead title={j.data.title} lede={j.data.summary} crumb={{ href: '/careers/', label: 'Careers' }} />
+
+  <section class="section">
+    <div class="wrap layout">
+      <article class="desc">
+        {j.data.sample && <p class="sample">Sample posting: the highlighted [[...]] details are placeholders for HR to fill in before launch.</p>}
+        {!j.data.open && <p class="closed">This position is closed. You can still send a general application from the <a href="/careers/#apply">Careers page</a>.</p>}
+        <Content />
+      </article>
+      <aside class="facts" aria-label="Job details">
+        <dl>
+          <dt>Discipline</dt><dd>{j.data.discipline}</dd>
+          <dt>Location</dt><dd>{j.data.location}</dd>
+          <dt>Type</dt><dd>{j.data.type}</dd>
+          <dt>Experience</dt><dd>{parts(j.data.experience).map((p) => (p.ph ? <mark>{p.t}</mark> : p.t))}</dd>
+          <dt>Posted</dt><dd>{posted}</dd>
+        </dl>
+        {j.data.open && <a class="btn btn-red" href="#apply">Apply now</a>}
+      </aside>
+    </div>
+  </section>
+
+  {j.data.open && (
+    <section class="section apply-sec">
+      <div class="wrap">
+        <h2 class="section-title" id="apply">Apply for this role</h2>
+        <p class="intro">We read every application and reply to everyone we shortlist.</p>
+        <ApplyForm job={j.data.title} />
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .layout { display: grid; grid-template-columns: 1fr 320px; gap: 64px; align-items: start; }
+  .desc :global(h2) { font-size: 26px; margin: 36px 0 12px; }
+  .desc :global(h2:first-of-type) { margin-top: 0; }
+  .desc :global(ul) { padding-left: 22px; list-style: disc; }
+  .desc :global(li) { margin: 6px 0; }
+  .sample, .closed { padding: 12px 16px; border-radius: 8px; background: #FFF3C4; color: #6B5300; font-size: 16px; margin: 0 0 28px; }
+  .facts { position: sticky; top: 24px; padding: 24px; border: 1px solid var(--color-rule); border-radius: 12px; background: #fff; }
+  .facts dl { margin: 0 0 20px; }
+  .facts dt { font-size: 14px; font-weight: 700; color: var(--color-muted); margin-top: 12px; }
+  .facts dt:first-child { margin-top: 0; }
+  .facts dd { margin: 2px 0 0; font-weight: 600; }
+  .facts .btn { display: block; text-align: center; }
+  mark { background: #FFF3C4; color: #6B5300; padding: 0 3px; border-radius: 3px; }
+  .apply-sec { background: var(--color-tint); }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; gap: 32px; } .facts { position: static; } }
+</style>

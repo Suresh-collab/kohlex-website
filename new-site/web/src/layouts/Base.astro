@@ -49,6 +49,19 @@ const buildYear = new Date().getFullYear();
         ))}
         <a class="btn nav-cta" href="/contact/">Book a free call</a>
       </nav>
+      {/* Employee sign-in, modelled on qualcomm.com's account menu (user's reference, 9 December 2026):
+          a person icon that opens a small "Sign in to your account" panel. */}
+      <div class="acct">
+        <button class="acct-btn" type="button" aria-expanded="false" aria-controls="acct-panel" aria-label="Employee login">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg>
+        </button>
+        <div class="acct-panel" id="acct-panel" hidden>
+          <p class="acct-h">Sign in to your account</p>
+          <p class="acct-sub">For Kohlex employees: payroll, time and leave, project tools.</p>
+          <a class="btn acct-go" href="/internal/">Sign in</a>
+          <p class="acct-new">New to Kohlex? <a href={`mailto:${SITE.email}?subject=${encodeURIComponent('Employee account access')}`}>Ask IT for access <span aria-hidden="true">&rarr;</span></a></p>
+        </div>
+      </div>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
     </div>
   </header>
@@ -75,6 +88,7 @@ const buildYear = new Date().getFullYear();
           <li><a href="/work/">Work</a></li>
           <li><a href="/how-it-works/">How it works</a></li>
           <li><a href="/capabilities/">Capability statement</a></li>
+          <li><a href="/careers/">Careers</a></li>
         </ul>
       </div>
       <div>
@@ -89,10 +103,26 @@ const buildYear = new Date().getFullYear();
     </div>
     <div class="wrap foot-base">
       <span>© <span data-year>{buildYear}</span> Kohlex</span>
+      <a class="staff" href="/internal/">Staff tools</a>
     </div>
   </footer>
 
   {SITE.draft && <span class="draft">Demo build, draft copy</span>}
+
+  <script>
+    // Employee sign-in panel: click to open, Escape or a click elsewhere closes it.
+    const acctBtn = document.querySelector<HTMLButtonElement>('.acct-btn');
+    const acctPanel = document.getElementById('acct-panel');
+    const setAcct = (open: boolean) => {
+      if (!acctBtn || !acctPanel) return;
+      acctBtn.setAttribute('aria-expanded', String(open));
+      acctPanel.hidden = !open;
+      if (open) acctPanel.querySelector<HTMLElement>('.acct-go')?.focus();
+    };
+    acctBtn?.addEventListener('click', (e) => { e.stopPropagation(); setAcct(acctPanel!.hidden); });
+    document.addEventListener('click', (e) => { if (acctPanel && !acctPanel.hidden && !acctPanel.contains(e.target as Node)) setAcct(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && acctPanel && !acctPanel.hidden) { setAcct(false); acctBtn?.focus(); } });
+  </script>
 
   <script>
     // Analytics (audit K-08). GA4 loads only when PUBLIC_GA4_ID is set; until then
@@ -141,8 +171,22 @@ const buildYear = new Date().getFullYear();
   .util-row { display: flex; justify-content: flex-end; gap: 28px; padding-block: 8px; }
   .util a { color: #fff; text-decoration: none; font-weight: 600; }
   .util a:hover { text-decoration: underline; }
+  .acct { position: relative; display: flex; align-items: center; padding-left: 24px; border-left: 1px solid var(--color-rule); }
+  .acct-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; cursor: pointer; color: var(--color-ink); }
+  .acct-btn svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .acct-btn:hover, .acct-btn[aria-expanded='true'] { background: var(--color-tint); color: var(--color-navy); }
+  .acct-panel { position: absolute; right: 0; top: calc(100% + 18px); z-index: 50; width: 300px; padding: 24px; background: #fff;
+                border: 1px solid var(--color-rule); box-shadow: 0 12px 32px rgba(22, 50, 79, 0.16); }
+  .acct-panel[hidden] { display: none; }
+  .acct-h { margin: 0 0 4px; font-weight: 700; font-size: 18px; color: var(--color-ink); }
+  .acct-sub { margin: 0 0 16px; font-size: 14px; color: var(--color-muted); }
+  .acct-go { display: block; text-align: center; }
+  .acct-new { margin: 16px 0 0; font-size: 15px; color: var(--color-ink); }
+  .acct-new a { font-weight: 600; color: var(--color-navy); text-decoration: none; }
+  .acct-new a:hover { text-decoration: underline; }
 
-  .site-header { border-bottom: 1px solid var(--color-rule); background: #fff; }
+  .site-header { position: relative; z-index: 30; border-bottom: 1px solid var(--color-rule); background: #fff; view-transition-name: site-header; }
+  .util { view-transition-name: util; }
   .bar { display: flex; align-items: center; gap: 32px; height: 84px; }
   .logo { display: inline-grid; place-items: center; width: 66px; height: 66px; background: var(--color-red); color: #fff;
           text-decoration: none; font: 700 14px/1 Arial, Helvetica, sans-serif; letter-spacing: -0.02em; flex: none; }
@@ -160,13 +204,18 @@ const buildYear = new Date().getFullYear();
   .foot-grid a { color: var(--color-muted); text-decoration: none; }
   .foot-grid a:hover { color: var(--color-navy); text-decoration: underline; }
   .foot-grid p { margin: 12px 0 0; }
-  .foot-base { padding-block: 32px 56px; margin-top: 40px; border-top: 1px solid var(--color-rule); font-size: 15px; }
+  .foot-base { padding-block: 32px 56px; margin-top: 40px; border-top: 1px solid var(--color-rule); font-size: 15px;
+               display: flex; justify-content: space-between; gap: 16px; }
+  .staff { color: var(--color-muted); text-decoration: none; }
+  .staff:hover { color: var(--color-navy); text-decoration: underline; }
 
   .draft { position: fixed; right: 14px; bottom: 14px; z-index: 50; background: var(--color-navy); color: #fff;
            font: 600 13px/1 var(--font-sans); padding: 9px 12px; border-radius: 4px; pointer-events: none; }
 
   @media (max-width: 900px) {
     .menu-btn { display: inline-block; }
+    .acct { margin-left: auto; padding-left: 0; border-left: 0; }
+    .menu-btn { margin-left: 8px; }
     .main-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; z-index: 40; background: #fff;
                 flex-direction: column; align-items: stretch; gap: 0; padding: 8px 20px 20px; border-bottom: 1px solid var(--color-rule); }
     .main-nav.open { display: flex; }
@@ -176,7 +225,8 @@ const buildYear = new Date().getFullYear();
     .foot-grid { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 520px) {
-    .util-row { justify-content: space-between; gap: 12px; font-size: 14px; }
+    .util-row { justify-content: space-between; gap: 12px; font-size: 14px; flex-wrap: wrap; }
+    .acct-panel { right: -8px; width: min(300px, calc(100vw - 32px)); }
     .foot-grid { grid-template-columns: 1fr; }
   }
 </style>

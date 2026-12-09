@@ -2,7 +2,10 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import ContactBlock from '../components/ContactBlock.astro';
-import { LOCATIONS, TESTIMONIALS } from '../config';
+import ToolLogos from '../components/ToolLogos.astro';
+import PhotoStrip from '../components/PhotoStrip.astro';
+import VideoEmbed from '../components/VideoEmbed.astro';
+import { LOCATIONS, TESTIMONIALS, TEAM } from '../config';
 ---
 <Base title="About" description="Kohlex is a product design and engineering company with US management in Aliso Viejo, California and engineers at the Kohlex India Design Center in Hyderabad.">
   <PageHead title="About Kohlex" lede="We are a product design and engineering company. Our management team is in Southern California; our engineers work from the Kohlex India Design Center in Hyderabad, one of India's engineering hubs." />
@@ -14,6 +17,33 @@ import { LOCATIONS, TESTIMONIALS } from '../config';
       <h2>How we work</h2>
       <p>We say what we mean and take responsibility for what we deliver. Our engineers are dedicated to one customer, so they learn your products, your standards and your people, and they get better at your work the longer they do it.</p>
       <p>We talk to you over HD video and share live 3D models over secure connections, so reviews feel like being in the same room.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap video-row">
+      <div>
+        <h2 class="section-title">Kohlex in a short video</h2>
+        <p class="intro">Why manufacturers send engineering work to Kohlex, what it saves them, and how it gets new products to market sooner.</p>
+      </div>
+      <VideoEmbed id="9Q6nCVeiR18" title="Kohlex mechanical engineering services: overview" caption="Kohlex overview." />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title">Tools and certifications</h2>
+      <p class="intro">The software we design in and the tools we run projects with. If your team uses one of these already, your engineers can work in it from day one.</p>
+      <div class="certs">
+        {TEAM.certs.map((c) => (
+          <div class="cert"><b>{c.name}</b><span>{c.full}</span><p>{c.note}</p></div>
+        ))}
+      </div>
+      <ToolLogos groups={[
+        { title: 'Design software', tools: TEAM.cad },
+        { title: 'Structural analysis', tools: TEAM.structural },
+        { title: 'Project management', tools: TEAM.pm },
+      ]} />
     </div>
   </section>
 
@@ -33,6 +63,8 @@ import { LOCATIONS, TESTIMONIALS } from '../config';
     </div>
   </section>
 
+  <PhotoStrip folder="events" title="Life at Kohlex" intro="The team at the Kohlex India Design Center in Hyderabad, at work and at our office events." />
+
   <section class="section">
     <div class="wrap">
       <h2 class="section-title">What customers say</h2>
@@ -51,6 +83,11 @@ import { LOCATIONS, TESTIMONIALS } from '../config';
 </Base>
 
 <style>
+  .certs { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 40px; }
+  .cert { border-left: 3px solid var(--color-navy); padding-left: 20px; }
+  .cert b { display: block; font: 700 34px/1.1 var(--font-serif); color: var(--color-navy); }
+  .cert span { display: block; font-weight: 700; margin-top: 4px; }
+  .cert p { margin: 4px 0 0; color: var(--color-muted); font-size: 17px; }
   .locs { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
   .loc { border: 1px solid var(--color-rule); border-radius: 8px; padding: 28px; }
   .loc h3 { font-size: 26px; margin: 0 0 4px; }
@@ -62,5 +99,7 @@ import { LOCATIONS, TESTIMONIALS } from '../config';
   blockquote { margin: 0 0 16px; font: 500 20px/1.45 var(--font-serif); color: var(--color-ink); }
   figcaption b { display: block; }
   figcaption span { color: var(--color-muted); font-size: 16px; }
-  @media (max-width: 800px) { .locs, .quotes { grid-template-columns: 1fr; } }
+  @media (max-width: 800px) { .locs, .quotes, .certs { grid-template-columns: 1fr; } }
+  .video-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; align-items: center; }
+  @media (max-width: 900px) { .video-row { grid-template-columns: 1fr; gap: 24px; } }
 </style>

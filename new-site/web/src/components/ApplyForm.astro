@@ -1,0 +1,107 @@
+---
+// Job application. Sends through Web3Forms like the enquiry form (src/lib/deliver.ts), to the
+// inbox tied to the key (ku3@kohlex.com for the demo).
+// CVs: the form takes a link (Google Drive, OneDrive, Dropbox, LinkedIn) rather than a file
+// upload. File attachments are not part of the Web3Forms setup this site uses; switching them on
+// means a paid plan or a different form service. Applicants can also email the CV directly.
+import { SITE } from '../config';
+interface Props { job?: string } // job title; empty = general application
+const { job = '' } = Astro.props;
+const subjectMail = encodeURIComponent(job ? `Application: ${job}` : 'Application: general');
+---
+<form class="apply" novalidate data-job={job}>
+  <div class="row">
+    <label>Full name<input name="name" autocomplete="name" required /></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+  </div>
+  <div class="row">
+    <label>Phone<input name="phone" type="tel" autocomplete="tel" required /></label>
+    <label>Current city<input name="city" autocomplete="address-level2" required /></label>
+  </div>
+  <div class="row">
+    <label>Years of experience<input name="experience" inputmode="decimal" required /></label>
+    <label>Notice period <span class="opt">(optional)</span><input name="notice" placeholder="e.g. 30 days" /></label>
+  </div>
+  <label>Link to your CV<input name="cv" type="url" placeholder="https://drive.google.com/…" required />
+    <span class="hint">A shareable link from Google Drive, OneDrive or Dropbox. Or <a href={`mailto:${SITE.email}?subject=${subjectMail}`}>email your CV</a> instead and leave a note below.</span>
+  </label>
+  <label>LinkedIn or portfolio <span class="opt">(optional)</span><input name="portfolio" type="url" placeholder="https://" /></label>
+  <label>Anything else we should know? <span class="opt">(optional)</span><textarea name="message" rows="4"></textarea></label>
+  <label class="check"><input type="checkbox" name="consent" required /> I agree that Kohlex may keep my application to consider me for this and future openings.</label>
+  <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+  <button class="btn btn-red" type="submit">Send application</button>
+  <p class="status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  import { deliver } from '../lib/deliver';
+  import { track } from '../lib/track';
+  import { SITE } from '../config';
+
+  document.querySelectorAll<HTMLFormElement>('form.apply').forEach((form) => {
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const status = form.querySelector('.status')!;
+    const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
+    const value = (n: string) => field(n).value.trim();
+    const job = form.dataset.job || 'General application';
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (button.disabled) return;
+      form.querySelectorAll('[aria-invalid]').forEach((f) => f.removeAttribute('aria-invalid'));
+      const bad = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')]
+        .filter((f) => f.name !== 'website' && !f.checkValidity());
+      if (bad.length) {
+        bad.forEach((f) => f.setAttribute('aria-invalid', 'true'));
+        const cv = bad.find((f) => f.name === 'cv');
+        status.textContent = cv && cv.value
+          ? 'The CV link needs to be a full web address starting with https://.'
+          : 'Some required details are missing or incomplete. They are marked in red.';
+        bad[0].focus();
+        return;
+      }
+      if (value('website')) { form.reset(); status.textContent = 'Thanks, we have your application.'; return; }
+
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      status.textContent = '';
+      const result = await deliver(
+        `Job application: ${job}: ${value('name')}`,
+        {
+          position: job, name: value('name'), email: value('email'), phone: value('phone'), city: value('city'),
+          experience: value('experience'), notice: value('notice') || '(not given)', cv: value('cv'),
+          portfolio: value('portfolio') || '(not given)', message: value('message') || '(none)', page: location.pathname,
+        },
+        value('email'),
+      );
+      button.disabled = false;
+      button.textContent = 'Send application';
+      if (result.ok) {
+        status.textContent = `Thanks, we have your application. We'll reply to ${value('email')}.`;
+        track('generate_lead', { form: 'job_application', position: job });
+        form.reset();
+      } else if (result.reason === 'off') {
+        status.textContent = 'Demo build: sending is not switched on yet, so nothing was sent.';
+      } else {
+        status.textContent = `That didn't send. Your details are still here, so try again, or email your CV to ${SITE.email}.`;
+        track('form_error', { form: 'job_application', detail: result.detail });
+      }
+    });
+  });
+</script>
+
+<style>
+  .apply { display: grid; gap: 16px; max-width: 760px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  label { font-weight: 600; font-size: 16px; display: grid; gap: 6px; }
+  .opt { font-weight: 400; color: var(--color-muted); }
+  .hint { font-weight: 400; font-size: 14px; color: var(--color-muted); }
+  input, textarea { font: inherit; font-size: 17px; padding: 12px 14px; border-radius: 6px; border: 1px solid #A9B6C3; background: #fff; color: var(--color-ink); }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+  .check input { margin-top: 5px; width: 18px; height: 18px; flex: none; }
+  [aria-invalid='true'] { border: 2px solid var(--color-red, #C3141C); outline-color: var(--color-red, #C3141C); }
+  button { justify-self: start; }
+  .status { min-height: 1.6em; margin: 0; font-weight: 600; color: var(--color-navy); }
+  .hp { position: absolute; left: -9999px; }
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+</style>

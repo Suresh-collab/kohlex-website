@@ -2,13 +2,15 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import ContactBlock from '../../components/ContactBlock.astro';
-import { SERVICES, type Service } from '../../config';
+import DrawingFigure from '../../components/DrawingFigure.astro';
+import { SERVICES, CASE_STUDIES, type Service } from '../../config';
 
 export function getStaticPaths() {
   return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { s } }));
 }
 const { s } = Astro.props as { s: Service };
 const others = SERVICES.filter((o) => o.slug !== s.slug);
+const cases = CASE_STUDIES.filter((c) => c.services.includes(s.slug));
 ---
 <Base title={s.name} description={`${s.name} from Kohlex: ${s.short} Dedicated engineers, US management, you own all IP.`}>
   <PageHead title={s.name} lede={s.lede} crumb={{ href: '/services/', label: 'All services' }}>
@@ -30,6 +32,32 @@ const others = SERVICES.filter((o) => o.slug !== s.slug);
       </div>
     </div>
   </section>
+
+  {s.drawing && (
+    <section class="section">
+      <div class="wrap">
+        <h2 class="section-title">What a drawing from us looks like</h2>
+        <DrawingFigure {...s.drawing} />
+      </div>
+    </section>
+  )}
+
+  {cases.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2 class="section-title">Case studies</h2>
+        <div class="cases" style={`--n:${cases.length > 3 ? 4 : 3}`}>
+          {cases.map((c) => (
+            <a href={`/work/${c.id}/`}>
+              <img class:list={[{ contain: c.contain }]} src={`/images/work/${c.img}`} alt={c.alt} loading="lazy" decoding="async" />
+              <b>{c.title}</b>
+              <span>{c.customer}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <section class="section">
     <div class="wrap">
@@ -56,5 +84,12 @@ const others = SERVICES.filter((o) => o.slug !== s.slug);
   .others b { display: block; font: 600 22px/1.2 var(--font-serif); color: var(--color-navy); margin-bottom: 6px; }
   .others span { color: var(--color-muted); font-size: 16px; }
   .others a:hover b { text-decoration: underline; }
-  @media (max-width: 800px) { .cols, .others { grid-template-columns: 1fr; gap: 40px; } }
+  .cases { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 28px; }
+  .cases a { display: block; text-decoration: none; color: var(--color-ink); }
+  .cases img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 40%; border-radius: 6px; margin-bottom: 12px; border: 1px solid var(--color-rule); }
+  .cases img.contain { object-fit: contain; background: #fff; padding: 8px; box-sizing: border-box; }
+  .cases b { display: block; font: 600 20px/1.25 var(--font-serif); color: var(--color-navy); margin-bottom: 4px; }
+  .cases span { color: var(--color-muted); font-size: 16px; }
+  .cases a:hover b { text-decoration: underline; }
+  @media (max-width: 800px) { .cols, .others, .cases { grid-template-columns: 1fr; gap: 40px; } }
 </style>

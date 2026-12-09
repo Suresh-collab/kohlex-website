@@ -1,0 +1,121 @@
+---
+// Staff page: one place for the tools Kohlex employees use every day.
+// Not in the main navigation; linked quietly from the footer ("Staff tools").
+// This page holds links only. Each tool has its own login, so nothing here is secret.
+//
+// AWS: the address we were given was a one-time sign-in link (it carried an OAuth
+// code_challenge and state that expire). We link to the eu-north-1 console instead,
+// which sends people to the normal AWS sign-in. If Kohlex uses IAM users, swap in the
+// account sign-in URL https://<account-id-or-alias>.signin.aws.amazon.com/console.
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { SITE } from '../config';
+
+// Text in [[double brackets]] is a placeholder: shown highlighted until Kohlex
+// supplies the real fact (decision of 8 December 2026: "use placeholders for now").
+const tools = [
+  {
+    name: 'Paybooks',
+    tag: 'Payroll & tax',
+    href: 'https://apps.paybooks.in/',
+    host: 'apps.paybooks.in',
+    intro: 'Our payroll system. Everything to do with your salary and income tax lives here.',
+    useFor: 'Monthly payslips, Form 16, investment and tax declarations, reimbursement claims.',
+    signIn: '[[Company email or employee ID, HR to confirm]]',
+    access: 'HR sets up your account when you join. Tax declarations are due by [[date, HR to confirm]].',
+  },
+  {
+    name: 'ADP SecurTime',
+    tag: 'Time & leave',
+    href: 'https://kohlex.securtime.adp.com/ng/login',
+    host: 'kohlex.securtime.adp.com',
+    intro: 'Where you record your working hours and apply for time off.',
+    useFor: 'Daily timesheet, leave requests, leave balance, holiday calendar.',
+    signIn: '[[ADP user ID format, HR to confirm]]',
+    access: 'Submit timesheets by [[cut-off day and time, HR to confirm]]. Apply for planned leave [[notice period, HR to confirm]] in advance. Your manager approves.',
+  },
+  {
+    name: 'AWS Console',
+    tag: 'Project infrastructure',
+    href: 'https://eu-north-1.console.aws.amazon.com/console/home?region=eu-north-1',
+    host: 'console.aws.amazon.com',
+    intro: 'The Amazon Web Services account we run client project work on. Our default region is Stockholm (eu-north-1).',
+    useFor: 'Compute, storage and services for the projects you are assigned to.',
+    signIn: '[[IAM user or SSO login, IT to confirm]]',
+    access: 'Access is per project and granted by [[project lead or IT, to confirm]]. Never share keys or put client data in a personal account.',
+  },
+  {
+    name: 'Kohlex AI',
+    tag: 'AI & project scrum',
+    href: 'https://kohlex.ai/',
+    host: 'kohlex.ai',
+    intro: 'Our own platform for AI projects and day-to-day project management.',
+    useFor: 'Scrum boards (Scrum 03), CRM, DraftPerfect CAD markup review, WirePerfect, PLM Perfect, IAM Dashboard.',
+    signIn: 'Your Kohlex company email.',
+    access: 'Which services you see depends on your role. Ask [[project lead or IT, to confirm]] to add one.',
+  },
+];
+
+// Split "a [[b]] c" into text and placeholder parts for rendering.
+const parts = (s: string) => s.split(/(\[\[.*?\]\])/).filter(Boolean)
+  .map((p) => p.startsWith('[[') ? { ph: true, t: p.slice(2, -2) } : { ph: false, t: p });
+---
+<Base title="Staff tools" description="Links for Kohlex employees: payroll, timesheets and leave, AWS, and Kohlex AI.">
+  <PageHead
+    title="Staff tools"
+    lede="For Kohlex employees. Each tool opens in a new tab and asks you to sign in with your own account."
+  />
+
+  <section class="wrap tools-wrap" aria-label="Staff tools">
+    <p class="legend"><mark>Highlighted text</mark> is still to be confirmed by HR or IT.</p>
+    <ul class="tools">
+      {tools.map((t) => (
+        <li class="card">
+          <span class="tag">{t.tag}</span>
+          <h2>{t.name}</h2>
+          <p class="intro">{t.intro}</p>
+          <dl>
+            <dt>Use it for</dt><dd>{t.useFor}</dd>
+            <dt>Sign in with</dt><dd>{parts(t.signIn).map((p) => p.ph ? <mark>{p.t}</mark> : p.t)}</dd>
+            <dt>Access &amp; help</dt><dd>{parts(t.access).map((p) => p.ph ? <mark>{p.t}</mark> : p.t)}</dd>
+          </dl>
+          <a class="btn open" href={t.href} target="_blank" rel="noopener noreferrer">
+            Open {t.name} <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span>
+          </a>
+          <span class="host">{t.host}</span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="help">
+      <h2>Can't sign in?</h2>
+      <p>Payroll and leave accounts are set up by HR. AWS and Kohlex AI access is granted by your project lead. Ask them first; if it's still stuck, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .tools-wrap { padding-block: 56px 96px; }
+  .tools { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .card { display: flex; flex-direction: column; gap: 4px; padding: 26px 28px; border: 1px solid var(--color-rule);
+          border-top: 4px solid var(--color-navy); border-radius: 6px; background: #fff; }
+  .card:hover { border-top-color: var(--color-red); }
+  .tag { font: 700 13px/1.2 var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-red-dark); }
+  .card h2 { font-size: 28px; line-height: 1.2; margin: 4px 0 2px; }
+  .intro { margin: 0 0 10px; color: var(--color-ink); }
+  dl { margin: 0 0 20px; display: grid; grid-template-columns: 128px 1fr; gap: 8px 16px; font-size: 16px; }
+  dt { font-weight: 700; color: var(--color-navy); }
+  dd { margin: 0; color: var(--color-muted); }
+  mark { background: #FFF1B8; color: #5C4600; padding: 0 3px; border-radius: 3px; }
+  .legend { margin: 0 0 20px; font-size: 16px; color: var(--color-muted); }
+  .open { margin-top: auto; align-self: flex-start; }
+  .host { font-size: 14px; color: var(--color-muted); font-family: ui-monospace, Consolas, monospace; margin-top: 8px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .help { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--color-rule); max-width: 68ch; }
+  .help h2 { font-size: 24px; margin: 0 0 8px; }
+  .help p { margin: 0; color: var(--color-muted); }
+
+  @media (max-width: 760px) { .tools { grid-template-columns: 1fr; } }
+  @media (max-width: 520px) { dl { grid-template-columns: 1fr; gap: 2px; } dd { margin-bottom: 8px; } }
+</style>

@@ -1,0 +1,91 @@
+---
+// Careers (added 9 December 2026). Openings come from src/content/jobs/*.md: list here,
+// full description and application form on /careers/<file-name>/.
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ApplyForm from '../../components/ApplyForm.astro';
+import PhotoStrip from '../../components/PhotoStrip.astro';
+import ToolLogos from '../../components/ToolLogos.astro';
+import { TEAM } from '../../config';
+
+const jobs = (await getCollection('jobs', (j) => j.data.open)).sort((a, b) => +b.data.posted - +a.data.posted);
+// "a [[b]] c" -> text with the bracketed part highlighted as a placeholder (convention of 8 December 2026).
+const parts = (s: string) => s.split(/(\[\[[^\]]+\]\])/).filter(Boolean).map((p) => (p.startsWith('[[') ? { ph: true, t: p.slice(2, -2) } : { ph: false, t: p }));
+---
+<Base title="Careers" description="Engineering careers at the Kohlex India Design Center in Hyderabad: mechanical, industrial, electrical, fluid power and structural design for US manufacturers.">
+  <PageHead title="Careers at Kohlex" lede="Our engineers work at the Kohlex India Design Center in Hyderabad as dedicated members of US manufacturers' engineering teams. If you want to design real products and talk to the people who build them, we would like to hear from you." />
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title" id="openings">Open positions</h2>
+      {jobs.length > 0 ? (
+        <ul class="jobs">
+          {jobs.map((j) => (
+            <li>
+              <a href={`/careers/${j.id}/`}>
+                <span class="disc">{j.data.discipline}{j.data.sample && <em class="sample">Sample posting</em>}</span>
+                <b class="jt">{j.data.title}</b>
+                <span class="meta">{j.data.location} · {j.data.type} · {parts(j.data.experience).map((p) => (p.ph ? <mark>{p.t}</mark> : p.t))}</span>
+                <span class="sum">{j.data.summary}</span>
+                <span class="go">View and apply <span aria-hidden="true">&rarr;</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="none">No openings right now. We still read every application: send yours below and we will keep it for the next role that fits.</p>
+      )}
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap two">
+      <div>
+        <h2 class="section-title">How our engineers work</h2>
+        <ul class="ticks">
+          <li>Each engineer works for one customer, inside their systems and to their standards, so you learn a product properly instead of hopping between jobs.</li>
+          <li>You talk to the customer's engineers directly over video and shared 3D models.</li>
+          <li>US management and a team in Hyderabad behind you: IT sets up your systems, and the work is reviewed before it goes out.</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="section-title">The software you'll use</h2>
+        <ToolLogos groups={[{ title: 'Design', tools: TEAM.cad }, { title: 'Project management', tools: TEAM.pm }]} />
+      </div>
+    </div>
+  </section>
+
+  <PhotoStrip folder="events" title="Life at Kohlex" intro="The team in Hyderabad, at work and at our office events." />
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title" id="apply">Don't see your role? Send a general application</h2>
+      <p class="intro">Tell us what you do and we will contact you when something fits.</p>
+      <ApplyForm />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .jobs { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  .jobs a { display: grid; gap: 6px; padding: 24px 28px; border: 1px solid var(--color-rule); border-radius: 12px; text-decoration: none;
+            color: var(--color-ink); background: #fff; transition: border-color .2s, box-shadow .2s; }
+  .jobs a:hover { border-color: #C3CDD6; box-shadow: 0 6px 20px rgba(22, 50, 79, 0.08); }
+  .jobs a:hover .jt { text-decoration: underline; }
+  .disc { font-size: 14px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-red, #C3141C); }
+  .sample { margin-left: 12px; padding: 2px 8px; border-radius: 4px; background: #FFF3C4; color: #6B5300; font-style: normal; letter-spacing: 0; text-transform: none; font-weight: 600; }
+  .jt { font: 600 24px/1.25 var(--font-serif); color: var(--color-navy); }
+  .meta { font-size: 15px; color: var(--color-muted); }
+  .sum { color: var(--color-ink); }
+  .go { font-weight: 600; color: var(--color-navy); margin-top: 6px; }
+  mark { background: #FFF3C4; color: #6B5300; padding: 0 3px; border-radius: 3px; }
+  .none { font-size: 18px; color: var(--color-muted); max-width: 60ch; }
+  .tint { background: var(--color-tint); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .ticks { list-style: none; margin: 0; padding: 0; }
+  .ticks li { position: relative; padding: 14px 0 14px 34px; border-top: 1px solid var(--color-rule); }
+  .ticks li::before { content: ""; position: absolute; left: 4px; top: 22px; width: 14px; height: 8px; border-left: 3px solid var(--color-navy);
+                      border-bottom: 3px solid var(--color-navy); transform: rotate(-45deg); }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; gap: 40px; } }
+</style>

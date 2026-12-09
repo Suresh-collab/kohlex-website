@@ -1,0 +1,20 @@
+---
+// A manufacturing drawing shown whole, on white, with a click-through to full size so the
+// dimensions can be read. Files live in public/images/work/ (rendered from the source PDFs).
+interface Props { img: string; alt: string; caption: string; width: number; height: number }
+const { img, alt, caption, width, height } = Astro.props;
+const src = `/images/work/${img}`;
+---
+<figure class="dwg">
+  <a href={src} target="_blank" rel="noopener" aria-label={`${alt} (opens full size)`}>
+    <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+  </a>
+  <figcaption>{caption} <a href={src} target="_blank" rel="noopener">Open full size</a></figcaption>
+</figure>
+
+<style>
+  .dwg { margin: 0; }
+  .dwg img { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--color-rule);
+             border-radius: 8px; box-shadow: 0 6px 24px rgba(22, 50, 79, 0.07); }
+  figcaption { margin-top: 12px; color: var(--color-muted); font-size: 16px; }
+</style>

@@ -49,4 +49,31 @@
   .prose { max-width: 68ch; }
   .prose h2 { font-size: 28px; line-height: 1.2; margin: 48px 0 12px; }
   .prose p, .prose li { color: var(--color-ink); }
+
+  .btn { transition: background-color .2s, border-color .2s, color .2s, transform .15s; }
+  .btn:active { transform: translateY(1px); }
 }
+
+/* Motion, quiet by design (decision of 8 December 2026; spec in
+   docs/superpowers/specs/2026-12-08-logos-and-motion-design.md).
+   CSS only: browsers without support show the page exactly as before, and nothing
+   moves for people who ask their device to reduce motion. */
+@media (prefers-reduced-motion: no-preference) {
+  /* page-to-page crossfade (cross-document view transitions); header stays put */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+
+  /* each block in a section eases up as it scrolls into view (runs on the compositor) */
+  @supports (animation-timeline: view()) {
+    /* Longhands on purpose: given `animation` + `animation-timeline`, the minifier folds
+       them into one shorthand with view() inside, which Chrome rejects (measured 8 Dec 2026). */
+    .section > .wrap > * {
+      animation-name: kx-rise;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 160px;
+    }
+  }
+}
+@keyframes kx-rise { from { opacity: 0; transform: translateY(28px); } }

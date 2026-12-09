@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import ContactBlock from '../components/ContactBlock.astro';
+import VideoEmbed from '../components/VideoEmbed.astro';
 import { STEPS, FAQ } from '../config';
 ---
 <Base title="How it works" description="How to start with Kohlex: a video call and mutual NDA, interview shortlisted engineers, then we connect them to your VPN, PDM and SolidWorks. Answers to common questions.">
@@ -17,12 +18,22 @@ import { STEPS, FAQ } from '../config';
   </section>
 
   <section class="section">
+    <div class="wrap video-row">
+      <div>
+        <h2 class="section-title">Watch how it works</h2>
+        <p class="intro">Design, collaboration and communication: how a Kohlex engineer becomes part of your team.</p>
+      </div>
+      <VideoEmbed id="tfnG9958AA4" title="Kohlex: how it works" caption="Kohlex: how it works." />
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap">
       <h2 class="section-title">How the work runs day to day</h2>
       <div class="three">
         <div><h3>In your systems</h3><p>Engineers connect through our encrypted data centre into your VPN and PDM, with SolidWorks licences we provide. You can reach your secure data at any time.</p></div>
         <div><h3>On your hours</h3><p>Pick the hours. Most teams overlap with US mornings or evenings, so a handover at the end of your day comes back done.</p></div>
-        <div><h3>In short sprints</h3><p>We plan work in Scrum sprints, so you see progress every week and problems show up early.</p></div>
+        <div><h3>In short sprints</h3><p>We plan work in Scrum sprints, so you see progress every week and problems show up early. We track it in the tool you already use: Smartsheet, ClickUp, Asana, Trello or Everhour.</p></div>
       </div>
     </div>
   </section>
@@ -61,4 +72,6 @@ import { STEPS, FAQ } from '../config';
   details[open] summary::after { content: "−"; }
   details p { margin: 0 0 22px; color: var(--color-ink); max-width: 68ch; }
   @media (max-width: 800px) { .steps, .three { grid-template-columns: 1fr; } }
+  .video-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; align-items: center; }
+  @media (max-width: 900px) { .video-row { grid-template-columns: 1fr; gap: 24px; } }
 </style>

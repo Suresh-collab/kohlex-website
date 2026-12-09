@@ -56,6 +56,175 @@
 <!-- ============ NEWEST FIRST ============ -->
 
 <section class="session">
+  <h2>New demo website &mdash; open questions after the scrolling and sign-in changes <span>9 December 2026</span></h2>
+  <p class="note">Seven questions asked in one message, each with a default. User&rsquo;s words: &ldquo;go with your defaults&rdquo;, then &ldquo;Incorporate the videos from this old website https://kohlex.com/overviews/ to the new once. Once done then commit&rdquo;.</p>
+
+  <div class="card">
+    <p class="q">1. Motion setting: visitors who turn on &ldquo;reduce motion&rdquo; on their device will now still see the rows move (the only way they show on this Windows Server, which has animations off). Keep that, or make the rows stand still for those visitors?</p>
+    <ul class="opts">
+      <li class="chosen"><b>Keep the rows moving for everyone (default)</b> &mdash; slow, pauses on hover or focus.</li>
+      <li>Stand still when the device asks for reduced motion.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="q">2. Who reviews new project photos? Name one person and GitHub will ask for their review whenever someone adds a project photo.</p>
+    <ul class="opts">
+      <li class="chosen"><b>Default: no named reviewer yet</b> &mdash; review-before-merge stays the written rule in src/assets/projects/README.md; no CODEOWNERS file.</li>
+      <li>Name a reviewer and add a CODEOWNERS entry.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="q">3. The captions on the shoring renders (e.g. &ldquo;Aluminium shoring panel&rdquo;, &ldquo;Trench shoring post and cross base&rdquo;) are guesses. Are the product names right?</p>
+    <ul class="opts">
+      <li class="chosen"><b>Default: keep the captions as they are</b> &mdash; renaming a file changes its caption.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="q">4. Careers: the one job listed is a sample, with a placeholder for experience. Send real openings, or remove the sample?</p>
+    <ul class="opts">
+      <li class="chosen"><b>Default: keep the labelled sample posting</b> until real openings arrive.</li>
+      <li>Remove the sample.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="q">5. CVs: applicants paste a link or email the CV. Real file uploads need a paid plan on the form service or a different service. Is the link enough?</p>
+    <ul class="opts">
+      <li class="chosen"><b>Default: the link (or email) is enough</b></li>
+      <li>Set up real file uploads.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="q">6. Only you can supply: office photos for &ldquo;Life at Kohlex&rdquo; (the strip stays hidden until there are some) and KeyShot&rsquo;s official logo file instead of the &ldquo;KS&rdquo; tile.</p>
+    <ul class="opts">
+      <li class="chosen"><b>Default: wait for them</b> &mdash; strip hidden, &ldquo;KS&rdquo; tile stays.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="q">7. Nothing is committed yet. Commit all of this to the new-site-demo branch?</p>
+    <ul class="opts">
+      <li class="chosen"><b>Commit, after adding the videos from kohlex.com/overviews/</b> &mdash; User&rsquo;s words: &ldquo;Once done then commit&rdquo;.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="session">
+  <h2>New demo website &mdash; customer marks, drawings, case studies, careers and staff sign-in <span>9 December 2026</span></h2>
+
+  <div class="card">
+    <p class="q">The KUNDEL name is printed on the renders (large on the shoring panel), while the homepage and case studies say &ldquo;We don&rsquo;t name our customers&rdquo;. Either Kundel has agreed to be shown and that line softens, or the logo comes off. My recommendation: retouch the logo off the panel render and keep the rest.</p>
+    <ul class="opts">
+      <li class="chosen"><b>Remove the Kundel logo</b> &mdash; User&rsquo;s words: &ldquo;remove the Kundel logo&rdquo;. Removed from the shoring panel, the SLL-K-6 shoring box and the timber-sheeting frame; originals untouched in Input Data.</li>
+      <li>Keep the logo and soften &ldquo;We don&rsquo;t name our customers&rdquo; (if Kundel agrees to be shown).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="q">Both drawings say &ldquo;CONFIDENTIAL PROPRIETARY&rdquo; and &ldquo;PRELIMINARY&rdquo; in the title block, which reads oddly on a public page. I can blank those two fields the same way I blanked the Google title.</p>
+    <ul class="opts">
+      <li class="chosen"><b>Blank the confidential fields</b> &mdash; User&rsquo;s words: &ldquo;blank the confidential fields&rdquo;. Both fields blanked on the web copies of the Snail and round-housing drawings; title-block lines kept intact.</li>
+      <li>Leave the title blocks as they are.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="q">The sheeting-box render has a grey background where the others are white, so it looks slightly out of place in the strip.</p>
+    <ul class="opts">
+      <li class="chosen"><b>Not answered</b> &mdash; left as is. The carousel now picks fit automatically from each image&rsquo;s background, which reduces the mismatch.</li>
+    </ul>
+  </div>
+
+  <p class="note">
+    Also asked by the user this session, without a question from me: the Snail drawing views go on the old drawn Kohlex
+    sheet as the homepage hero background (replacing the separate &ldquo;Drawings your shop can build from&rdquo; section);
+    case study images join the Recent work row; Recent work scrolls; case studies show image and title only with the
+    story on its own page (reference mroads.com); projects, tools and recent work scroll in the style of keyshot.com;
+    a Careers page with openings and applications; Employee login as a person-icon menu like qualcomm.com.
+  </p>
+</section>
+
+<section class="session">
+  <h2>New demo website &mdash; event and project photos from a folder <span>9 December 2026</span></h2>
+
+  <div class="card">
+    <p class="q">Where will the site be hosted, and will the people uploading photos use git or need an upload page?</p>
+    <ul class="opts">
+      <li class="chosen"><b>Hosting connected to the git repo</b> &mdash; User&rsquo;s words: &ldquo;Live site, will be hosting . connected to the git repo.&rdquo; Photos are added to the repo folder; each push rebuilds the site.</li>
+      <li>Hosting not connected to git (manual rebuild and upload).</li>
+      <li>Add an upload page (CMS such as Decap) for people who don&rsquo;t use git.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="q">Events: OK to start with the strip on About and add the Life page later?</p>
+    <ul class="opts">
+      <li class="chosen"><b>Start with a scrolling &ldquo;Life at Kohlex&rdquo; strip on the About page (recommended)</b> &mdash; User&rsquo;s words: &ldquo;go with your defaults, start with the About strip.&rdquo; Separate Life page with one subfolder per event added later, once there are enough photos.</li>
+      <li>A separate events page from the start.</li>
+      <li>Strip on the homepage.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="q">Projects: who approves a photo before it goes live?</p>
+    <ul class="opts">
+      <li class="chosen"><b>Default: review before the change is merged into the main version of the site</b> &mdash; answered by &ldquo;go with your defaults&rdquo;. Guards against client-confidential images going public. Project strip not built yet: &ldquo;start with the About strip&rdquo;.</li>
+      <li>A separate &ldquo;approved&rdquo; folder that only one person moves files into.</li>
+    </ul>
+  </div>
+
+  <p class="note">Also this session: KeyShot added to the Design software logos (initials tile &ldquo;KS&rdquo; until the official logo file from KeyShot&rsquo;s press kit is available).</p>
+</section>
+
+<section class="session">
+  <h2>New demo website &mdash; software logos and page animation <span>8 December 2026</span></h2>
+
+  <div class="card">
+    <p class="q">One question decides how far I take this: should the motion stay quiet and professional, or be a showpiece? Quiet means it only reinforces the engineering feel. Showpiece means a visitor remembers it. My pick is quiet, with the blueprint drawing as the one standout moment.</p>
+    <ul class="opts">
+      <li class="chosen"><b>Quiet and professional, with the blueprint drawing as the one standout moment (recommended)</b> &mdash; User&rsquo;s words: &ldquo;quiet and professional, go with your pick&rdquo;.</li>
+      <li>Showpiece: motion a visitor remembers.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="q">Asked in the same message, answered by &ldquo;go with your pick&rdquo;: (1) &ldquo;PLS-Poll&rdquo; read as PLS-POLE (Bentley); do the engineers also use PLS-CADD or PLS-TOWER? (2) Logos: small grey logos that turn to colour on hover, a home-made icon for Scrum (a method, no product logo), and a &ldquo;trademarks belong to their owners&rdquo; line.</p>
+    <ul class="opts">
+      <li class="chosen"><b>Go with the defaults</b> &mdash; PLS-POLE only, in a new &ldquo;Structural analysis&rdquo; group; logos grey-to-colour on hover with the trademark line. PLS-CADD / PLS-TOWER left out until confirmed.</li>
+    </ul>
+  </div>
+
+  <p class="note">
+    Animation set agreed (quiet): blueprint lines draw themselves in the homepage hero; sections fade in on scroll (CSS only);
+    native cross-page fades; before/after slider on Work case studies; small hover effects. No 3D viewers, video backgrounds or
+    heavy libraries. All motion off under &ldquo;reduce motion&rdquo;. Speed bar: Lighthouse mobile 90+ on every page, measured before and after.
+  </p>
+</section>
+
+<section class="session">
+  <h2>New demo website &mdash; staff tools page access and introductions <span>8 December 2026</span></h2>
+
+  <div class="card">
+    <p class="q">Staff currently reach the Staff tools page (Paybooks, ADP SecurTime, AWS Console, Kohlex AI) only through a small &ldquo;Staff tools&rdquo; link in the footer, and each card has a one-line description. Proposed: (1) add an &ldquo;Employee login&rdquo; link in the dark top strip of every page, next to the phone and email; (2) add a short introduction per tool: when you&rsquo;d use it, what you sign in with, who to ask for access. To write the introductions I need: how staff sign in to each tool; who handles access for each; any deadlines or rules (timesheet cut-off, leave notice, tax-declaration window). Want the top-strip link, and can you send whatever answers you have?</p>
+    <ul class="opts">
+      <li>Add the top-strip link and supply the sign-in, access and deadline facts for the introductions.</li>
+      <li>Leave access as the footer link only.</li>
+      <li class="chosen"><b>Add the top-strip link and use placeholders for now</b> &mdash; User&rsquo;s words: &ldquo;Add the top-strip link and use placeholders for now&rdquo;.</li>
+    </ul>
+  </div>
+
+  <p class="note">
+    Built: &ldquo;Employee login&rdquo; in the top strip on every page, linking to <code>/internal/</code>; footer link kept.
+    Each card now has &ldquo;Use it for&rdquo;, &ldquo;Sign in with&rdquo; and &ldquo;Access &amp; help&rdquo; lines. Facts not yet
+    known are shown as visible yellow placeholders (&ldquo;HR to confirm&rdquo;, &ldquo;IT to confirm&rdquo;) for Kohlex to fill in.
+  </p>
+</section>
+
+<section class="session">
   <h2>New demo website &mdash; form delivery service (Phase 4) <span>8 December 2026</span></h2>
 
   <div class="card">

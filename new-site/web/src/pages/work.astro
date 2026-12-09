@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import ContactBlock from '../components/ContactBlock.astro';
+import PhotoStrip from '../components/PhotoStrip.astro';
+import { CASE_STUDIES, SERVICES } from '../config';
 
 // Captions replace the live gallery's filename captions like "1_03_A" (audit K-13).
 const work = [
@@ -16,8 +18,10 @@ const work = [
 ];
 const kinds = ['All', ...new Set(work.map((w) => w.kind))];
 ---
-<Base title="Work" description="Products designed and engineered by Kohlex: consumer audio, mobility, enclosures and industrial hardware.">
+<Base title="Work" description="Products and industrial equipment engineered by Kohlex: furnace pneumatics and air flow, lift beams, paint booths, utility and telecom poles, HVAC units, consumer products.">
   <PageHead title="Our work" lede="A selection of products our engineers have designed. Most customer work is under NDA, so what we can show is only part of it." />
+
+  <PhotoStrip folder="projects" captions cases title="Recent work" intro="What our engineers are working on now, shown with our customers' permission." />
 
   <section class="section">
     <div class="wrap">
@@ -38,19 +42,15 @@ const kinds = ['All', ...new Set(work.map((w) => w.kind))];
 
   <section class="section">
     <div class="wrap">
-      <h2 class="section-title">Case studies</h2>
-      <p class="intro">Each case study will say who the customer was, what problem they had and what changed. These three are placeholders until Kohlex supplies real projects.</p>
+      <h2 class="section-title" id="case-studies">Case studies</h2>
+      <p class="intro">Industrial work we have done for US manufacturers. We don't name our customers: the work is theirs, and so is the IP.</p>
       <div class="cases">
-        {['Customer and sector', 'Customer and sector', 'Customer and sector'].map((c, i) => (
-          <article class="case">
-            <p class="tag">Case study {i + 1}, placeholder</p>
-            <h3>{c}</h3>
-            <dl>
-              <dt>The problem</dt><dd>What the customer needed and why they couldn't do it in-house.</dd>
-              <dt>What we did</dt><dd>The engineers, the disciplines and how long it took.</dd>
-              <dt>The outcome</dt><dd>A measurable result: time to market, cost, units shipped.</dd>
-            </dl>
-          </article>
+        {CASE_STUDIES.map((c) => (
+          <a class="case" id={c.id} href={`/work/${c.id}/`}>
+            <img class:list={[{ contain: c.contain }]} src={`/images/work/${c.thumb ?? c.img}`} alt="" loading="lazy" decoding="async" />
+            <h3>{c.title}</h3>
+            <span class="read">Read the case study <span aria-hidden="true">&rarr;</span></span>
+          </a>
         ))}
       </div>
     </div>
@@ -80,12 +80,16 @@ const kinds = ['All', ...new Set(work.map((w) => w.kind))];
   figcaption b { display: block; }
   figcaption span { color: var(--color-muted); font-size: 15px; }
   .note { font-size: 15px; color: var(--color-muted); margin-top: 24px; }
-  .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .case { border: 1.5px dashed #9AA8B5; border-radius: 8px; padding: 24px; }
-  .tag { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--color-muted); }
-  .case h3 { font-size: 22px; margin: 0 0 12px; }
-  dl { margin: 0; }
-  dt { font-weight: 700; margin-top: 10px; }
-  dd { margin: 2px 0 0; color: var(--color-muted); font-size: 16px; }
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } .cases { grid-template-columns: 1fr; } }
+  /* case study cards: image and title only; the story is on /work/<id>/ */
+  .cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 28px; }
+  .case { display: block; text-decoration: none; color: var(--color-ink); scroll-margin-top: 96px; }
+  .case img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 40%; border-radius: 8px;
+              border: 1px solid var(--color-rule); box-sizing: border-box; background: #F2F4F6; transition: box-shadow .2s, transform .2s; }
+  .case img.contain { object-fit: contain; background: #fff; padding: 10px; }
+  .case h3 { font-size: 21px; line-height: 1.3; margin: 14px 0 6px; }
+  .read { font-weight: 600; font-size: 16px; color: var(--color-red, #C3141C); }
+  .case:hover h3 { text-decoration: underline; }
+  @media (hover: hover) { .case:hover img { box-shadow: 0 8px 22px rgba(22, 50, 79, 0.12); transform: translateY(-2px); } }
+  @media (max-width: 900px) { .grid, .cases { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .cases { grid-template-columns: 1fr; } }
 </style>

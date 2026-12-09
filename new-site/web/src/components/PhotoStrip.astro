@@ -1,0 +1,192 @@
+---
+// Photo row fed by a folder. Drop images into src/assets/events/ or src/assets/projects/
+// (subfolders allowed) and the next build picks them up: added photos appear, deleted ones
+// disappear, no code change. Astro resizes each photo to WebP at build time.
+// If there is nothing to show, the section renders nothing at all.
+//
+// Two looks (reference: keyshot.com, checked 9 December 2026):
+//   captions = false -> marquee: a plain row of photos sliding slowly left (office events)
+//   captions = true  -> carousel: big rounded cards, image on a tinted panel, bold title and a
+//                       one-line caption below, the next card peeking in, dots underneath; it
+//                       advances every 5 s and can be swiped or scrolled (projects, case studies)
+import { getImage } from 'astro:assets';
+import sharp from 'sharp';
+import { CASE_STUDIES } from '../config';
+
+interface Props {
+  folder: 'events' | 'projects'; // src/assets/<folder>/
+  title: string;
+  intro?: string;
+  captions?: boolean;
+  cases?: boolean; // put every case study first, captioned and linked to its page
+}
+const { folder, title, intro, captions = false, cases = false } = Astro.props;
+const root = `/src/assets/${folder}/`;
+const headId = `strip-${folder}`;
+
+// Vite needs literal globs, so list each folder here and keep the one asked for.
+const all = import.meta.glob<{ default: ImageMetadata }>(
+  [
+    '/src/assets/events/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+    '/src/assets/projects/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
+  ],
+  { eager: true },
+);
+const files = Object.fromEntries(Object.entries(all).filter(([p]) => p.startsWith(root)));
+
+// "2026-12-annual-day/team_lunch-02.jpg" -> "Team lunch". Name files well; the name is the caption.
+const words = (s: string) => {
+  const w = s.replace(/^\d{4}-\d{2}(-\d{2})?[-_ ]?/, '').replace(/[-_]+/g, ' ').replace(/\b\d+\b/g, '').replace(/\s+/g, ' ').trim();
+  return w ? w[0].toUpperCase() + w.slice(1) : '';
+};
+const altFrom = (path: string) => words(path.split('/').pop()!.replace(/\.[^.]+$/, '')) || 'Kohlex photo';
+// A photo in a subfolder gets the folder's name as its one-line caption: projects/2026-12-furnace/x.jpg -> "Furnace".
+const subFrom = (path: string) => { const parts = path.slice(root.length).split('/'); return parts.length > 1 ? words(parts[0]) : ''; };
+
+// Dated folders/files (2026-12-...) first, newest first; undated ones after, A to Z.
+const rel = (p: string) => p.slice(root.length);
+const dated = (p: string) => /^\d{4}-\d{2}/.test(rel(p));
+const paths = [
+  ...Object.keys(files).filter(dated).sort().reverse(),
+  ...Object.keys(files).filter((p) => !dated(p)).sort(),
+];
+
+// fit 'cover' fills the card edge to edge (photos and renders on a coloured background);
+// 'contain' shows the whole object on the tinted panel (renders on white, drawings).
+type Item = { src: string; w: number; h: number; alt: string; cap: string; sub?: string; href?: string; fit: 'cover' | 'contain' };
+// White background (top-left corner near white) -> show the whole object; anything else fills the card.
+const fitOf = async (file: string): Promise<'cover' | 'contain'> => {
+  const st = await sharp(file).extract({ left: 0, top: 0, width: 12, height: 12 }).stats();
+  return st.channels.slice(0, 3).every((c) => c.mean > 238) ? 'contain' : 'cover';
+};
+const folderPhotos: Item[] = await Promise.all(paths.map(async (p) => {
+  const img = await getImage({ src: files[p].default, height: captions ? 720 : 440, format: 'webp' });
+  return { src: img.src, w: img.attributes.width as number, h: img.attributes.height as number, alt: altFrom(p), cap: altFrom(p), sub: subFrom(p), fit: await fitOf(p.slice(1)) };
+}));
+// Case study images live in public/images/work/ and are served as-is; read their size for the layout.
+const caseItems: Item[] = cases ? await Promise.all(CASE_STUDIES.map(async (c) => {
+  const file = c.thumb ?? c.img;
+  const m = await sharp(`public/images/work/${file}`).metadata();
+  return { src: `/images/work/${file}`, w: m.width!, h: m.height!, alt: c.alt, cap: c.short, sub: c.customer, href: `/work/${c.id}/`, fit: await fitOf(`public/images/work/${file}`) };
+})) : [];
+const photos = [...caseItems, ...folderPhotos];
+
+// Marquee only: the track is the set twice, sliding left by exactly one set, so it loops without
+// a seam. A short set is repeated first so one set is always wider than the screen.
+const set = photos.length ? Array.from({ length: Math.ceil(8 / photos.length) }, () => photos).flat() : [];
+const seconds = set.length * 5;
+---
+{photos.length > 0 && (
+  <section class="section strip-section" aria-labelledby={headId}>
+    <div class="wrap">
+      <h2 class="section-title" id={headId}>{title}</h2>
+      {intro && <p class="intro">{intro}</p>}
+    </div>
+
+    {captions ? (
+      <div class="carousel" data-carousel>
+        <ul class="cards" tabindex="0" aria-label={`${title}: ${photos.length} items, scroll sideways for more`}>
+          {photos.map((p) => {
+            const body = (
+              <>
+                <span class:list={['panel', p.fit]}><img src={p.src} width={p.w} height={p.h} alt={p.href ? '' : p.alt} loading="lazy" decoding="async" /></span>
+                <b class="t">{p.cap}{p.href && <span class="more" aria-hidden="true"> &rarr;</span>}</b>
+                {p.sub && <span class="s">{p.sub}</span>}
+              </>
+            );
+            return <li>{p.href ? <a href={p.href}>{body}</a> : <div>{body}</div>}</li>;
+          })}
+        </ul>
+        <div class="dots" role="group" aria-label="Choose a card">
+          {photos.map((p, i) => <button type="button" aria-label={`${i + 1}: ${p.cap}`} aria-current={i === 0 ? 'true' : undefined}></button>)}
+        </div>
+      </div>
+    ) : (
+      <div class="strip" tabindex="0" aria-label={`${title}: ${photos.length} photos`}>
+        <ul class="track" style={`--dur:${seconds}s`}>
+          {[...set, ...set].map((p, i) => {
+            const copy = i >= photos.length; // repeats exist only for the loop; hide them from screen readers
+            return (
+              <li aria-hidden={copy ? 'true' : undefined} style={`--ar:${(p.w / p.h).toFixed(3)}`}>
+                <img src={p.src} width={p.w} height={p.h} alt={copy ? '' : p.alt} loading="lazy" decoding="async" />
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    )}
+  </section>
+)}
+
+<script>
+  // Carousel: dots follow the card in view; clicking a dot scrolls to its card; the row advances
+  // every 5 s, pausing while the pointer or keyboard focus is on it, and not at all under reduced motion.
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const row = root.querySelector<HTMLElement>('.cards')!;
+    const cards = [...row.children] as HTMLElement[];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.dots button')];
+    let current = 0;
+    const go = (i: number) => {
+      const c = cards[i]; if (!c) return;
+      row.scrollTo({ left: c.offsetLeft - cards[0].offsetLeft, behavior: 'smooth' });
+    };
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          current = cards.indexOf(e.target as HTMLElement);
+          dots.forEach((d, i) => d.toggleAttribute('aria-current', i === current));
+        }
+      });
+    }, { root: row, threshold: 0.9 }); // the next card peeks in at ~60%; only a fully shown card counts
+    cards.forEach((c) => io.observe(c));
+    // Advances even under "reduce motion" (user's call, 9 December 2026); hover or focus pauses it.
+    let paused = false;
+    ['pointerenter', 'focusin'].forEach((ev) => root.addEventListener(ev, () => (paused = true)));
+    ['pointerleave', 'focusout'].forEach((ev) => root.addEventListener(ev, () => (paused = false)));
+    setInterval(() => {
+      if (paused || document.hidden) return;
+      const atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+      go(atEnd ? 0 : current + 1);
+    }, 5000);
+  });
+</script>
+
+<style>
+  /* ---- marquee (office photos) ---- */
+  .strip { --h: 220px; overflow: hidden; outline-offset: 4px;
+           mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .track { list-style: none; margin: 0; padding: 0; display: flex; gap: 16px; width: max-content;
+           animation: slide var(--dur) linear infinite; }
+  .track li { flex: none; width: calc(var(--h) * var(--ar)); }
+  .track img { display: block; height: var(--h); width: 100%; object-fit: cover; border-radius: 8px; background: var(--color-tint); }
+  @keyframes slide { to { transform: translateX(calc(-50% - 8px)); } }
+  .strip:hover .track, .strip:focus-within .track { animation-play-state: paused; }
+  @media (max-width: 520px) { .strip { --h: 160px; } }
+
+  /* ---- carousel (projects, case studies) ---- */
+  .carousel { --edge: max(28px, calc((100vw - 1160px) / 2 + 28px)); }
+  .cards { list-style: none; margin: 0; display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory;
+           padding: 4px var(--edge) 8px; scroll-padding-inline: var(--edge); scrollbar-width: none; outline-offset: -4px; }
+  .cards::-webkit-scrollbar { display: none; }
+  .cards li { flex: none; width: min(760px, 84vw); scroll-snap-align: start; }
+  .cards a, .cards li > div { display: block; text-decoration: none; color: var(--color-ink); }
+  .panel { position: relative; display: block; height: clamp(220px, 26vw, 340px); border-radius: 18px; overflow: hidden;
+           background: linear-gradient(135deg, #F3F6F9 0%, #E4EBF2 100%); }
+  .panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+               transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+  .panel.contain img { inset: 6% 5%; width: 90%; height: 88%; object-fit: contain; mix-blend-mode: multiply; }
+  .t { display: block; margin-top: 16px; font: 700 19px/1.3 var(--font-sans); }
+  .s { display: block; margin-top: 4px; font-size: 15px; color: var(--color-muted); }
+  .more { color: var(--color-red, #C3141C); }
+  .cards a:hover .t, .cards a:focus-visible .t { text-decoration: underline; }
+  @media (hover: hover) { .cards a:hover .panel img { transform: scale(1.03); } }
+  .dots { display: flex; justify-content: center; gap: 12px; margin-top: 24px; }
+  .dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: #C9D2DB; cursor: pointer; }
+  .dots button[aria-current] { background: var(--color-navy); }
+  .dots button:focus-visible { outline: 2px solid var(--color-navy); outline-offset: 3px; }
+  @media (max-width: 520px) { .cards { gap: 16px; } .t { font-size: 17px; } }
+
+  /* The rows keep moving under "reduce motion" too (user's call, 9 December 2026); only the hover zoom stops. */
+  @media (prefers-reduced-motion: reduce) { .panel img { transition: none; } }
+</style>

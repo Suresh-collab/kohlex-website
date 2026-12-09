@@ -23,12 +23,14 @@ export const LOCATIONS = [
     place: 'Aliso Viejo, California',
     lines: ['65 Enterprise', 'Aliso Viejo, CA 92656', 'USA'],
     note: 'Our US management team. Your first call is with them.',
+    mapQuery: '65 Enterprise, Aliso Viejo, CA 92656, USA',
   },
   {
     name: 'Kohlex India Design Center',
     place: 'Hyderabad, India',
     lines: ['The Platina, Gachibowli', 'Hyderabad, Telangana 500032', 'India'],
     note: 'Where our engineers work, on dedicated workstations.',
+    mapQuery: 'The Platina, Gachibowli, Hyderabad, Telangana 500032, India',
   },
 ];
 
@@ -39,6 +41,7 @@ export type Service = {
   lede: string;
   deliver: string[];
   examples: string[];
+  drawing?: { img: string; alt: string; caption: string; width: number; height: number };
 };
 
 // Services changed 8 December 2026: IoT devices replaced by Structural design (user decision).
@@ -59,15 +62,50 @@ export const SERVICES: Service[] = [
   {
     slug: 'mechanical-engineering',
     name: 'Mechanical engineering',
-    short: 'Production-ready CAD, drawings and a bill of materials your manufacturer can quote from.',
-    lede: 'We engineer the parts and assemblies inside the product so they can be made, assembled and serviced: tolerances that hold, materials that fit the budget, and drawings a supplier can quote from without phoning you.',
+    short: 'Models, routing, analysis and manufacturing drawings, for products and for large industrial equipment.',
+    lede: 'We engineer the parts and assemblies that have to be made, assembled and serviced: from a consumer product to a complete paint booth or furnace system. When something on your equipment keeps causing trouble, we work out a concept that fixes it and model it in 3D before anyone commits to detail design. We model from your approval drawings or reverse engineer what already exists, route the pipes and hoses, check the design by analysis and hand over drawings your shop can build from, in your own drawing standards.',
     deliver: [
-      'Part and assembly models in SolidWorks',
-      'Manufacturing drawings with GD&T',
+      'Concepts that fix a known pain point, modelled in 3D so you can review them before detail design',
+      'Part and assembly models in SolidWorks, Onshape or Inventor, and 2D work in AutoCAD',
+      'Reverse engineering of existing equipment into 3D models',
+      'Routing of pipes, hoses and ducts through the assembly',
+      'Static analysis to confirm the design meets your requirements',
+      'Manufacturing drawings with GD&T, built from your own library and standards',
       'Bill of materials with sensible part numbering',
       'Design changes on your existing products and drawings',
     ],
-    examples: ['Enclosures and housings', 'Mounts and brackets', 'Mechanisms and moving assemblies'],
+    examples: [
+      'Industrial furnaces and thermal processing systems',
+      'Lifting and material handling equipment',
+      'Paint booths and curing ovens',
+      'HVAC units',
+      'Enclosures, mounts and brackets',
+    ],
+    drawing: {
+      img: 'drawing-round-housing-bottom.webp', width: 2805, height: 1815,
+      alt: 'Manufacturing drawing of a round plastic housing bottom: plan view, sections B-B to G-G, detail A and a 3D view, dimensioned to ASME Y14.5',
+      caption: 'A part drawing from our engineers: plan view, six sections, a detail and a 3D view, dimensioned to ASME Y14.5 with ISO 2768 general tolerances.',
+    },
+  },
+  // Added 8 December 2026 from the user's description of fluid power work.
+  {
+    slug: 'hydraulic-pneumatic-systems',
+    name: 'Hydraulic and pneumatic systems',
+    short: 'We reverse engineer the circuit you have, draw it as a schematic, then improve it: fewer valves, safer holding, manual valves replaced by solenoid or hydraulic ones.',
+    lede: 'A lot of equipment runs on air and oil circuits that nobody has drawn for years. We work from the machine, its old drawings and its service history to draw the schematic as it is today. Then we look for what can be simpler or safer, and draw the circuit as it should be: manual valves replaced by solenoid or hydraulic valves where that pays, and the components chosen to match.',
+    deliver: [
+      'As-is hydraulic and pneumatic schematics, reverse engineered from the equipment and its history',
+      'A review of the circuit: what is redundant, what wears out, where a load is not held safely',
+      'A to-be schematic with every change marked against the as-is',
+      'Manual valves upgraded to solenoid, pilot-operated or hydraulic valves',
+      'Component selection: valves, cylinders, check valves and manifolds',
+      'Piping and hoses routed through the 3D model in SolidWorks',
+    ],
+    examples: [
+      'Furnace doors, clamps and basket hoists',
+      'Lifting and handling equipment',
+      'Process machinery and skid-mounted systems',
+    ],
   },
   {
     slug: 'electrical-engineering',
@@ -76,24 +114,210 @@ export const SERVICES: Service[] = [
     lede: 'We design the electronics that sit inside the housing: schematics, circuit board layout and the wiring between them, worked out alongside the mechanical design so the board actually fits the box.',
     deliver: [
       'Schematics and component selection',
+      'Schematic updates when a customer asks for a change to an existing unit',
       'PCB layout ready for fabrication',
       'Wiring diagrams and harness drawings',
       'Electrical and mechanical models checked against each other',
     ],
-    examples: ['Charging and power products', 'Control boxes and panels', 'Connected devices'],
+    examples: ['HVAC equipment', 'Charging and power products', 'Control boxes and panels', 'Connected devices'],
   },
   {
     slug: 'structural-design',
     name: 'Structural design',
-    short: 'Steel frames, supports and connections, checked by analysis, with fabrication drawings.',
-    lede: 'We design the structures that carry the load: frames, supports, platforms and the connections between them. Members are sized and checked by analysis, then detailed into drawings a fabricator can cut, weld and erect from.',
+    short: 'Steel poles, towers and frames: analysis, specification, 3D models and a manufacturing drawing for every structure.',
+    lede: 'We design the structures that carry the load, including steel poles and towers for utility and telecom networks. Our structural engineers analyse each structure against the requirement and write its specification. Our mechanical engineers then model it in 3D from that analysis and produce a manufacturing drawing for every pole and structure.',
     deliver: [
-      'Structural models of frames, supports and platforms',
-      'Member sizing and connection checks, with calculations',
-      'Fabrication and assembly drawings with weld and bolt details',
+      'Structural analysis of each pole or structure against the load requirement',
+      'A specification for every structure, taken from the analysis',
+      '3D models built from the analysis results',
+      'A manufacturing drawing for each pole and structure, with weld and bolt details',
       'Drawing packages revised as the design changes',
     ],
-    examples: ['Equipment frames and skids', 'Solar mounting structures', 'Industrial platforms and supports'],
+    examples: [
+      'Steel distribution and transmission poles',
+      'Telecom monopoles and towers',
+      'Small-cell and antenna-supporting poles',
+      'Equipment frames and custom steel structures',
+    ],
+  },
+];
+
+export type CaseStudy = {
+  id: string;
+  title: string;
+  short: string; // card and strip caption
+  thumb?: string; // image for cards and strips when it differs from img
+  customer: string; // described by sector only: customer names are never shown
+  services: string[]; // service slugs
+  img: string;
+  alt: string;
+  contain?: boolean; // product shot on white: show whole, don't crop
+  problem: string;
+  did: string[];
+  outcome: string;
+  gallery?: { img: string; caption: string; alt: string }[]; // extra views, shown under the case
+  // Before/after pair shown as a drag slider; both images must share framing (checked 8 Dec 2026).
+  compare?: { before: string; after: string; beforeLabel: string; afterLabel: string; caption: string; beforeAlt: string; afterAlt: string };
+};
+
+// Case studies added 8 December 2026 from projects the user described.
+// Customers are never named. Images are the customers' own photos with logos
+// removed; get each customer's permission before launch.
+//
+// The first three (added 8 December 2026) come from the files in
+// "Customer and Project Data". Images are cropped so that no logo, title
+// block, part number, file path or phone number is visible, and are saved
+// under generic filenames. Never put a customer or project name in this file.
+export const CASE_STUDIES: CaseStudy[] = [
+  {
+    id: 'furnace-pneumatics',
+    title: 'A furnace’s pneumatic circuit, reverse engineered and simplified',
+    short: 'Furnace pneumatics, routed in 3D',
+    customer: 'A US maker of industrial furnaces and thermal processing systems',
+    services: ['hydraulic-pneumatic-systems', 'mechanical-engineering'],
+    img: 'fluid-piping-3d.jpg',
+    contain: true,
+    alt: '3D model of the pneumatic piping for a furnace, with main air headers in blue and branch lines to each cylinder',
+    problem: 'The furnace’s basket hoist, doors and door clamps all run on compressed air: eleven cylinders fed from one manifold. There was no current schematic, and the basket cylinder was held in place by two mechanical rod locks, each with its own valve.',
+    did: [
+      'Traced the air system on the equipment and its history into an as-is schematic',
+      'Reviewed the circuit for what could go and drew the to-be schematic',
+      'Replaced the two rod locks and their valves with a load-holding valve on the basket cylinder',
+      'Routed the piping through the 3D model of the furnace',
+    ],
+    outcome: 'The main manifold goes from six valves to four, there are no rod locks to wear out, and the customer has a schematic that matches the machine.',
+    compare: {
+      before: 'fluid-schematic-as-is.jpg', after: 'fluid-schematic-to-be.jpg', beforeLabel: 'As-is', afterLabel: 'To-be',
+      caption: 'Drag to compare: the two rod locks and their valves give way to one load-holding valve on the basket cylinder',
+      beforeAlt: 'As-is pneumatic schematic with six manifold valves, two of them driving rod locks on the basket cylinder',
+      afterAlt: 'To-be pneumatic schematic with four manifold valves and a load-holding valve block on the basket cylinder',
+    },
+    gallery: [
+      { img: 'fluid-schematic-as-is.jpg', caption: 'As-is schematic, drawn from the equipment', alt: 'As-is pneumatic schematic with six manifold valves, two of them driving rod locks on the basket cylinder' },
+      { img: 'fluid-schematic-to-be.jpg', caption: 'To-be schematic: rod locks gone, four manifold valves', alt: 'To-be pneumatic schematic with four manifold valves and a load-holding valve block on the basket cylinder' },
+      { img: 'fluid-piping-3d.jpg', caption: 'Air piping routed in 3D', alt: '3D model of the pneumatic piping for the furnace' },
+    ],
+  },
+  {
+    id: 'furnace-airflow',
+    title: 'Fixing the hot-air flow inside a gas-fired furnace',
+    short: 'Furnace air-flow concept',
+    thumb: 'furnace-airflow-concept.jpg',
+    customer: 'A US maker of industrial furnaces and thermal processing systems',
+    services: ['mechanical-engineering'],
+    img: 'furnace-model-3d.jpg',
+    alt: 'Blue 3D model of a furnace with access ladders, door panels and exhaust stacks',
+    problem: 'Hot air from the blowers was meant to pass through the basket and return under the fire tubes. Some of it was taking a short cut back along the gap between the wall and the refractory, so cold air was returning to the blower inlet.',
+    did: [
+      'Modelled the furnace in SolidWorks and mapped both air paths in 3D',
+      'Proposed walls at the front and rear ends to close the short cut',
+      'Found the new walls clashed with the inside of the refractory, and resolved it by lengthening the shell and refractory 2 inches at each end',
+      'Extended the walls all the way down, the way the ductwork runs',
+      'Took the concept to the customer for review with the model, before any detail design',
+    ],
+    outcome: 'The customer reviewed a worked-out fix, clash already resolved, instead of finding the interference on the shop floor.',
+    compare: {
+      before: 'furnace-airflow-as-is.jpg', after: 'furnace-airflow-concept.jpg', beforeLabel: 'Today', afterLabel: 'Concept',
+      caption: 'Drag to compare: the cold-air short cut today, and the end walls that close it',
+      beforeAlt: 'See-through 3D model of a furnace with arrows showing hot air leaving the blowers and cooler air returning by two paths',
+      afterAlt: 'The same furnace with new end walls and the width and length dimensions marked',
+    },
+    gallery: [
+      { img: 'furnace-airflow-as-is.jpg', caption: 'Today: two return paths, one of them bringing cold air back', alt: 'Furnace model with arrows showing the two return air paths' },
+      { img: 'furnace-airflow-concept.jpg', caption: 'Concept: end walls added, shell lengthened to clear the refractory', alt: 'Furnace model with new end walls and the width and length dimensions marked' },
+      { img: 'furnace-model-3d.jpg', caption: 'The furnace modelled in SolidWorks', alt: 'Blue 3D model of a furnace with access ladders, door panels and exhaust stacks' },
+    ],
+  },
+  {
+    id: 'lift-beam-concept',
+    title: 'A lift beam with adjustable fingers, from concept to drawing package',
+    short: 'Lift beam with adjustable fingers',
+    customer: 'A US maker of cranes and material handling equipment',
+    services: ['mechanical-engineering'],
+    img: 'lift-beam-trolley.jpg',
+    contain: true,
+    alt: 'Exploded line drawing of a lift-beam trolley: wheel carriage, clamp, vertical tube and a finger plate with rack and pinion',
+    problem: 'The customer needed a lift beam for one of its own customers: a beam of more than 24 feet that picks up long loads on fingers, with the finger spacing set to suit the load.',
+    did: [
+      'Worked through three concepts and took the third forward',
+      'Designed trolleys that run along the beam, with the fingers set by a rack and pinion driven from a hand wheel through a hex shaft',
+      'Picked off-the-shelf parts and called them out by catalogue number, so the design could be priced and ordered',
+      'Issued a 14-sheet concept package, then a 26-sheet preliminary drawing package with bills of materials',
+      'Revised the package against the customer’s markups',
+    ],
+    outcome: 'The customer could review the design part by part and price it before committing to detail design.',
+    gallery: [
+      { img: 'lift-beam-overall.jpg', caption: 'The complete beam: plan, side and end views', alt: 'Line drawing of the whole lift beam in plan, elevation and isometric views' },
+      { img: 'lift-beam-trolley.jpg', caption: 'Trolley, exploded', alt: 'Exploded drawing of one trolley' },
+      { img: 'lift-beam-fingers.jpg', caption: 'Rack and pinion finger adjustment, exploded', alt: 'Exploded drawing of the finger plate, rack, pinions, rail and fingers' },
+    ],
+  },
+  {
+    id: 'thermal-processing',
+    title: 'Furnace systems rebuilt as 3D models',
+    short: 'Thermal processing system',
+    customer: 'A US maker of industrial furnaces and thermal processing systems',
+    services: ['mechanical-engineering'],
+    img: 'case-thermal-system.jpg',
+    alt: 'Large thermal processing system with a stainless exhaust stack, braided hoses and blowers on a green steel skid',
+    problem: 'The customer builds custom furnaces, ovens and emission-control systems for aerospace, automotive and energy work. Much of its equipment had no current 3D model, and every new system had to be piped and checked before it could be built.',
+    did: [
+      'Reverse engineered existing equipment into 3D models',
+      'Routed the pipes and hoses through each assembly',
+      'Ran static analysis on each design',
+      'Checked every design against the customer’s requirement before release',
+    ],
+    outcome: 'Models the customer can reuse for the next system, and routing and analysis done before metal is cut rather than on the shop floor.',
+  },
+  {
+    id: 'utility-telecom-poles',
+    title: 'Steel poles for utility and telecom networks',
+    short: 'Utility and telecom poles',
+    customer: 'A US engineering firm for utility and telecom structures',
+    services: ['structural-design', 'mechanical-engineering'],
+    img: 'case-utility-pole.jpg',
+    alt: 'Galvanised steel Y-frame transmission pole carrying overhead lines at a substation',
+    problem: 'The customer designs steel distribution and transmission poles, telecom monopoles and small-cell poles. Every structure is different, and each one needs analysis, a specification and its own manufacturing drawing.',
+    did: [
+      'Our structural engineers analysed each structure against the requirement and wrote its specification',
+      'Our mechanical engineers modelled each pole in 3D from the analysis',
+      'Produced a manufacturing drawing for every pole and structure',
+    ],
+    outcome: 'One team carries each structure from analysis to a drawing the fabricator can build from, so nothing is lost between the engineer and the shop.',
+  },
+  {
+    id: 'paint-booths-ovens',
+    title: 'Paint booths and ovens, modelled from approval drawings',
+    short: 'Paint booths and ovens',
+    customer: 'A US supplier of industrial finishing equipment',
+    services: ['mechanical-engineering'],
+    img: 'case-paint-booth.jpg',
+    contain: true,
+    alt: 'Front of an enclosed spray booth with double doors and green intake filters',
+    problem: 'The customer sells paint booths, powder coating booths and curing ovens to automotive, aerospace, rail, marine and agriculture users. Its site team agrees each layout with the end customer and records it in an AutoCAD approval drawing. After sign-off, the whole booth or oven still has to be engineered and drawn for manufacture.',
+    did: [
+      'Took the signed-off approval drawing and the customer’s requirement as the starting point',
+      'Modelled the complete paint booth or oven in 3D',
+      'Created the manufacturing drawings using the customer’s own library and drawing standards',
+    ],
+    outcome: 'The customer’s team stays with the end customer on site while we turn each approved layout into a full model and a drawing set that looks like their own.',
+  },
+  {
+    id: 'hvac-units',
+    title: 'Mechanical and electrical detailing for HVAC units',
+    short: 'HVAC units',
+    customer: 'A US manufacturer of commercial heating and cooling equipment',
+    services: ['mechanical-engineering', 'electrical-engineering'],
+    img: 'case-hvac-unit.jpg',
+    contain: true,
+    alt: 'Grey exterior wall-mount air conditioning unit with louvred front panels',
+    problem: 'The customer makes wall-mount air conditioners and heat pumps for telecom shelters, schools, data centres and other commercial buildings. Units are often changed to suit a particular order.',
+    did: [
+      'Modelled and detailed the units on the mechanical side',
+      'Detailed the electrical side to match',
+      'Updated the schematics to the customer’s requirement for each change',
+    ],
+    outcome: 'Mechanical and electrical drawings that agree with each other, kept up to date as each unit changes.',
   },
 ];
 
@@ -102,7 +326,20 @@ export const NAV = [
   { href: '/work/', label: 'Work' },
   { href: '/how-it-works/', label: 'How it works' },
   { href: '/about/', label: 'About' },
+  { href: '/careers/', label: 'Careers' },
 ];
+
+// Tools and certifications, from the user on 8 December 2026 (not on the live site).
+export const TEAM = {
+  cad: ['SolidWorks', 'Onshape', 'Inventor', 'AutoCAD', 'KeyShot'],
+  pm: ['Scrum', 'Smartsheet', 'ClickUp', 'Asana', 'Trello', 'Everhour', 'Zoho CRM'],
+  // Added 8 December 2026 on the user's request. PLS-CADD / PLS-TOWER not confirmed, so not listed.
+  structural: ['PLS-POLE'],
+  certs: [
+    { name: 'CSWP', full: 'Certified SolidWorks Professional', note: 'Most of our engineers' },
+    { name: 'PMP', full: 'Project Management Professional', note: 'Most of the team' },
+  ],
+};
 
 // Live site: how-it-works steps 1-3.
 export const STEPS = [
@@ -126,7 +363,8 @@ export const FAQ = [
   { q: 'What hours do they work?', a: 'Whatever hours suit you. Most customers keep some overlap with their US mornings or evenings, so design work carries on around the clock.' },
   { q: 'Who pays for software, computers and the data centre?', a: 'We do. Kohlex covers all software, computer hardware and data-centre costs. There are no recruiting fees, set-up charges or hidden fees.' },
   { q: 'How quickly can we start?', a: 'In most cases we can have you connected through our encrypted data centre within hours of choosing your engineers. You can reach your secure data at any time.' },
-  { q: 'How do you keep projects on track?', a: 'We run work in Scrum: short planned sprints, so problems surface early and deadlines stay realistic.' },
+  { q: 'How do you keep projects on track?', a: 'We run work in Scrum: short planned sprints, so problems surface early and deadlines stay realistic. Our team already works in Smartsheet, ClickUp, Asana, Trello, Everhour and Zoho CRM, so there is a good chance we already know the tool you use. Most of the team are PMP certified.' },
+  { q: 'Which CAD software do you use?', a: 'SolidWorks, Onshape, Inventor and AutoCAD. Most of our engineers are Certified SolidWorks Professionals (CSWP). For steel pole analysis we use PLS-POLE.' },
   { q: 'What if an engineer is not the right fit?', a: 'Tell us. You are involved in the interviews from the start, and if expectations are not met we will work with you until we find the right match.' },
   { q: 'Can engineers visit us in the US?', a: 'Many of our engineers hold B1 visas and can travel to the US and stay for extended periods.' },
 ];
