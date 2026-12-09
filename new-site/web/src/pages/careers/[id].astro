@@ -32,6 +32,7 @@ const posted = j.data.posted.toLocaleDateString('en-GB', { day: 'numeric', month
           <dt>Posted</dt><dd>{posted}</dd>
         </dl>
         {j.data.open && <a class="btn btn-red" href="#apply">Apply now</a>}
+        {j.data.linkedin && <a class="li" href={j.data.linkedin} target="_blank" rel="noopener">Also posted on LinkedIn <span aria-hidden="true">&nearr;</span></a>}
       </aside>
     </div>
   </section>
@@ -53,6 +54,7 @@ const posted = j.data.posted.toLocaleDateString('en-GB', { day: 'numeric', month
   .desc :global(h2:first-of-type) { margin-top: 0; }
   .desc :global(ul) { padding-left: 22px; list-style: disc; }
   .desc :global(li) { margin: 6px 0; }
+  .desc :global(p) { margin: 0 0 14px; }
   .sample, .closed { padding: 12px 16px; border-radius: 8px; background: #FFF3C4; color: #6B5300; font-size: 16px; margin: 0 0 28px; }
   .facts { position: sticky; top: 24px; padding: 24px; border: 1px solid var(--color-rule); border-radius: 12px; background: #fff; }
   .facts dl { margin: 0 0 20px; }
@@ -60,6 +62,8 @@ const posted = j.data.posted.toLocaleDateString('en-GB', { day: 'numeric', month
   .facts dt:first-child { margin-top: 0; }
   .facts dd { margin: 2px 0 0; font-weight: 600; }
   .facts .btn { display: block; text-align: center; }
+  .li { display: block; margin-top: 14px; text-align: center; font-weight: 600; color: var(--color-navy); }
+  .desc :global(h3) { font-size: 19px; margin: 22px 0 6px; font-family: var(--font-sans); }
   mark { background: #FFF3C4; color: #6B5300; padding: 0 3px; border-radius: 3px; }
   .apply-sec { background: var(--color-tint); }
   @media (max-width: 900px) { .layout { grid-template-columns: 1fr; gap: 32px; } .facts { position: static; } }

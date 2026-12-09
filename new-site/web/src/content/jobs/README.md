@@ -1,7 +1,7 @@
 # Job openings
 
 Each file here is one opening on the Careers page (`/careers/`). Its file name becomes the
-web address: `mechanical-design-engineer.md` shows at `/careers/mechanical-design-engineer/`.
+web address: `product-engineering-leader.md` shows at `/careers/product-engineering-leader/`.
 
 - **Post a job:** copy an existing file, rename it, change the details, push to git.
   The live site rebuilds in about a minute.

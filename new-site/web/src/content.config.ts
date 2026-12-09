@@ -16,6 +16,7 @@ const jobs = defineCollection({
     posted: z.coerce.date(),
     open: z.boolean().default(true), // false = closed: hidden from the list, page kept
     sample: z.boolean().default(false), // true = example posting, labelled on the page
+    linkedin: z.string().url().optional(), // the same opening on LinkedIn, linked from the job page
   }),
 });
 
