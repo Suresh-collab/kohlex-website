@@ -1,7 +1,9 @@
 ---
 // A YouTube video that loads only when clicked. Until then the page shows a local still frame
 // (public/images/video/<id>.webp) and a play button: no YouTube scripts, requests or cookies on page
-// load. On click the player is swapped in from youtube-nocookie.com and starts playing.
+// load. On click the player is swapped in from youtube.com, the same embed kohlex.com/overviews uses.
+// Not youtube-nocookie.com: that domain never sends the viewer's YouTube cookies, and YouTube then
+// showed "Sign in to confirm you're not a bot" to the user (10 December 2026) while the old site played.
 // Videos carried over from kohlex.com/overviews/ on 9 December 2026.
 interface Props { id: string; title: string; caption?: string }
 const { id, title, caption } = Astro.props;
@@ -20,7 +22,8 @@ const { id, title, caption } = Astro.props;
   document.querySelectorAll<HTMLElement>('.vid .frame[data-yt]').forEach((frame) => {
     frame.querySelector('button')?.addEventListener('click', () => {
       const f = document.createElement('iframe');
-      f.src = `https://www.youtube-nocookie.com/embed/${frame.dataset.yt}?autoplay=1&rel=0&modestbranding=1`;
+      f.src = `https://www.youtube.com/embed/${frame.dataset.yt}?rel=0&autoplay=1`;
+      f.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube needs to see the embedding site
       f.title = frame.dataset.title ?? 'Video';
       f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
       f.allowFullscreen = true;
