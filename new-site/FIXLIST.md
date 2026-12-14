@@ -34,7 +34,7 @@ Ticks mean I saw it working or measured it, not that the code looks right.
 
 | Audit item | Status | How I checked |
 |---|---|---|
-| Form doesn't deliver (K-01) | Waiting | Wired to Web3Forms. Tested in Chrome: the real Web3Forms server answered a request carrying a fake key; a success reply clears the form and thanks the visitor; a failure keeps their message and gives them the email address. **Goes live once the access key for ku3@kohlex.com is in `.env`.** |
+| Form doesn't deliver (K-01) | Done (demo) | Wired to Web3Forms. Tested in Chrome: the real Web3Forms server answered a request carrying a fake key; a success reply clears the form and thanks the visitor; a failure keeps their message and gives them the email address. 14 December 2026: real access key for ku3@kohlex.com put in `web/.env` (git-ignored); a contact-form test from localhost:5100 got `success: true` from Web3Forms. Free plan accepts browser posts only, so server-side calls are refused. Before going live, change the form's Website URL in the Web3Forms dashboard from `localhost` to the real domain. |
 | Send a test enquiry and confirm it arrives | Waiting | Needs the key above. |
 | Delivery log and failure alert | Partly | The visitor always sees whether it sent; failed sends are recorded as an analytics event. I have not checked what history Web3Forms keeps on its side. |
 | Visible "[recaptcha]" text (K-03) | Done | 0 hits for "recaptcha" in the build. A hidden honeypot field catches bots instead; tested: a bot-filled form sends nothing. |
