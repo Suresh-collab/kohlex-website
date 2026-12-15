@@ -1,0 +1,164 @@
+---
+// Campaign landing page for ad and outreach traffic (decision of 15 December 2026).
+// One offer, no main menu (Base minimal), every button goes to the form at the bottom.
+// Only facts already on the site: no counts until Kohlex supplies real ones.
+// Links in ads should add UTM tags, e.g. /hire-design-engineers/?utm_source=linkedin&utm_campaign=dec26
+import Base from '../layouts/Base.astro';
+import BlueprintHero from '../components/BlueprintHero.astro';
+import PhotoStrip from '../components/PhotoStrip.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+import { SERVICES, STEPS, TESTIMONIALS, FAQ, TEAM } from '../config';
+
+// The objections a first-time buyer raises, in the order they raise them.
+const ASK = [
+  'Who owns the IP and patents for the work?',
+  'Are the engineers shared with other customers?',
+  'What experience do the engineers have?',
+  'What hours do they work?',
+  'Who pays for software, computers and the data centre?',
+  'How quickly can we start?',
+  'What if an engineer is not the right fit?',
+];
+const faq = ASK.map((q) => FAQ.find((f) => f.q === q)!).filter(Boolean);
+---
+<Base
+  minimal
+  fullTitle
+  title="Hire dedicated design engineers | Kohlex"
+  description="Dedicated mechanical, electrical, industrial, hydraulic and structural design engineers who work only for your team. You choose them, you own all IP, no set-up fees. NDA before you share anything."
+>
+  <BlueprintHero img="/images/work/drawing-snail-body.webp" title="BODY, MOULDED" dwg="BODY01" material="PLASTIC" scale="1 : 1" rev="A.01">
+    <div class="hero-copy">
+      <p class="eyebrow">Dedicated design engineers since 2006</p>
+      <h1>Add design engineers to your team without hiring.</h1>
+      <p class="lede">Engineers who work only for your company, in your CAD and your PDM. You pick them from CVs and video interviews, our US management runs the relationship, and every file they make is yours.</p>
+      <div class="actions">
+        <a class="btn btn-red" href="#contact">Book a free 20-minute call</a>
+        <a class="btn btn-ghost" href="/e-nda/">Sign our NDA first</a>
+      </div>
+    </div>
+  </BlueprintHero>
+
+  <div class="facts" aria-label="Kohlex at a glance">
+    <ul class="wrap facts-row">
+      <li><b>Since 2006</b><span>Product design and engineering</span></li>
+      <li><b>5 to 7 years</b><span>Experience per engineer, in their specialty</span></li>
+      <li><b>You own the IP</b><span>All IP and patents belong to you</span></li>
+      <li><b>No set-up fees</b><span>We cover software, hardware and the data centre</span></li>
+    </ul>
+  </div>
+
+  <section class="section" aria-labelledby="what-h">
+    <div class="wrap">
+      <h2 class="section-title" id="what-h">Engineers for every part of the product</h2>
+      <p class="intro">Five disciplines, one team, so the housing fits the board and the frame carries the load.</p>
+      <ul class="svc">
+        {SERVICES.map((s) => <li><b>{s.name}</b><span>{s.short}</span></li>)}
+      </ul>
+      <p class="tools">Already working in {TEAM.cad.join(', ')}. Most are Certified SolidWorks Professionals.</p>
+    </div>
+  </section>
+
+  <section class="next" aria-labelledby="next-h">
+    <div class="wrap">
+      <h2 id="next-h">How you get started</h2>
+      <ol>
+        {STEPS.map((s) => <li><b>{s.title}</b><span>{s.text}</span></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <PhotoStrip folder="projects" captions title="What our engineers work on"
+    intro="Furnaces, pneumatic circuits, lifting equipment, poles and HVAC units for US manufacturers. We don't name our customers." />
+
+  <section class="section quotes-sec" aria-labelledby="q-h">
+    <div class="wrap">
+      <h2 class="section-title" id="q-h">What customers say</h2>
+      <div class="quotes">
+        {TESTIMONIALS.map((t) => (
+          <figure>
+            <blockquote>{t.quote}</blockquote>
+            <figcaption><b>{t.name}</b><span>{t.role}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-h">
+    <div class="wrap faq">
+      <h2 class="section-title" id="faq-h">Before you ask</h2>
+      {faq.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+      <p class="faq-cta"><a class="btn btn-red" href="#contact">Book a free 20-minute call</a></p>
+    </div>
+  </section>
+
+  <ContactBlock heading="Tell us what you need engineered" />
+</Base>
+
+<style>
+  .hero-copy { max-width: 640px; }
+  .eyebrow { margin: 0 0 14px; font: 700 14px/1.2 var(--font-sans); letter-spacing: 0.12em; text-transform: uppercase; color: #F2B8BB; }
+  h1 { font-size: clamp(38px, 4.6vw, 60px); line-height: 1.08; margin: 0 0 22px; color: #fff; }
+  .lede { font-size: 20px; color: #DCE6EF; max-width: 46ch; margin: 0 0 32px; }
+  .btn-ghost { background: transparent; color: #fff; border-color: #fff; }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); border-color: #fff; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .facts { border-bottom: 1px solid var(--color-rule); }
+  .facts-row { list-style: none; margin-block: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .facts-row li { padding: 26px 24px 26px 0; }
+  .facts-row li + li { padding-left: 24px; border-left: 1px solid var(--color-rule); }
+  .facts-row b { display: block; font: 600 24px/1.2 var(--font-serif); color: var(--color-navy); margin-bottom: 4px; }
+  .facts-row span { color: var(--color-muted); font-size: 16px; }
+
+  .svc { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; }
+  .svc li { padding: 22px 0; border-top: 1px solid var(--color-rule); }
+  .svc b { display: block; font: 600 22px/1.2 var(--font-serif); color: var(--color-navy); margin-bottom: 6px; }
+  .svc span { color: var(--color-muted); }
+  .tools { margin: 28px 0 0; color: var(--color-muted); }
+
+  .next { background: var(--color-tint); padding-block: 44px 40px; }
+  .next h2 { font-size: 26px; line-height: 1.2; margin: 0 0 24px; }
+  .next ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; counter-reset: n; }
+  .next li { counter-increment: n; display: grid; grid-template-columns: 40px 1fr; gap: 2px 14px; }
+  .next li::before { content: counter(n); grid-row: span 2; display: grid; place-items: center; width: 36px; height: 36px;
+                     border-radius: 50%; background: var(--color-navy); color: #fff; font-weight: 700; }
+  .next b { font-size: 18px; }
+  .next span { color: var(--color-muted); font-size: 16px; }
+
+  .quotes-sec { background: var(--color-tint); }
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  figure { margin: 0; border-left: 3px solid var(--color-red); padding-left: 20px; }
+  blockquote { margin: 0 0 16px; font: 500 20px/1.45 var(--font-serif); color: var(--color-ink); }
+  figcaption b { display: block; color: var(--color-navy); }
+  figcaption span { color: var(--color-muted); font-size: 15px; }
+
+  .faq { max-width: 860px; }
+  details { border-top: 1px solid var(--color-rule); }
+  details:last-of-type { border-bottom: 1px solid var(--color-rule); }
+  summary { cursor: pointer; padding: 20px 40px 20px 0; font-weight: 700; font-size: 19px; color: var(--color-navy); list-style: none; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; position: absolute; right: 4px; top: 16px; font-size: 26px; font-weight: 400; }
+  details[open] summary::after { content: '\2212'; }
+  details p { margin: 0 0 22px; color: var(--color-muted); max-width: 70ch; }
+  .faq-cta { margin: 32px 0 0; }
+
+  @media (max-width: 900px) {
+    .facts-row { grid-template-columns: 1fr 1fr; }
+    .facts-row li:nth-child(3) { padding-left: 0; border-left: 0; }
+    .facts-row li:nth-child(n+3) { border-top: 1px solid var(--color-rule); }
+    .svc, .next ol, .quotes { grid-template-columns: 1fr; }
+    .next ol { gap: 20px; }
+  }
+  @media (max-width: 520px) {
+    .facts-row { grid-template-columns: 1fr; }
+    .facts-row li, .facts-row li + li { padding: 18px 0; border-left: 0; }
+    .facts-row li + li { border-top: 1px solid var(--color-rule); }
+  }
+</style>

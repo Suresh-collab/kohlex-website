@@ -6,8 +6,9 @@ interface Props {
   title: string;        // shown as "<title> | Kohlex"; homepage passes the full title
   description: string;  // meta description, required on every page (audit K-09)
   fullTitle?: boolean;
+  minimal?: boolean;    // campaign pages: logo, phone and one call button; no menu, slim footer
 }
-const { title, description, fullTitle = false } = Astro.props;
+const { title, description, fullTitle = false, minimal = false } = Astro.props;
 const pageTitle = fullTitle ? title : `${title} | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const path = Astro.url.pathname;
@@ -43,6 +44,12 @@ const buildYear = new Date().getFullYear();
   <header class="site-header">
     <div class="wrap bar">
       <a class="logo" href="/" aria-label="Kohlex home">KOHLEX</a>
+      {minimal ? (
+        <div class="lp-bar">
+          <a class="lp-tel" href={`tel:${SITE.phoneTel}`}>{SITE.phoneDisplay}</a>
+          <a class="btn btn-red" href="#contact">Book a free call</a>
+        </div>
+      ) : (<>
       <nav class="main-nav" id="main-nav" aria-label="Main">
         {NAV.map((n) => (
           <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
@@ -63,6 +70,7 @@ const buildYear = new Date().getFullYear();
         </div>
       </div>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      </>)}
     </div>
   </header>
 
@@ -71,6 +79,7 @@ const buildYear = new Date().getFullYear();
   </main>
 
   <footer class="site-footer">
+    {!minimal && (
     <div class="wrap foot-grid">
       <div>
         <a class="logo logo-sm" href="/" aria-label="Kohlex home">KOHLEX</a>
@@ -101,9 +110,10 @@ const buildYear = new Date().getFullYear();
         </ul>
       </div>
     </div>
-    <div class="wrap foot-base">
+    )}
+    <div class:list={['wrap foot-base', { 'foot-base-only': minimal }]}>
       <span>© <span data-year>{buildYear}</span> Kohlex</span>
-      <a class="staff" href="/internal/">Staff tools</a>
+      {minimal ? <a class="staff" href="/privacy/">Privacy policy</a> : <a class="staff" href="/internal/">Staff tools</a>}
     </div>
   </footer>
 
@@ -203,9 +213,16 @@ const buildYear = new Date().getFullYear();
   .foot-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
   .foot-grid a { color: var(--color-muted); text-decoration: none; }
   .foot-grid a:hover { color: var(--color-navy); text-decoration: underline; }
+  /* The two rules above would turn the logo's white lettering grey (navy on hover) on its red square. */
+  .foot-grid a.logo, .foot-grid a.logo:hover { color: #fff; text-decoration: none; }
   .foot-grid p { margin: 12px 0 0; }
   .foot-base { padding-block: 32px 56px; margin-top: 40px; border-top: 1px solid var(--color-rule); font-size: 15px;
                display: flex; justify-content: space-between; gap: 16px; }
+  .foot-base-only { margin-top: 0; border-top: 0; padding-top: 0; }
+  .lp-bar { margin-left: auto; display: flex; align-items: center; gap: 24px; }
+  .lp-tel { font-weight: 700; color: var(--color-navy); text-decoration: none; }
+  .lp-tel:hover { text-decoration: underline; }
+  @media (max-width: 520px) { .lp-tel { display: none; } }
   .staff { color: var(--color-muted); text-decoration: none; }
   .staff:hover { color: var(--color-navy); text-decoration: underline; }
 
