@@ -167,7 +167,11 @@ const seconds = set.length * 5;
   /* ---- carousel (projects, case studies) ---- */
   .carousel { --edge: max(28px, calc((100vw - 1160px) / 2 + 28px)); }
   .cards { list-style: none; margin: 0; display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory;
-           padding: 4px var(--edge) 8px; scroll-padding-inline: var(--edge); scrollbar-width: none; outline-offset: -4px; }
+           padding: 4px var(--edge) 8px; scroll-padding-inline: var(--edge); scrollbar-width: none; outline-offset: -4px;
+           /* Cards snap to the page margin, so the card already passed sits in the left gutter, cut through
+              its caption. Fade that gutter out; the next card still peeks in on the right. */
+           -webkit-mask-image: linear-gradient(90deg, transparent calc(var(--edge) - 16px), #000 calc(var(--edge) - 4px));
+                   mask-image: linear-gradient(90deg, transparent calc(var(--edge) - 16px), #000 calc(var(--edge) - 4px)); }
   .cards::-webkit-scrollbar { display: none; }
   .cards li { flex: none; width: min(760px, 84vw); scroll-snap-align: start; }
   .cards a, .cards li > div { display: block; text-decoration: none; color: var(--color-ink); }

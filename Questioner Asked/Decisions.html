@@ -56,6 +56,77 @@
 <!-- ============ NEWEST FIRST ============ -->
 
 <section class="session">
+  <h2>Home page as landing page <span>15 December 2026</span></h2>
+  <p class="note">User asked whether the demo site has a landing page. Finding: the home page is the landing page; there is no separate campaign landing page. Six suggestions were given (proof strip, anonymised quotes, engagement model, FAQ, Recent work carousel cut-off, campaign page).</p>
+
+  <div class="card">
+    <p class="q">Fix the carousel cut-off (item 5) now (my pick)? And do you want a separate campaign landing page (item 6), or should it wait until you know whether ads will run?</p>
+    <ul class="opts">
+      <li class="chosen"><b>Fix the carousel now; campaign page waits</b> &mdash; User&rsquo;s words: &ldquo;fix the carousel now, campaign page can wait&rdquo;.</li>
+      <li>Build a campaign landing page now.</li>
+      <li>Leave the carousel as it is.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="q">Commit just the carousel fix plus the decision-log entry and deploy it to kohlex-demo.vercel.app?</p>
+    <ul class="opts">
+      <li class="chosen"><b>Commit and push</b> &mdash; User&rsquo;s words: &ldquo;yes commit and push it&rdquo;. Committed PhotoStrip.astro and Decisions.html (all pending log entries, no secrets), pushed new-site-demo, deployed by CLI from a clean checkout so the unfinished CV-upload work stays out.</li>
+      <li>Keep it local for now.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="session">
+  <h2>Structural design page text <span>15 December 2026</span></h2>
+  <p class="note">User asked to replace the Structural design page text on kohlex-demo.vercel.app/services/structural-design/ with their own four paragraphs and the tagline &ldquo;Engineering Excellence for Transmission, Distribution, and Substation Infrastructure.&rdquo; Paragraph 1 became the lede, the tagline sits under it, paragraphs 2&ndash;4 are a new section below the header.</p>
+
+  <div class="card">
+    <p class="q">Free up space on C: so I can build, check the page and push it. Also: rewrite the &ldquo;What you get&rdquo; and &ldquo;Typical work&rdquo; lists to match the new text (my pick: yes)?</p>
+    <ul class="opts">
+      <li class="chosen"><b>Push it and update the lists</b> &mdash; User&rsquo;s words: &ldquo;yes push it and update the lists&rdquo;. Lists rewritten from the user&rsquo;s own text (capabilities, standards, structure types); telecom and small-cell poles dropped. Deployed without the unfinished CV-upload work in the working tree.</li>
+      <li>Leave the lists as they are.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="session">
+  <h2>CV file upload on the Careers form <span>14 December 2026</span></h2>
+  <p class="note">User asked: &ldquo;The user should be able to attach the resume, through the portal&rdquo;, then &ldquo;I meant here&rdquo; with a screenshot of the application form on kohlex-demo.vercel.app/careers/. This reverses question 5 of 9 December 2026 (link or email was enough).</p>
+
+  <div class="card">
+    <p class="q">Careers form on kohlex-demo.vercel.app: to let applicants attach a CV file, the email has to come from somewhere that accepts files. Web3Forms free (what we use now) does not. Which route?</p>
+    <ul class="opts">
+      <li>Web3Forms Pro (Claude&rsquo;s pick) &mdash; About $149/year (check their pricing page). Smallest change: a file picker (PDF/DOC/DOCX, max 5 MB) and the CV arrives as an attachment in ku3@kohlex.com. Buy Pro on the same account; the key stays the same.</li>
+      <li class="chosen"><b>Free: Vercel function + Resend</b> &mdash; No fee. A small server function on the Vercel site emails the CV through Resend (free up to 3,000 emails/month). User makes a Resend account and gives an API key. More code and one more service to look after; file limit about 4 MB.</li>
+      <li>Keep the link for now &mdash; No change. Applicants paste a Drive/OneDrive link or email the CV.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="session">
+  <h2>Hosting the demo site on Vercel <span>14 December 2026</span></h2>
+  <p class="note">Asked after checking new-site/web builds (26 static pages) and finding the Vercel CLI logged out on this machine. Result: deployed by CLI to project ku3-5228/kohlex-demo, live at https://kohlex-demo.vercel.app.</p>
+
+  <div class="card">
+    <p class="q">2. Approve the login code QSRM-LWGL as ku3-5228. Should the link be open to anyone who has it (my pick) or locked behind a Vercel login?</p>
+    <ul class="opts">
+      <li class="chosen"><b>Open to anyone with the link (default taken)</b> &mdash; User&rsquo;s words: &ldquo;Done&rdquo; (with screenshots of the device approval as ku3-5228 / ku3@kohlex.com). Visibility was not answered directly, so the stated default was used; pages carry noindex.</li>
+      <li>Locked behind Vercel login.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="q">1. A (import the GitHub repo in Vercel, auto-redeploys on push; my pick) or B (deploy from this machine with the CLI, after you run <code>npx vercel login</code>)? And should the demo URL be open to anyone with the link, or locked behind Vercel login?</p>
+    <ul class="opts">
+      <li>A &mdash; Import <code>Suresh-collab/kohlex-website</code> at vercel.com/new, Root Directory <code>new-site/web</code>, add <code>PUBLIC_WEB3FORMS_KEY</code>, Production Branch <code>new-site-demo</code>.</li>
+      <li>B &mdash; Log the CLI in, then Claude links, sets the env var and deploys from this machine.</li>
+      <li class="chosen"><b>Other</b> &mdash; User&rsquo;s words: &ldquo;This time I want tohost on different account : https://vercel.com/ku3-5228&rdquo;. Route and public/locked not yet chosen; Claude started a CLI login so it can be signed in to ku3-5228.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="session">
   <h2>Web3Forms access key for the demo forms <span>14 December 2026</span></h2>
   <p class="note">Two questions asked during Web3Forms setup. The key now sits in new-site/web/.env (git-ignored). A test from the contact form arrived in ku3@kohlex.com.</p>
 
