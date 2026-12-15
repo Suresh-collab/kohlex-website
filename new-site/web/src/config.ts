@@ -39,6 +39,8 @@ export type Service = {
   name: string;
   short: string;
   lede: string;
+  tagline?: string;
+  body?: string[];
   deliver: string[];
   examples: string[];
   drawing?: { img: string; alt: string; caption: string; width: number; height: number };
@@ -125,19 +127,29 @@ export const SERVICES: Service[] = [
     slug: 'structural-design',
     name: 'Structural design',
     short: 'Steel poles, towers and frames: analysis, specification, 3D models and a manufacturing drawing for every structure.',
-    lede: 'We design the structures that carry the load, including steel poles and towers for utility and telecom networks. Our structural engineers analyse each structure against the requirement and write its specification. Our mechanical engineers then model it in 3D from that analysis and produce a manufacturing drawing for every pole and structure.',
+    // Lede, tagline and body replaced 15 December 2026 with the user's own text.
+    lede: 'Our Structural Design Engineering team specializes in the analysis, design, and optimization of steel utility structures for Transmission, Distribution, and Substation applications. We deliver safe, reliable, code-compliant, high-quality, and cost-effective solutions that meet customer requirements while maximizing structural efficiency.',
+    tagline: 'Engineering Excellence for Transmission, Distribution, and Substation Infrastructure.',
+    body: [
+      'Our capabilities include project specification review, load analysis, structural modelling using PLS-POLE, design optimization, connection and weld design, engineering calculations, weight estimation, and design report preparation. We also provide QA/QC engineering reviews of design packages, fabrication drawings, installation drawings, connection details, and Bills of Materials (BOMs) to ensure compliance with project requirements, industry standards, and design intent.',
+      'We design a wide range of utility structures, including Transmission and Distribution Poles, Steel Monopoles (with and without arms), Switch Poles, Riser Poles, H-Frames, A-Frames, Multi-Bay H-Frame and A-Frame Structures, Joint-Use Poles, Substation Structures, and Substation Switch Frames. Our custom utility structure designs, ranging up to 500 kV, are developed in accordance with ASCE/SEI 48-19, ASCE/SEI 7, and IEEE/NESC C2 standards. Additionally, our Wood Pole Equivalent (WPE) designs, ranging from Class C1-C3 and Class H1-H12, are engineered in compliance with ANSI and RUS 1724E-214 specifications.',
+      'Our key strength lies in combining technical expertise, rigorous quality control, and on-time project delivery to provide simple, practical, and innovative solutions to complex engineering challenges. By maintaining a strong focus on safety, constructability, reliability, and performance, we consistently deliver high-quality engineering solutions that exceed customer expectations and contribute to successful project execution.',
+    ],
     deliver: [
-      'Structural analysis of each pole or structure against the load requirement',
-      'A specification for every structure, taken from the analysis',
-      '3D models built from the analysis results',
-      'A manufacturing drawing for each pole and structure, with weld and bolt details',
-      'Drawing packages revised as the design changes',
+      'Project specification review and load analysis',
+      'Structural modelling in PLS-POLE and design optimization',
+      'Connection and weld design, with engineering calculations',
+      'Weight estimates and a design report for every structure',
+      'QA/QC reviews of design packages, fabrication and installation drawings, connection details and BOMs',
+      'Designs up to 500 kV to ASCE/SEI 48-19, ASCE/SEI 7 and IEEE/NESC C2',
     ],
     examples: [
-      'Steel distribution and transmission poles',
-      'Telecom monopoles and towers',
-      'Small-cell and antenna-supporting poles',
-      'Equipment frames and custom steel structures',
+      'Transmission and distribution poles',
+      'Steel monopoles, with and without arms',
+      'Switch poles, riser poles and joint-use poles',
+      'H-frames, A-frames and multi-bay structures',
+      'Substation structures and switch frames',
+      'Wood Pole Equivalent (WPE) poles, Class C1-C3 and H1-H12, to ANSI and RUS 1724E-214',
     ],
   },
 ];
