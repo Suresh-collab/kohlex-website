@@ -1,0 +1,66 @@
+---
+// Layout from the user's reference page, 17 December 2026: photo cards for the
+// executive team, each linking to a bio page, then a text-only list for the board.
+// People are Markdown files in src/content/leaders/ (see the README there).
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ContactBlock from '../../components/ContactBlock.astro';
+import LeaderPhoto from '../../components/LeaderPhoto.astro';
+import Ph from '../../components/Ph.astro';
+import { getLeaders } from '../../lib/leaders';
+
+const people = await getLeaders();
+if (!people.length) return Astro.redirect('/about/');
+const team = people.filter((p) => p.data.group === 'executive');
+const board = people.filter((p) => p.data.group === 'board');
+const sample = people.some((p) => p.data.sample);
+---
+<Base title="Leadership" description="The people who lead Kohlex in Aliso Viejo, California and at the Kohlex India Design Center in Hyderabad.">
+  <PageHead title="Meet our leadership team" lede="The people who run Kohlex, in Southern California and at the Kohlex India Design Center in Hyderabad." crumb={{ href: '/about/', label: 'About' }} />
+
+  <section class="section">
+    <div class="wrap">
+      {sample && <p class="sample">Layout preview: highlighted names and details are placeholders for Kohlex to fill in before launch.</p>}
+      <ul class="people">
+        {team.map((p) => (
+          <li>
+            <a href={`/leadership/${p.id}/`}>
+              <LeaderPhoto photo={p.data.photo} alt="" />
+              <h2><Ph text={p.data.name} /></h2>
+              <p><Ph text={p.data.title} /></p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {board.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2 class="section-title">Board members</h2>
+        <ul class="board">
+          {board.map((p) => <li><h3><Ph text={p.data.name} /></h3><p><Ph text={p.data.title} /></p></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <ContactBlock />
+</Base>
+
+<style>
+  .sample { padding: 12px 16px; border-radius: 8px; background: #FFF3C4; color: #6B5300; font-size: 16px; margin: 0 0 32px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  .people { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 28px; }
+  .people a { display: block; text-decoration: none; color: inherit; }
+  .people h2 { font-size: 21px; line-height: 1.25; margin: 16px 0 10px; padding-bottom: 10px; border-bottom: 2px solid var(--color-red); }
+  .people p { margin: 0; font-size: 16px; line-height: 1.4; color: var(--color-muted); }
+  .people a:hover h2, .people a:focus-visible h2 { text-decoration: underline; }
+  .board { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: 24px; }
+  .board li { border-top: 1px solid var(--color-rule); padding: 20px 0; }
+  .board h3 { font-size: 20px; margin: 0 0 4px; }
+  .board p { margin: 0; color: var(--color-muted); font-size: 17px; }
+  @media (max-width: 1000px) { .people { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 720px) { .people { grid-template-columns: 1fr 1fr; gap: 32px 16px; } .board { grid-template-columns: 1fr; } }
+</style>

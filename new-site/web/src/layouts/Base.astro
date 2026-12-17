@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { SITE, NAV, SERVICES } from '../config';
+import { getLeaders } from '../lib/leaders';
 
 interface Props {
   title: string;        // shown as "<title> | Kohlex"; homepage passes the full title
@@ -12,6 +13,7 @@ const { title, description, fullTitle = false, minimal = false } = Astro.props;
 const pageTitle = fullTitle ? title : `${title} | ${SITE.name}`;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const path = Astro.url.pathname;
+const hasLeaders = (await getLeaders()).length > 0;
 const buildYear = new Date().getFullYear();
 ---
 <!doctype html>
@@ -94,6 +96,7 @@ const buildYear = new Date().getFullYear();
         <h2>Company</h2>
         <ul>
           <li><a href="/about/">About</a></li>
+          {hasLeaders && <li><a href="/leadership/">Leadership</a></li>}
           <li><a href="/work/">Work</a></li>
           <li><a href="/how-it-works/">How it works</a></li>
           <li><a href="/capabilities/">Capability statement</a></li>

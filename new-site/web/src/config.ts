@@ -353,6 +353,41 @@ export const TEAM = {
   ],
 };
 
+// Company history for the About page timeline, oldest first. 2015 onwards comes from Kohlex's own
+// customer records (17 December 2026), told by industry. Never add a customer name, or a detail
+// that would identify one.
+// An entry with a [[placeholder]] in it is hidden once SITE.draft is false.
+export const MILESTONES: { year: string; title: string; text: string }[] = [
+  { year: '2006', title: 'Kohlex begins', text: 'We start out in product design and engineering.' },
+  { year: '2015', title: 'HVAC and telecom', text: 'Commercial air conditioning, work that still runs today, plus telecom towers and equipment enclosures.' },
+  { year: '2016–17', title: 'Signage and safety', text: 'Commercial signage, then fall protection, building access equipment and fire trucks.' },
+  { year: '2018', title: 'Industrial manufacturing', text: 'Paint booths and ovens, recycling and sorting equipment, automotive parts and medical devices.' },
+  { year: '2019–20', title: 'Energy and heat', text: 'Energy research equipment, industrial furnaces, heat pumps and climate control.' },
+  { year: '2021', title: 'Utility and telecom structures', text: 'Transmission poles and monopoles, cranes and trench shoring, food processing equipment.' },
+  { year: '2022–23', title: 'Aerospace, machinery, vehicles', text: 'Aerospace and defense equipment, paper mill machinery, electrical equipment and truck bodies.' },
+  { year: 'Today', title: 'Five disciplines, two countries', text: 'US management in Aliso Viejo, engineers in Hyderabad, and ongoing work in six industries.' },
+];
+
+// Industries served, from the same records. `since` (YYYY-MM) is the start of unbroken work in an
+// industry that is still active; the page works out the years. Leave it off for past experience.
+// customers: the kind of company, never a name. services: the service pages that list the industry;
+// poles, furnaces, booths, lifting and HVAC match our case studies, the rest are for Kohlex to confirm.
+// It describes the industry, so never set it to expose one customer's contract dates in words.
+export const INDUSTRIES: { img: string; name: string; text: string; since?: string; customers: string; services: string[] }[] = [
+  { img: 'hvac', name: 'HVAC and climate control', since: '2015-09', text: 'Commercial air conditioners, heat pumps, misting and humidity control.', customers: 'Makers of commercial air conditioners, heat pumps and misting systems', services: ['mechanical-engineering', 'electrical-engineering'] },
+  { img: 'industrial-manufacturing', name: 'Industrial manufacturing', since: '2018-10', text: 'Paint booths, powder coating booths, curing ovens and furnaces.', customers: 'Makers of paint booths, curing ovens and industrial furnaces', services: ['mechanical-engineering', 'hydraulic-pneumatic-systems'] },
+  { img: 'material-handling', name: 'Material handling and recycling', since: '2018-04', text: 'Sorting and conveying systems, cranes, lifting equipment and trench shoring.', customers: 'Makers of sorting systems, cranes, lifting equipment and trench shoring', services: ['mechanical-engineering', 'hydraulic-pneumatic-systems'] },
+  { img: 'telecom-utility', name: 'Telecom and utility infrastructure', since: '2021-05', text: 'Transmission and distribution poles, monopoles, towers and equipment enclosures.', customers: 'Engineering firms and makers of poles, towers and equipment enclosures', services: ['structural-design', 'mechanical-engineering'] },
+  { img: 'machinery', name: 'Machinery and fabrication', since: '2023-03', text: 'Paper and steel mill equipment, welded frames and metal enclosures.', customers: 'Mill equipment suppliers and metal fabricators', services: ['mechanical-engineering'] },
+  { img: 'vehicles', name: 'Vehicles and transportation', since: '2023-02', text: 'Truck bodies, fire trucks, rubber track systems and automotive parts.', customers: 'Makers of truck bodies, fire trucks and track systems', services: ['mechanical-engineering'] },
+  { img: 'energy', name: 'Energy and power', text: 'Switchgear, capacitor banks, process control and energy research equipment.', customers: 'Makers of switchgear, capacitor banks and process controls', services: ['electrical-engineering', 'mechanical-engineering'] },
+  { img: 'aerospace', name: 'Aerospace and defense', text: 'Aircraft and ground support equipment.', customers: 'Aerospace and defense equipment makers', services: ['mechanical-engineering'] },
+  { img: 'food', name: 'Food processing', text: 'Processing lines and kitchen automation.', customers: 'Makers of food processing and kitchen automation equipment', services: ['mechanical-engineering'] },
+  { img: 'medical', name: 'Medical devices', text: 'Surgical devices and diagnostic equipment.', customers: 'Medical device makers', services: ['mechanical-engineering', 'industrial-design'] },
+  { img: 'safety-access', name: 'Safety and building access', text: 'Fall protection, rigging and facade access systems.', customers: 'Makers of fall protection and facade access equipment', services: ['mechanical-engineering', 'structural-design'] },
+  { img: 'signage', name: 'Signage and displays', text: 'Commercial signs, retail fixtures and displays.', customers: 'Sign makers and retail fixture companies', services: ['industrial-design', 'structural-design'] },
+];
+
 // Live site: how-it-works steps 1-3.
 export const STEPS = [
   { title: 'Video call and NDA', text: 'Meet our US management team on a video call. We sign a mutual NDA, then you tell us what you need.' },

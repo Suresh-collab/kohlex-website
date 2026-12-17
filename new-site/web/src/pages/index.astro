@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import BlueprintHero from '../components/BlueprintHero.astro';
 import PhotoStrip from '../components/PhotoStrip.astro';
 import ContactBlock from '../components/ContactBlock.astro';
+import Industries from '../components/Industries.astro';
 import ToolLogos from '../components/ToolLogos.astro';
 import { SERVICES, STEPS, TEAM } from '../config';
 
@@ -63,6 +64,8 @@ import { SERVICES, STEPS, TEAM } from '../config';
       </div>
     </div>
   </section>
+
+  <Industries compact />
 
   <PhotoStrip folder="projects" captions cases title="Recent work"
     intro="Furnaces, pneumatic circuits, lifting equipment, poles and HVAC units for US manufacturers, and what our engineers are working on now. We don't name our customers." />

@@ -20,4 +20,19 @@ const jobs = defineCollection({
   }),
 });
 
-export const collections = { jobs };
+// Leadership page: one Markdown file per person in src/content/leaders/ (see its README).
+const leaders = defineCollection({
+  loader: glob({ pattern: ['**/*.md', '!README.md'], base: './src/content/leaders' }),
+  schema: ({ image }) => z.object({
+    name: z.string(),
+    title: z.string(), // job title; for the board, one line on who they are
+    group: z.enum(['executive', 'board']),
+    order: z.number(), // lower first
+    photo: image().optional(),
+    location: z.string().optional(),
+    linkedin: z.string().url().optional(),
+    sample: z.boolean().default(false), // true = placeholder: shows on the local dev server only
+  }),
+});
+
+export const collections = { jobs, leaders };

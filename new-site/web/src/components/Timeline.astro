@@ -1,0 +1,48 @@
+---
+// Company history as a timeline. Entries come from MILESTONES in config.ts, oldest first.
+// Wide screens: one line with entries alternating above and below. Narrow: a vertical list.
+// Entries are evenly spaced (not to scale). Any entry still holding a [[placeholder]] is
+// dropped once SITE.draft is false, so a blank can't reach the launched site.
+import Ph from './Ph.astro';
+import { MILESTONES, SITE } from '../config';
+const pending = (m: { year: string; title: string; text: string }) => /\[\[/.test(m.year + m.title + m.text);
+const items = MILESTONES.filter((m) => SITE.draft || !pending(m));
+---
+<ol class="tl" style={`--n:${items.length + 1}`}>
+  {items.map((m, i) => (
+    <li class:list={{ below: i % 2 === 1, pending: pending(m) }} style={`--i:${i + 1}`}>
+      <span class="dot" aria-hidden="true"></span>
+      <div class="card">
+        <p class="year"><Ph text={m.year} /></p>
+        <h3><Ph text={m.title} /></h3>
+        <p class="text"><Ph text={m.text} /></p>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .tl { list-style: none; margin: 0; padding: 0; position: relative; }
+  .year { margin: 0; font: 700 26px/1.2 var(--font-serif); color: var(--color-red-dark); }
+  h3 { margin: 4px 0; font-size: 20px; line-height: 1.25; }
+  .text { margin: 0; font-size: 16px; line-height: 1.5; color: var(--color-muted); }
+  .dot { box-sizing: border-box; width: 18px; height: 18px; border-radius: 50%; background: var(--color-navy); border: 3px solid var(--color-navy); z-index: 1; }
+  .pending .dot { background: #fff; border-style: dashed; }
+
+  /* narrow: vertical line on the left */
+  li { position: relative; display: grid; grid-template-columns: 18px 1fr; gap: 20px; padding-bottom: 32px; }
+  li:last-child { padding-bottom: 0; }
+  li .dot { margin-top: 7px; }
+  li:not(:last-child)::before { content: ""; position: absolute; left: 8px; top: 16px; bottom: -16px; width: 2px; background: var(--color-navy); }
+
+  /* wide: each entry spans two columns, so neighbours alternate sides without colliding */
+  @media (min-width: 1000px) {
+    .tl { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); grid-template-rows: 1fr 18px 1fr; }
+    .tl::before { content: ""; grid-row: 2; grid-column: 1 / -1; align-self: center; height: 2px; background: var(--color-navy); }
+    li, li:last-child { display: contents; }
+    li:not(:last-child)::before { content: none; }
+    li .dot { grid-row: 2; grid-column: var(--i); margin: 0; }
+    .card { grid-row: 1; grid-column: var(--i) / span 2; align-self: end; margin-left: 8px; padding: 0 20px 28px 18px; border-left: 2px solid var(--color-rule); }
+    .below .card { grid-row: 3; align-self: start; padding: 28px 20px 0 18px; }
+  }
+</style>

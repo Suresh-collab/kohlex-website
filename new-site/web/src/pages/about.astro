@@ -5,7 +5,11 @@ import ContactBlock from '../components/ContactBlock.astro';
 import ToolLogos from '../components/ToolLogos.astro';
 import PhotoStrip from '../components/PhotoStrip.astro';
 import VideoEmbed from '../components/VideoEmbed.astro';
+import Timeline from '../components/Timeline.astro';
+import { getLeaders } from '../lib/leaders';
 import { LOCATIONS, TESTIMONIALS, TEAM } from '../config';
+
+const hasLeaders = (await getLeaders()).length > 0;
 ---
 <Base title="About" description="Kohlex is a product design and engineering company with US management in Aliso Viejo, California and engineers at the Kohlex India Design Center in Hyderabad.">
   <PageHead title="About Kohlex" lede="We are a product design and engineering company. Our management team is in Southern California; our engineers work from the Kohlex India Design Center in Hyderabad, one of India's engineering hubs." />
@@ -17,6 +21,27 @@ import { LOCATIONS, TESTIMONIALS, TEAM } from '../config';
       <h2>How we work</h2>
       <p>We say what we mean and take responsibility for what we deliver. Our engineers are dedicated to one customer, so they learn your products, your standards and your people, and they get better at your work the longer they do it.</p>
       <p>We talk to you over HD video and share live 3D models over secure connections, so reviews feel like being in the same room.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="history">
+    <div class="wrap">
+      <h2 class="section-title" id="history">A brief history of our journey</h2>
+      <p class="intro">How Kohlex got from its start in 2006 to where it is today, told by the industries we have worked in. We don't name our customers.</p>
+      <Timeline />
+      <p class="ind-link"><a href="/services/#industries">See all the industries we serve &rarr;</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 class="section-title">Our commitment to excellence</h2>
+      <div class="commit">
+        <div><h3>Engineers who know your work</h3><p>Each engineer is dedicated to one customer, so quality goes up the longer they work with you.</p></div>
+        <div><h3>Certified people</h3><p>Most of our engineers are Certified SolidWorks Professionals, and most of the team holds the PMP.</p></div>
+        <div><h3>Your IP stays yours</h3><p>We sign a mutual NDA before you share anything, and all IP and patents belong to you.</p></div>
+      </div>
+      {hasLeaders && <p class="lead-link"><a class="btn btn-quiet" href="/leadership/">Meet our leadership team</a></p>}
     </div>
   </section>
 
@@ -83,6 +108,12 @@ import { LOCATIONS, TESTIMONIALS, TEAM } from '../config';
 </Base>
 
 <style>
+  .commit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 28px; }
+  .commit h3 { font-size: 22px; margin: 0 0 6px; }
+  .commit p { margin: 0; color: var(--color-muted); }
+  .ind-link { margin: 36px 0 0; font-weight: 600; }
+  .lead-link { margin: 36px 0 0; }
+  @media (max-width: 800px) { .commit { grid-template-columns: 1fr; } }
   .certs { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 40px; }
   .cert { border-left: 3px solid var(--color-navy); padding-left: 20px; }
   .cert b { display: block; font: 700 34px/1.1 var(--font-serif); color: var(--color-navy); }

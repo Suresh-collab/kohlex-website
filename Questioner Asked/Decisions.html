@@ -56,6 +56,43 @@
 <!-- ============ NEWEST FIRST ============ -->
 
 <section class="session">
+  <h2>Company history, industries and leadership <span>17 December 2026</span></h2>
+  <p class="note">Asked after the About page timeline and the /leadership/ page were built with placeholders. Still unanswered from the same message: who is on the leadership page, whether there is a board to show, the year the Hyderabad center opened, and whether to deploy now or wait.</p>
+
+  <div class="card">
+    <p class="q">Is the table of industries per service right? Tell me any industry to add or remove. (Mechanical: all except signage. Hydraulic and pneumatic: industrial manufacturing, material handling. Electrical: HVAC, energy. Structural: telecom and utility, safety and access, signage. Industrial design: medical, signage.)</p>
+    <ul class="opts">
+      <li class="chosen"><b>The table is right</b> &mdash; User&rsquo;s words: &ldquo;the table is right, commit and deploy to the demo site&rdquo;.</li>
+      <li>Add or remove industries.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="q">Should I commit and deploy to the demo site once you&rsquo;ve confirmed the table and the &ldquo;more than 50 companies since 2015&rdquo; line? I&rsquo;d leave the leadership page out until you send the real names.</p>
+    <ul class="opts">
+      <li class="chosen"><b>Commit and deploy</b> &mdash; Same message. The company count was not answered separately, so it went out as shown. Leadership placeholders show on the local dev server only. Deployed by CLI from a clean checkout, with the CV-upload work left out. Not pushed to GitHub, because the repository is public and a push was not asked for.</li>
+      <li>Wait.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <p class="q">Where should the industry photos go? (Not asked; the user&rsquo;s correction after seeing photos on the About page timeline. Reverses that part of the entry below.)</p>
+    <ul class="opts">
+      <li class="chosen"><b>On the Services page, not the timeline</b> &mdash; User&rsquo;s words: &ldquo;I am not looking for images on Journey page, I am looking to move them to the services page&rdquo; and &ldquo;Also see how we can update the services sheet accordingly with the type of clients we have served till now&rdquo;.</li>
+    </ul>
+    <p class="note">How it was applied: timeline is text only; the 12 photo cards moved from Work to Services; each service page lists the types of customers, and the capability statement lists the industries.</p>
+  </div>
+
+  <div class="card">
+    <p class="q">History: what year did the Hyderabad center open, and which 2&ndash;4 other milestones do you want, with years?</p>
+    <ul class="opts">
+      <li class="chosen"><b>Tell the history by industry, from the customer records, with no customer names</b> &mdash; User&rsquo;s words: &ldquo;Without revealing the client&rsquo;s name at any place. And the duration of each client, etc. I want you to use this Excel sheet along with the other LLM shared data. I want you to use this to update the timeline for Kohlex. [&hellip;] So like you can say telecom services infrastructure from last five years. Industrial manufacturing as we served [customer name left out] from last seven years, etc. So use that industrial industries rather than the client name. [&hellip;] And also try to see if we can put these images what is displayed in other LLM because I feel this is more attractive when we are talking about the industries kind of thing. So build the portfolio of the Kohlex accordingly&rdquo;.</li>
+    </ul>
+    <p class="note">How it was applied: timeline and 12 industry cards built from the records. Years come from the records, so industrial manufacturing reads 2018 / 8+ years rather than seven. The images in the shared chat belong to other companies, so public-domain photos were used instead.</p>
+  </div>
+</section>
+
+<section class="session">
   <h2>Campaign landing page and footer logo <span>15 December 2026</span></h2>
   <p class="note">User&rsquo;s words: &ldquo;fix the footer logo text too and Add the campaign page&rdquo;. This reverses the earlier same-day decision that the campaign page could wait (kept below). Footer logo cause: the footer link colour rule overrode the logo&rsquo;s white text, giving grey on red.</p>
 

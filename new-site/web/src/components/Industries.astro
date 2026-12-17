@@ -1,0 +1,52 @@
+---
+// Industries served, as photo cards. Content: INDUSTRIES in config.ts; photos: src/assets/industries/.
+// compact = home page: the long-running industries only, with a link to the full set on Services.
+import { Image } from 'astro:assets';
+import { industryPhoto } from '../lib/industries';
+import { INDUSTRIES } from '../config';
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const items = compact ? INDUSTRIES.filter((x) => x.since) : INDUSTRIES;
+const now = new Date();
+const years = (since: string) => {
+  const [y, m] = since.split('-').map(Number);
+  return now.getFullYear() - y - (now.getMonth() + 1 < m ? 1 : 0);
+};
+---
+<section class="section" aria-labelledby="industries">
+  <div class="wrap">
+    <h2 class="section-title" id="industries">Industries we serve</h2>
+    <p class="intro">Since 2015 our engineers have worked for more than 50 companies. We don't name them, but these are the industries they work in.</p>
+    <ul class="ind">
+      {items.map((x) => (
+        <li>
+          <Image src={industryPhoto(x.img)} alt="" width={720} height={480} loading="lazy" />
+          <div class="body">
+            {x.since && <p class="yrs">Since {x.since.slice(0, 4)} · {years(x.since)}+ years</p>}
+            <h3>{x.name}</h3>
+            <p>{x.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="foot">{compact && <a href="/services/#industries">See all {INDUSTRIES.length} industries &rarr;</a>}<span>Photos illustrate the industry; they are not customer projects.</span></p>
+  </div>
+</section>
+
+<style>
+  .ind { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  li { position: relative; overflow: hidden; border-radius: 8px; min-height: 330px; display: flex; align-items: flex-end; background: var(--color-navy); }
+  img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
+  li::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13, 31, 50, 0) 25%, rgba(13, 31, 50, .78) 62%, rgba(13, 31, 50, .95) 100%); }
+  .body { position: relative; z-index: 1; padding: 22px; color: #fff; }
+  .yrs { display: inline-block; margin: 0 0 10px; padding: 4px 10px; border-radius: 4px; background: var(--color-red-dark); font-weight: 700; font-size: 14px; line-height: 1.4; }
+  h3 { margin: 0 0 4px; color: #fff; font-size: 23px; line-height: 1.2; }
+  .body > p:last-child { margin: 0; font-size: 16px; line-height: 1.45; color: #E3EBF2; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin: 20px 0 0; }
+  .foot a { font-weight: 600; }
+  .foot span { font-size: 15px; color: var(--color-muted); }
+  @media (hover: hover) { li:hover img { transform: scale(1.04); } }
+  @media (prefers-reduced-motion: reduce) { img { transition: none; } li:hover img { transform: none; } }
+  @media (max-width: 900px) { .ind { grid-template-columns: 1fr 1fr; gap: 16px; } }
+  @media (max-width: 600px) { .ind { grid-template-columns: 1fr; } li { min-height: 240px; } }
+</style>

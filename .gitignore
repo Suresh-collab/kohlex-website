@@ -1,2 +1,7 @@
 .remember/
 .gstack/
+
+# customer records and files: never commit
+/Business History.xlsx
+/Customer and Project Data/
+/Input Data/

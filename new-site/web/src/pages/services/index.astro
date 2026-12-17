@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import ContactBlock from '../../components/ContactBlock.astro';
+import Industries from '../../components/Industries.astro';
 import { SERVICES } from '../../config';
 ---
 <Base title="Services" description="Industrial design, mechanical engineering, hydraulic and pneumatic systems, electrical engineering and structural design from dedicated Kohlex engineers. You own all IP.">
@@ -18,6 +19,8 @@ import { SERVICES } from '../../config';
       ))}
     </div>
   </section>
+
+  <Industries />
 
   <section class="section">
     <div class="wrap models">

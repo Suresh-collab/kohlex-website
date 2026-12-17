@@ -1,0 +1,9 @@
+---
+// Text with [[double bracket]] placeholders shown highlighted, as on the careers and staff pages.
+interface Props { text: string }
+const parts = Astro.props.text.split(/(\[\[[^\]]+\]\])/).filter(Boolean);
+---
+{parts.map((p) => (p.startsWith('[[') ? <mark>{p.slice(2, -2)}</mark> : p))}
+<style>
+  mark { background: #FFF3C4; color: #6B5300; padding: 0 3px; border-radius: 3px; }
+</style>
