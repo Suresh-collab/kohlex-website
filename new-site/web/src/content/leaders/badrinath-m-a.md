@@ -4,6 +4,7 @@ title: "Vice President, Operations & Engineering"
 group: executive
 order: 30
 location: "Hyderabad, India"
+email: "badrinath.apoorvakumar@kohlex.com"
 mobile: "+91.889.720.0052"
 address:
   - "Kohlex India Design Center Pvt Ltd"
