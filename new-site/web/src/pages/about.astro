@@ -8,6 +8,7 @@ import VideoEmbed from '../components/VideoEmbed.astro';
 import Timeline from '../components/Timeline.astro';
 import { getLeaders } from '../lib/leaders';
 import { LOCATIONS, TESTIMONIALS, TEAM } from '../config';
+import { mapEmbed, mapOpen } from '../lib/maps';
 
 const hasLeaders = (await getLeaders()).length > 0;
 ---
@@ -82,6 +83,9 @@ const hasLeaders = (await getLeaders()).length > 0;
             <p class="what">{l.name}</p>
             <address>{l.lines.map((x) => <>{x}<br /></>)}</address>
             <p class="note">{l.note}</p>
+            <iframe class="map" src={mapEmbed(l.mapQuery)} title={`Map of the Kohlex office in ${l.place}`}
+                    loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <a class="dir" href={mapOpen(l.mapQuery)} target="_blank" rel="noopener noreferrer">Open in Google Maps <span aria-hidden="true">↗</span></a>
           </div>
         ))}
       </div>
@@ -125,6 +129,8 @@ const hasLeaders = (await getLeaders()).length > 0;
   .what { margin: 0 0 14px; font-weight: 700; color: var(--color-muted); }
   address { font-style: normal; }
   .note { margin: 14px 0 0; color: var(--color-muted); font-size: 17px; }
+  .map { display: block; width: 100%; height: 280px; margin-top: 20px; border: 1px solid var(--color-rule); border-radius: 8px; }
+  .dir { display: inline-block; margin-top: 10px; font-weight: 700; }
   .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
   figure { margin: 0; border-left: 3px solid var(--color-red); padding-left: 20px; }
   blockquote { margin: 0 0 16px; font: 500 20px/1.45 var(--font-serif); color: var(--color-ink); }

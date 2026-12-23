@@ -1,7 +1,9 @@
 ---
-// Layout from the user's reference page, 17 December 2026: photo cards for the
-// executive team, each linking to a bio page, then a text-only list for the board.
+// Leadership team. Layout from the user's reference, rayusradiology.com/expertise/leadership/
+// (23 December 2026): a grid of photo cards; a card opens that person's bio on the same page, and
+// /leadership/#name opens it directly. Replaces the separate bio pages of 17 December 2026.
 // People are Markdown files in src/content/leaders/ (see the README there).
+import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import ContactBlock from '../../components/ContactBlock.astro';
@@ -11,29 +13,59 @@ import { getLeaders } from '../../lib/leaders';
 
 const people = await getLeaders();
 if (!people.length) return Astro.redirect('/about/');
-const team = people.filter((p) => p.data.group === 'executive');
+const plain = (s: string) => s.replace(/\[\[|\]\]/g, '');
+const tel = (s: string) => `tel:${s.replace(/[^\d+]/g, '')}`;
+const team = await Promise.all(people.filter((p) => p.data.group === 'executive').map(async (p) => ({ ...p, Content: (await render(p)).Content })));
 const board = people.filter((p) => p.data.group === 'board');
 const sample = people.some((p) => p.data.sample);
+const gaps = people.some((p) => /\[\[/.test(p.data.name + p.data.title) || /<mark>/.test(p.body ?? ''));
 ---
-<Base title="Leadership" description="The people who lead Kohlex in Aliso Viejo, California and at the Kohlex India Design Center in Hyderabad.">
-  <PageHead title="Meet our leadership team" lede="The people who run Kohlex, in Southern California and at the Kohlex India Design Center in Hyderabad." crumb={{ href: '/about/', label: 'About' }} />
+<Base title="Leadership team" description="The people who lead Kohlex in Aliso Viejo, California and at the Kohlex India Design Center in Hyderabad.">
+  <PageHead title="Leadership team" lede="The people who run Kohlex, in Southern California and at the Kohlex India Design Center in Hyderabad." crumb={{ href: '/about/', label: 'Company' }} />
 
   <section class="section">
     <div class="wrap">
-      {sample && <p class="sample">Layout preview: highlighted names and details are placeholders for Kohlex to fill in before launch.</p>}
+      {(sample || gaps) && <p class="sample">Draft: highlighted titles and bios are for Kohlex to fill in before launch.</p>}
       <ul class="people">
         {team.map((p) => (
-          <li>
-            <a href={`/leadership/${p.id}/`}>
+          <li id={p.id}>
+            <a href={`#${p.id}`} data-open={p.id} aria-haspopup="dialog">
               <LeaderPhoto photo={p.data.photo} alt="" />
               <h2><Ph text={p.data.name} /></h2>
               <p><Ph text={p.data.title} /></p>
+              {p.data.location && <p class="loc">{p.data.location}</p>}
+              <span class="more">Read bio <span aria-hidden="true">&rarr;</span></span>
             </a>
           </li>
         ))}
       </ul>
     </div>
   </section>
+
+  {team.map(({ id, data: d, Content }) => (
+    <dialog class="bio" id={`bio-${id}`} aria-labelledby={`bio-${id}-h`}>
+      <button class="close" type="button" aria-label="Close" data-close>&times;</button>
+      <div class="bio-grid">
+        <div class="side">
+          <LeaderPhoto photo={d.photo} alt={plain(d.name)} />
+          {(d.email || d.mobile || d.office || d.address) && (
+            <dl class="contact">
+              {d.email && <><dt>Email</dt><dd><a href={`mailto:${d.email}`}>{d.email}</a></dd></>}
+              {d.mobile && <><dt>Mobile</dt><dd><a href={tel(d.mobile)}>{d.mobile}</a></dd></>}
+              {d.office && <><dt>Office</dt><dd><a href={tel(d.office)}>{d.office}</a></dd></>}
+              {d.address && <><dt>Address</dt><dd>{d.address.map((line, i) => <>{i > 0 && <br />}{line}</>)}</dd></>}
+            </dl>
+          )}
+          {d.linkedin && <p><a href={d.linkedin} target="_blank" rel="noopener">LinkedIn profile <span aria-hidden="true">&nearr;</span></a></p>}
+        </div>
+        <div class="text">
+          <h2 id={`bio-${id}-h`}><Ph text={d.name} /></h2>
+          <p class="role"><Ph text={d.title} /></p>
+          <div class="body"><Content /></div>
+        </div>
+      </div>
+    </dialog>
+  ))}
 
   {board.length > 0 && (
     <section class="section">
@@ -49,18 +81,71 @@ const sample = people.some((p) => p.data.sample);
   <ContactBlock />
 </Base>
 
+<script>
+  // A card opens its bio; the address bar shows /leadership/#name so the link can be shared.
+  const dlg = (id: string) => document.getElementById(`bio-${id}`) as HTMLDialogElement | null;
+  const show = (id: string) => { const d = dlg(id); if (d && !d.open) d.showModal(); };
+  document.querySelectorAll<HTMLAnchorElement>('[data-open]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    history.replaceState(null, '', `#${a.dataset.open}`);
+    show(a.dataset.open!);
+  }));
+  document.querySelectorAll<HTMLDialogElement>('dialog.bio').forEach((d) => {
+    d.querySelector('[data-close]')?.addEventListener('click', () => d.close());
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); }); // click on the dimmed backdrop
+    d.addEventListener('close', () => {
+      const id = d.id.slice(4);
+      history.replaceState(null, '', location.pathname);
+      document.querySelector<HTMLAnchorElement>(`[data-open="${id}"]`)?.focus();
+    });
+  });
+  const open = () => { const id = decodeURIComponent(location.hash.slice(1)); if (id) show(id); };
+  open();
+  window.addEventListener('hashchange', open);
+</script>
+
 <style>
   .sample { padding: 12px 16px; border-radius: 8px; background: #FFF3C4; color: #6B5300; font-size: 16px; margin: 0 0 32px; }
   ul { list-style: none; margin: 0; padding: 0; }
-  .people { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 28px; }
+  .people { display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px 28px; }
+  .people li { scroll-margin-top: 24px; }
   .people a { display: block; text-decoration: none; color: inherit; }
+  .people a :global(.frame) { transition: transform 0.2s, box-shadow 0.2s; }
+  .people a:hover :global(.frame), .people a:focus-visible :global(.frame) { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(22, 50, 79, 0.18); }
   .people h2 { font-size: 21px; line-height: 1.25; margin: 16px 0 10px; padding-bottom: 10px; border-bottom: 2px solid var(--color-red); }
   .people p { margin: 0; font-size: 16px; line-height: 1.4; color: var(--color-muted); }
-  .people a:hover h2, .people a:focus-visible h2 { text-decoration: underline; }
+  .people .loc { margin-top: 4px; font-size: 15px; }
+  .more { display: inline-block; margin-top: 12px; font-weight: 600; font-size: 15px; color: var(--color-navy); }
+  .people a:hover .more, .people a:focus-visible .more { text-decoration: underline; }
+
+  .bio { margin: auto; width: min(960px, calc(100vw - 32px)); max-height: calc(100vh - 48px); padding: 48px; border: 0; border-radius: 10px;
+         box-shadow: 0 24px 64px rgba(22, 50, 79, 0.3); color: var(--color-ink); }
+  .bio::backdrop { background: rgba(14, 30, 48, 0.6); }
+  .close { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent;
+           font-size: 30px; line-height: 1; color: var(--color-muted); cursor: pointer; }
+  .close:hover, .close:focus-visible { background: var(--color-tint); color: var(--color-navy); }
+  .bio-grid { display: grid; grid-template-columns: 260px 1fr; gap: 44px; align-items: start; }
+  .text h2 { font-size: 30px; line-height: 1.15; margin: 0 0 6px; }
+  .role { margin: 0 0 20px; padding-bottom: 16px; border-bottom: 2px solid var(--color-red); font-size: 18px; color: var(--color-muted); }
+  .body :global(p) { margin: 0 0 16px; max-width: 64ch; }
+  .body :global(mark) { background: #FFF3C4; color: #6B5300; padding: 0 3px; border-radius: 3px; }
+  .contact { margin: 20px 0 0; font-size: 15px; line-height: 1.45; }
+  .contact dt { font-weight: 700; color: var(--color-ink); margin-top: 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .contact dd { margin: 2px 0 0; color: var(--color-muted); overflow-wrap: anywhere; }
+  .contact a { color: var(--color-navy); text-decoration: none; }
+  .contact a:hover { text-decoration: underline; }
+  .side > p { margin: 16px 0 0; font-size: 15px; }
+
   .board { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: 24px; }
   .board li { border-top: 1px solid var(--color-rule); padding: 20px 0; }
   .board h3 { font-size: 20px; margin: 0 0 4px; }
   .board p { margin: 0; color: var(--color-muted); font-size: 17px; }
   @media (max-width: 1000px) { .people { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 720px) { .people { grid-template-columns: 1fr 1fr; gap: 32px 16px; } .board { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) {
+    .people { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
+    .board { grid-template-columns: 1fr; }
+    .bio { padding: 40px 20px 24px; }
+    .bio-grid { grid-template-columns: 1fr; gap: 24px; }
+    .side { max-width: 220px; }
+  }
 </style>

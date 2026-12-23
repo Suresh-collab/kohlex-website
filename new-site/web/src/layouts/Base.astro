@@ -53,9 +53,21 @@ const buildYear = new Date().getFullYear();
         </div>
       ) : (<>
       <nav class="main-nav" id="main-nav" aria-label="Main">
-        {NAV.map((n) => (
-          <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
-        ))}
+        {NAV.map((n) => {
+          if (!n.children) return <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>;
+          const kids = n.children.filter((c) => !c.leaders || hasLeaders);
+          const here = kids.some((c) => path.startsWith(c.href));
+          return (
+            <div class="dd">
+              <button class:list={['dd-btn', { here }]} type="button" aria-expanded="false" aria-controls={`dd-${n.label}`}>
+                {n.label}<svg viewBox="0 0 12 8" aria-hidden="true" focusable="false"><path d="M1 1.5l5 5 5-5" /></svg>
+              </button>
+              <ul class="dd-menu" id={`dd-${n.label}`}>
+                {kids.map((c) => <li><a href={c.href} aria-current={path.startsWith(c.href) ? 'page' : undefined}>{c.label}</a></li>)}
+              </ul>
+            </div>
+          );
+        })}
         <a class="btn nav-cta" href="/contact/">Book a free call</a>
       </nav>
       {/* Employee sign-in, modelled on qualcomm.com's account menu (user's reference, 9 December 2026):
@@ -135,6 +147,16 @@ const buildYear = new Date().getFullYear();
     acctBtn?.addEventListener('click', (e) => { e.stopPropagation(); setAcct(acctPanel!.hidden); });
     document.addEventListener('click', (e) => { if (acctPanel && !acctPanel.hidden && !acctPanel.contains(e.target as Node)) setAcct(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && acctPanel && !acctPanel.hidden) { setAcct(false); acctBtn?.focus(); } });
+
+    // Company dropdown: opens on hover (desktop, CSS) and on click/tap; Escape or a click elsewhere closes it.
+    document.querySelectorAll<HTMLButtonElement>('.dd-btn').forEach((b) => {
+      const dd = b.parentElement!;
+      const set = (open: boolean) => { b.setAttribute('aria-expanded', String(open)); dd.classList.toggle('open', open); };
+      b.addEventListener('click', (e) => { e.stopPropagation(); set(b.getAttribute('aria-expanded') !== 'true'); });
+      document.addEventListener('click', (e) => { if (!dd.contains(e.target as Node)) set(false); });
+      dd.addEventListener('keydown', (e) => { if (e.key === 'Escape' && dd.classList.contains('open')) { e.stopPropagation(); set(false); b.focus(); } });
+      dd.addEventListener('focusout', (e) => { if (!dd.contains(e.relatedTarget as Node)) set(false); });
+    });
   </script>
 
   <script>
@@ -207,6 +229,20 @@ const buildYear = new Date().getFullYear();
   .main-nav { display: flex; align-items: center; gap: 28px; margin-left: auto; font-weight: 600; font-size: 16px; }
   .main-nav a:not(.btn) { text-decoration: none; color: var(--color-ink); padding: 6px 0; border-bottom: 2px solid transparent; }
   .main-nav a:not(.btn):hover, .main-nav a[aria-current='page'] { border-bottom-color: var(--color-navy); color: var(--color-navy); }
+  .dd { position: relative; }
+  .dd-btn { display: inline-flex; align-items: center; gap: 7px; padding: 6px 0; border: 0; border-bottom: 2px solid transparent; background: none;
+            font: inherit; color: var(--color-ink); cursor: pointer; }
+  .dd-btn svg { width: 11px; height: 8px; fill: none; stroke: currentColor; stroke-width: 1.8; transition: transform 0.15s; }
+  .dd-btn:hover, .dd-btn.here, .dd.open .dd-btn { border-bottom-color: var(--color-navy); color: var(--color-navy); }
+  .dd.open .dd-btn svg { transform: rotate(180deg); }
+  /* White panel under the button, as on the reference: a short list, no icons. Padding at the top bridges the hover gap. */
+  .dd-menu { display: none; position: absolute; left: -24px; top: 100%; z-index: 50; min-width: 220px; margin: 0; list-style: none;
+             padding: 30px 24px 20px; background: #fff; border: 1px solid var(--color-rule); border-top: 0;
+             box-shadow: 0 12px 32px rgba(22, 50, 79, 0.16); }
+  .dd.open .dd-menu { display: block; }
+  @media (hover: hover) and (min-width: 901px) { .dd:hover .dd-menu { display: block; } .dd:hover .dd-btn svg { transform: rotate(180deg); } }
+  .dd-menu li + li { margin-top: 6px; }
+  .main-nav .dd-menu a { display: inline-block; font-weight: 500; white-space: nowrap; }
   .menu-btn { display: none; margin-left: auto; background: #fff; border: 2px solid var(--color-navy); color: var(--color-navy);
               padding: 9px 14px; font: 700 15px var(--font-sans); border-radius: 6px; cursor: pointer; }
 
@@ -241,6 +277,12 @@ const buildYear = new Date().getFullYear();
     .main-nav.open { display: flex; }
     .main-nav a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--color-rule); }
     .main-nav .nav-cta { margin-top: 16px; text-align: center; }
+    /* In the mobile menu the Company group is a heading with its links indented below it. */
+    .dd-btn { width: 100%; padding: 14px 0; border-bottom: 1px solid var(--color-rule); pointer-events: none; }
+    .dd-btn svg { display: none; }
+    .dd-menu, .dd.open .dd-menu { display: block; position: static; min-width: 0; padding: 0 0 0 18px; border: 0; box-shadow: none; }
+    .dd-menu li + li { margin-top: 0; }
+    .main-nav .dd-menu a { display: block; }
     .site-header { position: relative; }
     .foot-grid { grid-template-columns: 1fr 1fr; }
   }

@@ -333,12 +333,21 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
 ];
 
-export const NAV = [
+// Top menu. An item with `children` is a dropdown (Company, modelled on crowntechnicalsystems.com,
+// user's reference of 23 December 2026). `leaders: true` items hide until there is a real person.
+export type NavItem = { href: string; label: string; leaders?: boolean; children?: NavItem[] };
+export const NAV: NavItem[] = [
   { href: '/services/', label: 'Services' },
   { href: '/work/', label: 'Work' },
   { href: '/how-it-works/', label: 'How it works' },
-  { href: '/about/', label: 'About' },
-  { href: '/careers/', label: 'Careers' },
+  {
+    href: '/about/', label: 'Company', children: [
+      { href: '/about/', label: 'About us' },
+      { href: '/leadership/', label: 'Leadership team', leaders: true },
+      { href: '/careers/', label: 'Careers' },
+      { href: '/contact/', label: 'Contact' },
+    ],
+  },
 ];
 
 // Tools and certifications, from the user on 8 December 2026 (not on the live site).

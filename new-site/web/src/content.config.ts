@@ -29,7 +29,11 @@ const leaders = defineCollection({
     group: z.enum(['executive', 'board']),
     order: z.number(), // lower first
     photo: image().optional(),
-    location: z.string().optional(),
+    location: z.string().optional(), // short, shown on the card, e.g. "Aliso Viejo, California"
+    email: z.string().email().optional(),
+    mobile: z.string().optional(), // as written, e.g. "+1.949.371.3700"
+    office: z.string().optional(),
+    address: z.array(z.string()).optional(), // office address, one line per entry
     linkedin: z.string().url().optional(),
     sample: z.boolean().default(false), // true = placeholder: shows on the local dev server only
   }),

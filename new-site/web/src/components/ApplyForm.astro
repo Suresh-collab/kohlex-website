@@ -1,9 +1,8 @@
 ---
-// Job application. Sends through Web3Forms like the enquiry form (src/lib/deliver.ts), to the
-// inbox tied to the key (ku3@kohlex.com for the demo).
-// CVs: the form takes a link (Google Drive, OneDrive, Dropbox, LinkedIn) rather than a file
-// upload. File attachments are not part of the Web3Forms setup this site uses; switching them on
-// means a paid plan or a different form service. Applicants can also email the CV directly.
+// Job application with the CV attached as a file (PDF, DOC or DOCX, up to 4 MB).
+// Posts to /api/apply, a Vercel function that emails it through Resend (see api/apply.js),
+// because Web3Forms' free plan, used by the contact form, does not carry attachments.
+// Under `astro dev` there is no /api, so sending fails there; test on a Vercel deployment.
 import { SITE } from '../config';
 interface Props { job?: string } // job title; empty = general application
 const { job = '' } = Astro.props;
@@ -22,8 +21,8 @@ const subjectMail = encodeURIComponent(job ? `Application: ${job}` : 'Applicatio
     <label>Years of experience<input name="experience" inputmode="decimal" required /></label>
     <label>Notice period <span class="opt">(optional)</span><input name="notice" placeholder="e.g. 30 days" /></label>
   </div>
-  <label>Link to your CV<input name="cv" type="url" placeholder="https://drive.google.com/…" required />
-    <span class="hint">A shareable link from Google Drive, OneDrive or Dropbox. Or <a href={`mailto:${SITE.email}?subject=${subjectMail}`}>email your CV</a> instead and leave a note below.</span>
+  <label>Your CV<input name="cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required />
+    <span class="hint">PDF or Word, up to 4 MB. Trouble attaching it? <a href={`mailto:${SITE.email}?subject=${subjectMail}`}>Email your CV</a> instead.</span>
   </label>
   <label>LinkedIn or portfolio <span class="opt">(optional)</span><input name="portfolio" type="url" placeholder="https://" /></label>
   <label>Anything else we should know? <span class="opt">(optional)</span><textarea name="message" rows="4"></textarea></label>
@@ -34,9 +33,23 @@ const subjectMail = encodeURIComponent(job ? `Application: ${job}` : 'Applicatio
 </form>
 
 <script>
-  import { deliver } from '../lib/deliver';
   import { track } from '../lib/track';
   import { SITE } from '../config';
+
+  const MAX_BYTES = 4 * 1024 * 1024; // keep in step with api/apply.js
+  const EXTS = ['pdf', 'doc', 'docx'];
+
+  type Result = { ok: true } | { ok: false; reason: 'off' | 'failed'; detail?: string };
+  async function send(body: FormData): Promise<Result> {
+    try {
+      const res = await fetch('/api/apply', { method: 'POST', body, signal: AbortSignal.timeout(30000) });
+      const json = await res.json().catch(() => ({}));
+      if (res.ok && json.ok) return { ok: true };
+      return { ok: false, reason: json.reason === 'off' ? 'off' : 'failed', detail: `${res.status} ${json.detail ?? ''}`.trim() };
+    } catch (err) {
+      return { ok: false, reason: 'failed', detail: String(err) };
+    }
+  }
 
   document.querySelectorAll<HTMLFormElement>('form.apply').forEach((form) => {
     const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
@@ -49,14 +62,17 @@ const subjectMail = encodeURIComponent(job ? `Application: ${job}` : 'Applicatio
       e.preventDefault();
       if (button.disabled) return;
       form.querySelectorAll('[aria-invalid]').forEach((f) => f.removeAttribute('aria-invalid'));
+      const cvInput = field('cv');
+      const file = cvInput.files?.[0];
+      let cvProblem = '';
+      if (file && !EXTS.includes((file.name.split('.').pop() || '').toLowerCase())) cvProblem = 'The CV needs to be a PDF or Word file (.pdf, .doc or .docx).';
+      else if (file && file.size > MAX_BYTES) cvProblem = `The CV is ${(file.size / 1048576).toFixed(1)} MB. Please attach one under 4 MB, or email it to ${SITE.email}.`;
+      cvInput.setCustomValidity(cvProblem);
       const bad = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')]
         .filter((f) => f.name !== 'website' && !f.checkValidity());
       if (bad.length) {
         bad.forEach((f) => f.setAttribute('aria-invalid', 'true'));
-        const cv = bad.find((f) => f.name === 'cv');
-        status.textContent = cv && cv.value
-          ? 'The CV link needs to be a full web address starting with https://.'
-          : 'Some required details are missing or incomplete. They are marked in red.';
+        status.textContent = cvProblem || 'Some required details are missing or incomplete. They are marked in red.';
         bad[0].focus();
         return;
       }
@@ -65,15 +81,15 @@ const subjectMail = encodeURIComponent(job ? `Application: ${job}` : 'Applicatio
       button.disabled = true;
       button.textContent = 'Sending…';
       status.textContent = '';
-      const result = await deliver(
-        `Job application: ${job}: ${value('name')}`,
-        {
-          position: job, name: value('name'), email: value('email'), phone: value('phone'), city: value('city'),
-          experience: value('experience'), notice: value('notice') || '(not given)', cv: value('cv'),
-          portfolio: value('portfolio') || '(not given)', message: value('message') || '(none)', page: location.pathname,
-        },
-        value('email'),
-      );
+      const body = new FormData();
+      const fields: Record<string, string> = {
+        position: job, name: value('name'), email: value('email'), phone: value('phone'), city: value('city'),
+        experience: value('experience'), notice: value('notice'), portfolio: value('portfolio'),
+        message: value('message'), page: location.pathname,
+      };
+      for (const [k, v] of Object.entries(fields)) body.append(k, v);
+      body.append('cv', file!, file!.name);
+      const result = await send(body);
       button.disabled = false;
       button.textContent = 'Send application';
       if (result.ok) {

@@ -3,11 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import ContactBlock from '../components/ContactBlock.astro';
 import { SITE, LOCATIONS } from '../config';
-
-// Google Maps for both offices, like kohlex.com/contact. Keyless embed (q=...&output=embed)
-// plus a plain "open in Google Maps" link for directions on phones.
-const embed = (q: string) => `https://maps.google.com/maps?q=${encodeURIComponent(q)}&z=15&output=embed`;
-const open = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+import { mapEmbed as embed, mapOpen as open } from '../lib/maps';
 ---
 <Base title="Contact" description="Book a free 20-minute call with Kohlex, call us or email. Offices in Aliso Viejo, California and Hyderabad, India.">
   <PageHead title="Book a free 20-minute call" lede="Tell us what you're working on and we'll set up a video call with our US team. Want an NDA in place first? Sign it online before you share anything.">

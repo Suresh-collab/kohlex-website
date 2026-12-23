@@ -26,5 +26,6 @@ open: true
 ---
 ```
 
-Applications arrive by email at the inbox tied to the website's form key (ku3@kohlex.com
-for the demo). Applicants paste a link to their CV, or email it.
+Applications arrive by email at ku3@kohlex.com for the demo, with the CV attached (PDF or
+Word, up to 4 MB). They go through the Vercel function api/apply.js and Resend; see that file
+for the RESEND_API_KEY / APPLY_TO / APPLY_FROM settings.
