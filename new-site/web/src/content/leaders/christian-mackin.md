@@ -2,6 +2,7 @@
 name: "Christian Mackin"
 title: "Chief Executive Officer"
 board: true
+photo: ../../assets/leaders/christian-mackin.jpg
 group: executive
 order: 10
 location: "Aliso Viejo, California"
