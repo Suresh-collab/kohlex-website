@@ -16,7 +16,7 @@ if (!people.length) return Astro.redirect('/about/');
 const plain = (s: string) => s.replace(/\[\[|\]\]/g, '');
 const tel = (s: string) => `tel:${s.replace(/[^\d+]/g, '')}`;
 const team = await Promise.all(people.filter((p) => p.data.group === 'executive').map(async (p) => ({ ...p, Content: (await render(p)).Content })));
-const board = people.filter((p) => p.data.group === 'board');
+const board = people.filter((p) => p.data.group === 'board' || p.data.board);
 const sample = people.some((p) => p.data.sample);
 const gaps = people.some((p) => /\[\[/.test(p.data.name + p.data.title) || /<mark>/.test(p.body ?? ''));
 ---
@@ -33,6 +33,7 @@ const gaps = people.some((p) => /\[\[/.test(p.data.name + p.data.title) || /<mar
               <LeaderPhoto photo={p.data.photo} alt="" />
               <h2><Ph text={p.data.name} /></h2>
               <p><Ph text={p.data.title} /></p>
+              {p.data.board && <p>Board of Directors</p>}
               {p.data.location && <p class="loc">{p.data.location}</p>}
               <span class="more">Read bio <span aria-hidden="true">&rarr;</span></span>
             </a>
@@ -60,7 +61,7 @@ const gaps = people.some((p) => /\[\[/.test(p.data.name + p.data.title) || /<mar
         </div>
         <div class="text">
           <h2 id={`bio-${id}-h`}><Ph text={d.name} /></h2>
-          <p class="role"><Ph text={d.title} /></p>
+          <p class="role"><Ph text={d.title} />{d.board && <><br />Board of Directors</>}</p>
           <div class="body"><Content /></div>
         </div>
       </div>

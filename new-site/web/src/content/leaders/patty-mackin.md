@@ -1,6 +1,7 @@
 ---
 name: "Patty Mackin"
-title: "[[Job title]]"
+title: "Head of Finance"
+board: true
 group: executive
 order: 20
 location: "Aliso Viejo, California"

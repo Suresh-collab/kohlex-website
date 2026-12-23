@@ -35,6 +35,7 @@ const leaders = defineCollection({
     office: z.string().optional(),
     address: z.array(z.string()).optional(), // office address, one line per entry
     linkedin: z.string().url().optional(),
+    board: z.boolean().default(false), // executive who also sits on the Board of Directors
     sample: z.boolean().default(false), // true = placeholder: shows on the local dev server only
   }),
 });

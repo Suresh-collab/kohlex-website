@@ -10,6 +10,7 @@ To add someone, copy an existing file, rename it, and fill it in:
 name: "Jane Doe"
 title: "Head of Engineering"
 group: executive          # executive = photo card and bio; board = name and one line only
+board: true               # optional: an executive who also sits on the board (listed in both)
 order: 40                 # lower numbers come first
 photo: ../../assets/leaders/jane-doe.jpg   # optional; a silhouette shows until there is one
 location: "Hyderabad, India"               # optional, shown on the card

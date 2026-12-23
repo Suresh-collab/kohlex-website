@@ -1,6 +1,7 @@
 ---
 name: "Christian Mackin"
-title: "[[Job title]]"
+title: "Chief Executive Officer"
+board: true
 group: executive
 order: 10
 location: "Aliso Viejo, California"
